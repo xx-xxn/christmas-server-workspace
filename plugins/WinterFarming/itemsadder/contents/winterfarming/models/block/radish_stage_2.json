@@ -1,0 +1,233 @@
+{
+  "textures": {
+    "leaf": "winterfarming:block/plant_leaf",
+    "leaf_dark": "winterfarming:block/plant_leaf_dark",
+    "leaf_pale": "winterfarming:block/plant_leaf_pale",
+    "radish": "winterfarming:block/plant_radish",
+    "unripe": "winterfarming:block/plant_unripe",
+    "frost_berry": "winterfarming:block/plant_frost_berry",
+    "aurora_berry": "winterfarming:block/plant_aurora_berry",
+    "aurora_shadow": "winterfarming:block/plant_aurora_shadow",
+    "crystal_root": "winterfarming:block/plant_crystal_root",
+    "crystal_tip": "winterfarming:block/plant_crystal_tip",
+    "frost_leaf": "winterfarming:block/plant_frost_leaf",
+    "frost_leaf_dark": "winterfarming:block/plant_frost_leaf_dark",
+    "frost_leaf_tip": "winterfarming:block/plant_frost_leaf_tip",
+    "frost_berry_top": "winterfarming:block/plant_frost_berry_top",
+    "stake": "minecraft:block/stripped_spruce_log",
+    "particle": "winterfarming:block/plant_leaf"
+  },
+  "elements": [
+    {
+      "from": [
+        6.7,
+        0,
+        6.7
+      ],
+      "to": [
+        9.3,
+        2,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#radish"
+        },
+        "south": {
+          "texture": "#radish"
+        },
+        "west": {
+          "texture": "#radish"
+        },
+        "east": {
+          "texture": "#radish"
+        },
+        "up": {
+          "texture": "#radish"
+        },
+        "down": {
+          "texture": "#radish"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        2,
+        7.4
+      ],
+      "to": [
+        8.65,
+        6,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_dark"
+        },
+        "south": {
+          "texture": "#leaf_dark"
+        },
+        "west": {
+          "texture": "#leaf_dark"
+        },
+        "east": {
+          "texture": "#leaf_dark"
+        },
+        "up": {
+          "texture": "#leaf_dark"
+        },
+        "down": {
+          "texture": "#leaf_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        4.35,
+        7
+      ],
+      "to": [
+        7.7,
+        5.75,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        8.6,
+        4.7,
+        7.6
+      ],
+      "to": [
+        10.6,
+        6,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf_pale"
+        },
+        "south": {
+          "texture": "#leaf_pale"
+        },
+        "west": {
+          "texture": "#leaf_pale"
+        },
+        "east": {
+          "texture": "#leaf_pale"
+        },
+        "up": {
+          "texture": "#leaf_pale"
+        },
+        "down": {
+          "texture": "#leaf_pale"
+        }
+      }
+    },
+    {
+      "from": [
+        7.1,
+        5,
+        5.8
+      ],
+      "to": [
+        8.6,
+        6.1,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        7.7,
+        4.65,
+        8.6
+      ],
+      "to": [
+        9.2,
+        5.9,
+        10.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaf"
+        },
+        "south": {
+          "texture": "#leaf"
+        },
+        "west": {
+          "texture": "#leaf"
+        },
+        "east": {
+          "texture": "#leaf"
+        },
+        "up": {
+          "texture": "#leaf"
+        },
+        "down": {
+          "texture": "#leaf"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

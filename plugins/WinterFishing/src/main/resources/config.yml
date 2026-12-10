@@ -1,0 +1,5 @@
+# Applies to catches that would normally be cod, salmon or pufferfish.
+# Winter tier percentages are conditional on a winter catch.
+normal-rod-winter-chance: 0.24
+frost-rod-winter-chance: 1.0
+# Shellfish 45%, common 32.9%, rare 19%, legendary 3%, mythic 0.1%.

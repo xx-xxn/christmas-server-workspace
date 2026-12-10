@@ -1,0 +1,322 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "fixture": "christmas_vanilla_plus:block/end_rod_material",
+    "particle": "christmas_vanilla_plus:block/end_rod_material"
+  },
+  "elements": [
+    {
+      "from": [
+        5.85,
+        0,
+        5.85
+      ],
+      "to": [
+        10.15,
+        0.8,
+        10.15
+      ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "texture": "#fixture",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#fixture",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": "#fixture",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#fixture",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#fixture",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#fixture",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.8,
+        0.8,
+        6.8
+      ],
+      "to": [
+        9.2,
+        1.7,
+        9.2
+      ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "texture": "#fixture",
+          "uv": [
+            9.0,
+            11.0,
+            13.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#fixture",
+          "uv": [
+            9.0,
+            11.0,
+            13.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#fixture",
+          "uv": [
+            9.0,
+            11.0,
+            13.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#fixture",
+          "uv": [
+            9.0,
+            11.0,
+            13.0,
+            14.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.1,
+        1.7,
+        7.1
+      ],
+      "to": [
+        8.9,
+        15.2,
+        8.9
+      ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "texture": "#fixture",
+          "uv": [
+            6.0,
+            11.0,
+            9.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#fixture",
+          "uv": [
+            6.0,
+            11.0,
+            9.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#fixture",
+          "uv": [
+            6.0,
+            11.0,
+            9.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#fixture",
+          "uv": [
+            6.0,
+            11.0,
+            9.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.98,
+        15.2,
+        6.98
+      ],
+      "to": [
+        9.02,
+        16,
+        9.02
+      ],
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": "#fixture",
+          "uv": [
+            9.0,
+            11.0,
+            13.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#fixture",
+          "uv": [
+            9.0,
+            11.0,
+            13.0,
+            14.0
+          ]
+        },
+        "north": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#fixture",
+          "uv": [
+            13.0,
+            0.0,
+            16.0,
+            4.0
+          ]
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block",
+  "display": {
+    "head": {
+      "rotation": [
+        -60,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        5,
+        -9
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    }
+  }
+}

@@ -1,0 +1,423 @@
+info:
+  namespace: winterfarming
+items:
+  radish_stage_0:
+    name: "겨울무 0단계"
+    material: paper
+    graphics:
+      model: block/radish_stage_0
+    show_in_gui: false
+  radish_stage_1:
+    name: "겨울무 1단계"
+    material: paper
+    graphics:
+      model: block/radish_stage_1
+    show_in_gui: false
+  radish_stage_2:
+    name: "겨울무 2단계"
+    material: paper
+    graphics:
+      model: block/radish_stage_2
+    show_in_gui: false
+  radish_stage_3:
+    name: "겨울무 3단계"
+    material: paper
+    graphics:
+      model: block/radish_stage_3
+    show_in_gui: false
+  radish:
+    name: "겨울무"
+    material: paper
+    graphics:
+      texture: item/radish
+  radish_seeds:
+    name: "겨울무 씨앗"
+    material: paper
+    graphics:
+      texture: item/radish_seeds
+  radish_grade_common:
+    name: "★ 일반 겨울무"
+    material: paper
+    graphics:
+      texture: item/radish_grade_common
+    show_in_gui: false
+  radish_grade_uncommon:
+    name: "★ 고급 겨울무"
+    material: paper
+    graphics:
+      texture: item/radish_grade_uncommon
+    show_in_gui: false
+  radish_grade_heroic:
+    name: "★ 영웅 겨울무"
+    material: paper
+    graphics:
+      texture: item/radish_grade_heroic
+    show_in_gui: false
+  radish_grade_legendary:
+    name: "★ 전설 겨울무"
+    material: paper
+    graphics:
+      texture: item/radish_grade_legendary
+    show_in_gui: false
+  cabbage_stage_0:
+    name: "배추 0단계"
+    material: paper
+    graphics:
+      model: block/cabbage_stage_0
+    show_in_gui: false
+  cabbage_stage_1:
+    name: "배추 1단계"
+    material: paper
+    graphics:
+      model: block/cabbage_stage_1
+    show_in_gui: false
+  cabbage_stage_2:
+    name: "배추 2단계"
+    material: paper
+    graphics:
+      model: block/cabbage_stage_2
+    show_in_gui: false
+  cabbage_stage_3:
+    name: "배추 3단계"
+    material: paper
+    graphics:
+      model: block/cabbage_stage_3
+    show_in_gui: false
+  cabbage:
+    name: "배추"
+    material: paper
+    graphics:
+      texture: item/cabbage
+  cabbage_seeds:
+    name: "배추 씨앗"
+    material: paper
+    graphics:
+      texture: item/cabbage_seeds
+  cabbage_grade_common:
+    name: "★ 일반 배추"
+    material: paper
+    graphics:
+      texture: item/cabbage_grade_common
+    show_in_gui: false
+  cabbage_grade_uncommon:
+    name: "★ 고급 배추"
+    material: paper
+    graphics:
+      texture: item/cabbage_grade_uncommon
+    show_in_gui: false
+  cabbage_grade_heroic:
+    name: "★ 영웅 배추"
+    material: paper
+    graphics:
+      texture: item/cabbage_grade_heroic
+    show_in_gui: false
+  cabbage_grade_legendary:
+    name: "★ 전설 배추"
+    material: paper
+    graphics:
+      texture: item/cabbage_grade_legendary
+    show_in_gui: false
+  frost_berry_stage_0:
+    name: "서리열매 0단계"
+    material: paper
+    graphics:
+      model: block/frost_berry_stage_0
+    show_in_gui: false
+  frost_berry_stage_1:
+    name: "서리열매 1단계"
+    material: paper
+    graphics:
+      model: block/frost_berry_stage_1
+    show_in_gui: false
+  frost_berry_stage_2:
+    name: "서리열매 2단계"
+    material: paper
+    graphics:
+      model: block/frost_berry_stage_2
+    show_in_gui: false
+  frost_berry_stage_3:
+    name: "서리열매 3단계"
+    material: paper
+    graphics:
+      model: block/frost_berry_stage_3
+    show_in_gui: false
+  frost_berry:
+    name: "서리열매"
+    material: paper
+    graphics:
+      texture: item/frost_berry
+  frost_berry_seeds:
+    name: "서리열매 씨앗"
+    material: paper
+    graphics:
+      texture: item/frost_berry_seeds
+  frost_berry_grade_common:
+    name: "★ 일반 서리열매"
+    material: paper
+    graphics:
+      texture: item/frost_berry_grade_common
+    show_in_gui: false
+  frost_berry_grade_rare:
+    name: "★ 희귀 서리열매"
+    material: paper
+    graphics:
+      texture: item/frost_berry_grade_rare
+    show_in_gui: false
+  frost_berry_grade_heroic:
+    name: "★ 영웅 서리열매"
+    material: paper
+    graphics:
+      texture: item/frost_berry_grade_heroic
+    show_in_gui: false
+  frost_berry_grade_legendary:
+    name: "★ 전설 서리열매"
+    material: paper
+    graphics:
+      texture: item/frost_berry_grade_legendary
+    show_in_gui: false
+  frost_berry_grade_mythic:
+    name: "★ 신화 서리열매"
+    material: paper
+    graphics:
+      texture: item/frost_berry_grade_mythic
+    show_in_gui: false
+  aurora_berry_stage_0:
+    name: "오로라열매 0단계"
+    material: paper
+    graphics:
+      model: block/aurora_berry_stage_0
+    show_in_gui: false
+  aurora_berry_stage_1:
+    name: "오로라열매 1단계"
+    material: paper
+    graphics:
+      model: block/aurora_berry_stage_1
+    show_in_gui: false
+  aurora_berry_stage_2:
+    name: "오로라열매 2단계"
+    material: paper
+    graphics:
+      model: block/aurora_berry_stage_2
+    show_in_gui: false
+  aurora_berry_stage_3:
+    name: "오로라열매 3단계"
+    material: paper
+    graphics:
+      model: block/aurora_berry_stage_3
+    show_in_gui: false
+  aurora_berry:
+    name: "오로라열매"
+    material: paper
+    graphics:
+      texture: item/aurora_berry
+  aurora_berry_seeds:
+    name: "오로라열매 씨앗"
+    material: paper
+    graphics:
+      texture: item/aurora_berry_seeds
+  aurora_berry_grade_common:
+    name: "★ 일반 오로라열매"
+    material: paper
+    graphics:
+      texture: item/aurora_berry_grade_common
+    show_in_gui: false
+  aurora_berry_grade_rare:
+    name: "★ 희귀 오로라열매"
+    material: paper
+    graphics:
+      texture: item/aurora_berry_grade_rare
+    show_in_gui: false
+  aurora_berry_grade_heroic:
+    name: "★ 영웅 오로라열매"
+    material: paper
+    graphics:
+      texture: item/aurora_berry_grade_heroic
+    show_in_gui: false
+  aurora_berry_grade_legendary:
+    name: "★ 전설 오로라열매"
+    material: paper
+    graphics:
+      texture: item/aurora_berry_grade_legendary
+    show_in_gui: false
+  aurora_berry_grade_mythic:
+    name: "★ 신화 오로라열매"
+    material: paper
+    graphics:
+      texture: item/aurora_berry_grade_mythic
+    show_in_gui: false
+  crystal_root_stage_0:
+    name: "빙정근 0단계"
+    material: paper
+    graphics:
+      model: block/crystal_root_stage_0
+    show_in_gui: false
+  crystal_root_stage_1:
+    name: "빙정근 1단계"
+    material: paper
+    graphics:
+      model: block/crystal_root_stage_1
+    show_in_gui: false
+  crystal_root_stage_2:
+    name: "빙정근 2단계"
+    material: paper
+    graphics:
+      model: block/crystal_root_stage_2
+    show_in_gui: false
+  crystal_root_stage_3:
+    name: "빙정근 3단계"
+    material: paper
+    graphics:
+      model: block/crystal_root_stage_3
+    show_in_gui: false
+  crystal_root:
+    name: "빙정근"
+    material: paper
+    graphics:
+      texture: item/crystal_root
+  crystal_root_seeds:
+    name: "빙정근 씨앗"
+    material: paper
+    graphics:
+      texture: item/crystal_root_seeds
+  crystal_root_grade_common:
+    name: "★ 일반 빙정근"
+    material: paper
+    graphics:
+      texture: item/crystal_root_grade_common
+    show_in_gui: false
+  crystal_root_grade_rare:
+    name: "★ 희귀 빙정근"
+    material: paper
+    graphics:
+      texture: item/crystal_root_grade_rare
+    show_in_gui: false
+  crystal_root_grade_heroic:
+    name: "★ 영웅 빙정근"
+    material: paper
+    graphics:
+      texture: item/crystal_root_grade_heroic
+    show_in_gui: false
+  crystal_root_grade_legendary:
+    name: "★ 전설 빙정근"
+    material: paper
+    graphics:
+      texture: item/crystal_root_grade_legendary
+    show_in_gui: false
+  crystal_root_grade_mythic:
+    name: "★ 신화 빙정근"
+    material: paper
+    graphics:
+      texture: item/crystal_root_grade_mythic
+    show_in_gui: false
+  frost_farmland:
+    name: "서리 경작지"
+    material: dirt
+    graphics:
+      model: block/frost_farmland
+  frost_farmland_visual_0:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_0
+    show_in_gui: false
+  frost_farmland_visual_1:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_1
+    show_in_gui: false
+  frost_farmland_visual_2:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_2
+    show_in_gui: false
+  frost_farmland_visual_3:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_3
+    show_in_gui: false
+  frost_farmland_visual_4:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_4
+    show_in_gui: false
+  frost_farmland_visual_5:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_5
+    show_in_gui: false
+  frost_farmland_visual_6:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_6
+    show_in_gui: false
+  frost_farmland_visual_7:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_7
+    show_in_gui: false
+  frost_farmland_visual_8:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_8
+    show_in_gui: false
+  frost_farmland_visual_9:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_9
+    show_in_gui: false
+  frost_farmland_visual_10:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_10
+    show_in_gui: false
+  frost_farmland_visual_11:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_11
+    show_in_gui: false
+  frost_farmland_visual_12:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_12
+    show_in_gui: false
+  frost_farmland_visual_13:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_13
+    show_in_gui: false
+  frost_farmland_visual_14:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_14
+    show_in_gui: false
+  frost_farmland_visual_15:
+    name: "서리 경작지 모델"
+    material: paper
+    graphics:
+      model: block/frost_farmland_visual_15
+    show_in_gui: false
+  frost_farmland_corner_visual:
+    name: "서리 경작지 안쪽 모서리"
+    material: paper
+    graphics:
+      model: block/frost_farmland_corner_visual
+    show_in_gui: false
+  frost_hoe:
+    name: "서리 괭이"
+    material: diamond_hoe
+    graphics:
+      texture: item/frost_hoe

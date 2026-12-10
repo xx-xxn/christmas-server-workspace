@@ -1,0 +1,8 @@
+name: WinterEconomy
+version: 1.0.1
+main: kr.xmas.wintereconomy.WinterEconomy
+api-version: '1.21.11'
+permissions:
+  wintereconomy.admin:
+    description: 플레이어 잔액 지급 및 차감
+    default: op

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/bell_floor",
+  "textures": {
+    "bar": "christmas:block/bell_garland",
+    "post": "minecraft:block/stripped_spruce_log"
+  }
+}

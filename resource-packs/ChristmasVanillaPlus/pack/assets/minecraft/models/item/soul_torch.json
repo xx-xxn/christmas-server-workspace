@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmas_vanilla_plus:item/soul_torch_icon"
+  }
+}

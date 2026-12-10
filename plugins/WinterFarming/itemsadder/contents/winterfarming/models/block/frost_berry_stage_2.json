@@ -1,0 +1,297 @@
+{
+  "textures": {
+    "leaf": "winterfarming:block/plant_leaf",
+    "leaf_dark": "winterfarming:block/plant_leaf_dark",
+    "leaf_pale": "winterfarming:block/plant_leaf_pale",
+    "radish": "winterfarming:block/plant_radish",
+    "unripe": "winterfarming:block/plant_unripe",
+    "frost_berry": "winterfarming:block/plant_frost_berry",
+    "aurora_berry": "winterfarming:block/plant_aurora_berry",
+    "aurora_shadow": "winterfarming:block/plant_aurora_shadow",
+    "crystal_root": "winterfarming:block/plant_crystal_root",
+    "crystal_tip": "winterfarming:block/plant_crystal_tip",
+    "frost_leaf": "winterfarming:block/plant_frost_leaf",
+    "frost_leaf_dark": "winterfarming:block/plant_frost_leaf_dark",
+    "frost_leaf_tip": "winterfarming:block/plant_frost_leaf_tip",
+    "frost_berry_top": "winterfarming:block/plant_frost_berry_top",
+    "stake": "minecraft:block/stripped_spruce_log",
+    "particle": "winterfarming:block/plant_leaf"
+  },
+  "elements": [
+    {
+      "from": [
+        7.4,
+        0,
+        7.4
+      ],
+      "to": [
+        8.65,
+        11.8,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stake"
+        },
+        "south": {
+          "texture": "#stake"
+        },
+        "west": {
+          "texture": "#stake"
+        },
+        "east": {
+          "texture": "#stake"
+        },
+        "up": {
+          "texture": "#stake"
+        },
+        "down": {
+          "texture": "#stake"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5999999999999996,
+        0,
+        6
+      ],
+      "to": [
+        12.4,
+        2.279,
+        10.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_leaf_dark"
+        },
+        "south": {
+          "texture": "#frost_leaf_dark"
+        },
+        "west": {
+          "texture": "#frost_leaf_dark"
+        },
+        "east": {
+          "texture": "#frost_leaf_dark"
+        },
+        "up": {
+          "texture": "#frost_leaf"
+        },
+        "down": {
+          "texture": "#frost_leaf_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        6.35,
+        0.2,
+        3.5999999999999996
+      ],
+      "to": [
+        9.85,
+        3.0209999999999995,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_leaf_dark"
+        },
+        "south": {
+          "texture": "#frost_leaf_dark"
+        },
+        "west": {
+          "texture": "#frost_leaf_dark"
+        },
+        "east": {
+          "texture": "#frost_leaf_dark"
+        },
+        "up": {
+          "texture": "#frost_leaf"
+        },
+        "down": {
+          "texture": "#frost_leaf_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        1.908,
+        6.2
+      ],
+      "to": [
+        10.45,
+        5.3,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_leaf"
+        },
+        "south": {
+          "texture": "#frost_leaf"
+        },
+        "west": {
+          "texture": "#frost_leaf"
+        },
+        "east": {
+          "texture": "#frost_leaf"
+        },
+        "up": {
+          "texture": "#frost_leaf_tip"
+        },
+        "down": {
+          "texture": "#frost_leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5999999999999996,
+        1.45,
+        4.65
+      ],
+      "to": [
+        6.4,
+        3.8689999999999998,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_leaf"
+        },
+        "south": {
+          "texture": "#frost_leaf"
+        },
+        "west": {
+          "texture": "#frost_leaf"
+        },
+        "east": {
+          "texture": "#frost_leaf"
+        },
+        "up": {
+          "texture": "#frost_leaf"
+        },
+        "down": {
+          "texture": "#frost_leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        9.85,
+        1.7,
+        6.4
+      ],
+      "to": [
+        12.4,
+        4.505,
+        11.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_leaf"
+        },
+        "south": {
+          "texture": "#frost_leaf"
+        },
+        "west": {
+          "texture": "#frost_leaf"
+        },
+        "east": {
+          "texture": "#frost_leaf"
+        },
+        "up": {
+          "texture": "#frost_leaf"
+        },
+        "down": {
+          "texture": "#frost_leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        5.4,
+        3.1,
+        4.1
+      ],
+      "to": [
+        6.65,
+        4.35,
+        5.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_berry"
+        },
+        "south": {
+          "texture": "#frost_berry"
+        },
+        "west": {
+          "texture": "#frost_berry"
+        },
+        "east": {
+          "texture": "#frost_berry"
+        },
+        "up": {
+          "texture": "#frost_berry"
+        },
+        "down": {
+          "texture": "#frost_berry"
+        }
+      }
+    },
+    {
+      "from": [
+        9.6,
+        4.6,
+        8.7
+      ],
+      "to": [
+        10.85,
+        5.85,
+        9.95
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frost_berry"
+        },
+        "south": {
+          "texture": "#frost_berry"
+        },
+        "west": {
+          "texture": "#frost_berry"
+        },
+        "east": {
+          "texture": "#frost_berry"
+        },
+        "up": {
+          "texture": "#frost_berry"
+        },
+        "down": {
+          "texture": "#frost_berry"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "winterfishing:item/frost_rod_cast"
+  }
+}

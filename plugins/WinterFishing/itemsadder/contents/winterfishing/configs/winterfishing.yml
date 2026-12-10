@@ -1,0 +1,126 @@
+info:
+  namespace: winterfishing
+items:
+  frost_rod:
+    name: "서리 낚싯대"
+    material: fishing_rod
+    lore:
+      - "겨울 수산물 전용 낚싯대"
+      - "일반 낚싯대와 동일하게 인챈트 가능"
+    graphics:
+      models:
+        normal: item/frost_rod
+        cast: item/frost_rod_cast
+  pollock:
+    name: "명태"
+    material: cod
+    graphics:
+      model: item/pollock
+  arctic_char:
+    name: "북극곤들매기"
+    material: salmon
+    graphics:
+      model: item/arctic_char
+  puffer:
+    name: "자주복"
+    material: pufferfish
+    graphics:
+      model: item/puffer
+  atlantic_halibut:
+    name: "대서양 넙치"
+    material: cod
+    lore:
+      - "겨울 낚시 · 희귀"
+    graphics:
+      model: item/atlantic_halibut
+  herring:
+    name: "청어"
+    material: cod
+    lore:
+      - "겨울 낚시 · 보통"
+    graphics:
+      model: item/herring
+  capelin:
+    name: "열빙어"
+    material: cod
+    lore:
+      - "겨울 낚시 · 보통"
+    graphics:
+      model: item/capelin
+  mackerel:
+    name: "고등어"
+    material: cod
+    lore:
+      - "겨울 낚시 · 보통"
+    graphics:
+      model: item/mackerel
+  sablefish:
+    name: "은대구"
+    material: cod
+    lore:
+      - "겨울 낚시 · 희귀"
+    graphics:
+      model: item/sablefish
+  wolffish:
+    name: "늑대고기"
+    material: cod
+    lore:
+      - "겨울 낚시 · 희귀"
+    graphics:
+      model: item/wolffish
+  red_rockfish:
+    name: "볼락"
+    material: cod
+    lore:
+      - "겨울 낚시 · 희귀"
+    graphics:
+      model: item/red_rockfish
+  halfbeak:
+    name: "학치"
+    material: cod
+    lore:
+      - "겨울 낚시 · 희귀"
+    graphics:
+      model: item/halfbeak
+  scallop:
+    name: "가리비"
+    material: cod
+    lore:
+      - "겨울 낚시 · 조개류"
+    graphics:
+      model: item/scallop
+  mussel:
+    name: "홍합"
+    material: cod
+    lore:
+      - "겨울 낚시 · 조개류"
+    graphics:
+      model: item/mussel
+  clam:
+    name: "바지락"
+    material: cod
+    lore:
+      - "겨울 낚시 · 조개류"
+    graphics:
+      model: item/clam
+  greenland_shark:
+    name: "그린란드상어"
+    material: cod
+    lore:
+      - "겨울 낚시 · 전설"
+    graphics:
+      model: item/greenland_shark
+  deep_sea_angler:
+    name: "심해아귀"
+    material: cod
+    lore:
+      - "겨울 낚시 · 전설"
+    graphics:
+      model: item/deep_sea_angler
+  glacier_dragonfish:
+    name: "빙하룡어"
+    material: cod
+    lore:
+      - "겨울 낚시 · 신화"
+    graphics:
+      model: item/glacier_dragonfish

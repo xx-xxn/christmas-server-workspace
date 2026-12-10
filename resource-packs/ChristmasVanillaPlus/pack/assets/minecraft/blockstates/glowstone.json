@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/glowstone"
+      }
+    },
+    {
+      "apply": {
+        "model": "christmas_vanilla_plus:block/glowstone_snow_overlay"
+      }
+    }
+  ]
+}

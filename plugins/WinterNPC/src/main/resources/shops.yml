@@ -1,0 +1,54 @@
+# 카드 텍스처를 합친 팩을 적용한 후 사용합니다.
+overlay: true
+shops:
+  겨울시장:
+    title: 겨울시장
+    offers:
+      - {item: 'winterfarming:radish_grade_common', label: 겨울무, grade: 일반, sell: 120}
+      - {item: 'winterfarming:frost_berry_grade_rare', label: 서리열매, grade: 희귀, sell: 350}
+      - {item: 'winterfarming:cabbage_grade_uncommon', label: 배추, grade: 고급, sell: 240}
+      - {item: 'winterfarming:aurora_berry_grade_heroic', label: 오로라열매, grade: 영웅, sell: 500}
+      - {item: 'winterfishing:mackerel', label: 고등어, sell: 210}
+      - {item: 'winterfishing:atlantic_halibut', label: 대서양넙치, sell: 720}
+      - {item: 'winterfarming:radish_seeds', label: 겨울무 씨앗, buy: 300}
+      - {item: 'winterfarming:cabbage_seeds', label: 배추 씨앗, buy: 300}
+      - {item: 'winterfarming:frost_berry_seeds', label: 서리열매 씨앗, buy: 600}
+      - {item: 'winterfarming:aurora_berry_seeds', label: 오로라열매 씨앗, buy: 650}
+      - {item: 'winterfarming:crystal_root_seeds', label: 빙정근 씨앗, buy: 650}
+      - {item: 'winterfarming:frost_farmland', label: 서리 경작지, buy: 500}
+      - {item: 'winterfarming:radish_grade_uncommon', label: 겨울무, grade: 고급, sell: 240}
+      - {item: 'winterfarming:radish_grade_heroic', label: 겨울무, grade: 영웅, sell: 360}
+      - {item: 'winterfarming:radish_grade_legendary', label: 겨울무, grade: 전설, sell: 600}
+      - {item: 'winterfarming:cabbage_grade_common', label: 배추, grade: 일반, sell: 120}
+      - {item: 'winterfarming:cabbage_grade_heroic', label: 배추, grade: 영웅, sell: 360}
+      - {item: 'winterfarming:cabbage_grade_legendary', label: 배추, grade: 전설, sell: 600}
+      - {item: 'winterfarming:frost_berry_grade_common', label: 서리열매, grade: 일반, sell: 175}
+      - {item: 'winterfarming:frost_berry_grade_heroic', label: 서리열매, grade: 영웅, sell: 525}
+      - {item: 'winterfarming:frost_berry_grade_legendary', label: 서리열매, grade: 전설, sell: 875}
+      - {item: 'winterfarming:frost_berry_grade_mythic', label: 서리열매, grade: 신화, sell: 1400}
+      - {item: 'winterfarming:aurora_berry_grade_common', label: 오로라열매, grade: 일반, sell: 165}
+      - {item: 'winterfarming:aurora_berry_grade_rare', label: 오로라열매, grade: 희귀, sell: 330}
+      - {item: 'winterfarming:aurora_berry_grade_legendary', label: 오로라열매, grade: 전설, sell: 825}
+      - {item: 'winterfarming:aurora_berry_grade_mythic', label: 오로라열매, grade: 신화, sell: 1320}
+      - {item: 'winterfarming:crystal_root_grade_common', label: 빙정근, grade: 일반, sell: 190}
+      - {item: 'winterfarming:crystal_root_grade_rare', label: 빙정근, grade: 희귀, sell: 380}
+      - {item: 'winterfarming:crystal_root_grade_heroic', label: 빙정근, grade: 영웅, sell: 570}
+      - {item: 'winterfarming:crystal_root_grade_legendary', label: 빙정근, grade: 전설, sell: 950}
+      - {item: 'winterfarming:crystal_root_grade_mythic', label: 빙정근, grade: 신화, sell: 1520}
+      - {item: 'winterfishing:pollock', label: 명태, grade: 보통, sell: 210}
+      - {item: 'winterfishing:arctic_char', label: 북극곤들매기, grade: 보통, sell: 210}
+      - {item: 'winterfishing:puffer', label: 자주복, grade: 보통, sell: 210}
+      - {item: 'winterfishing:herring', label: 청어, grade: 보통, sell: 210}
+      - {item: 'winterfishing:capelin', label: 열빙어, grade: 보통, sell: 210}
+      - {item: 'winterfishing:sablefish', label: 은대구, grade: 희귀, sell: 720}
+      - {item: 'winterfishing:wolffish', label: 늑대고기, grade: 희귀, sell: 720}
+      - {item: 'winterfishing:red_rockfish', label: 볼락, grade: 희귀, sell: 720}
+      - {item: 'winterfishing:halfbeak', label: 학치, grade: 희귀, sell: 720}
+      - {item: 'winterfishing:scallop', label: 가리비, grade: 조개류, sell: 270}
+      - {item: 'winterfishing:mussel', label: 홍합, grade: 조개류, sell: 270}
+      - {item: 'winterfishing:clam', label: 바지락, grade: 조개류, sell: 270}
+      - {item: 'winterfishing:greenland_shark', label: 그린란드상어, grade: 전설, sell: 1450}
+      - {item: 'winterfishing:deep_sea_angler', label: 심해아귀, grade: 전설, sell: 1450}
+      - {item: 'winterfishing:glacier_dragonfish', label: 빙하룡어, grade: 신화, sell: 3200}
+      - {item: 'winterfishing:frost_rod', label: 서리 낚싯대, buy: 1000}
+      - {item: 'winterfarming:frost_hoe', label: 서리 괭이, buy: 750}

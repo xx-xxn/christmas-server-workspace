@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "minecraft:block/bookshelf",
+    "east": "minecraft:block/christmas_bookshelf_east",
+    "south": "minecraft:block/christmas_bookshelf_south",
+    "west": "minecraft:block/christmas_bookshelf_west",
+    "up": "minecraft:block/oak_planks",
+    "down": "minecraft:block/oak_planks",
+    "particle": "minecraft:block/bookshelf"
+  }
+}

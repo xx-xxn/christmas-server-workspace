@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "minecraft:block/glowstone"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "christmas_vanilla_plus:block/glowstone_snow_overlay"
+      }
+    ]
+  }
+}

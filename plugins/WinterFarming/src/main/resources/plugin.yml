@@ -1,0 +1,13 @@
+name: WinterFarming
+version: 2.1.6
+main: kr.xmas.winterfarming.WinterFarming
+api-version: '1.21.11'
+depend: [ItemsAdder]
+commands:
+  winterfarming:
+    description: WinterFarming 관리
+    usage: /winterfarming <give | remove | status>
+    permission: winterfarming.admin
+permissions:
+  winterfarming.admin:
+    default: op

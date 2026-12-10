@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/bell_ceiling",
+  "textures": {
+    "bar": "christmas:block/bell_garland"
+  }
+}

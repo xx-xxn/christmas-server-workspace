@@ -1,0 +1,9 @@
+name: WinterNPC
+version: 1.1.0
+main: kr.xmas.winternpc.WinterNPC
+api-version: '1.21.11'
+softdepend: [ItemsAdder, WinterEconomy]
+permissions:
+  winternpc.admin:
+    description: NPC 생성, 수정, 삭제 및 목록 관리
+    default: op

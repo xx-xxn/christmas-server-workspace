@@ -1,0 +1,13 @@
+name: WinterFishing
+version: 1.3.0
+main: kr.xmas.winterfishing.WinterFishing
+api-version: "1.21.11"
+depend: [ItemsAdder]
+description: Independent Christmas Vanilla+ winter fishing
+commands:
+  winterfish:
+    description: Winter fish admin and list
+    usage: /winterfish <list|give|reload>
+permissions:
+  winterfish.admin:
+    default: op
