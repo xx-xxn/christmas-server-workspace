@@ -24,10 +24,10 @@ import net.minecraft.world.item.ItemStack;
 public final class WinterShopClient implements ClientModInitializer {
     record Product(int slot, String name, long buy, long sell, long held, ItemStack stack) {}
     record View(UUID token, int page, int pages, long balance, String title,
-                int selected, int quantity, List<Product> products) {}
+                int selected, int quantity, long quote, List<Product> products) {}
 
     record Payload(byte[] data) implements CustomPacketPayload {
-        static final Type<Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("wintershop", "screen_v2"));
+        static final Type<Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("wintershop", "screen_v3"));
         static final StreamCodec<RegistryFriendlyByteBuf, Payload> CODEC = StreamCodec.of(
                 (buffer, payload) -> buffer.writeBytes(payload.data()),
                 buffer -> {
@@ -74,6 +74,7 @@ public final class WinterShopClient implements ClientModInitializer {
         String title = in.readUTF();
         int selected = in.readInt();
         int quantity = in.readUnsignedByte();
+        long quote = in.readLong();
         int count = in.readUnsignedByte();
         if (count > 8 || page < 0 || pages <= page || quantity < 1 || quantity > 64) {
             throw new IOException("Invalid WinterShop page");
@@ -99,7 +100,7 @@ public final class WinterShopClient implements ClientModInitializer {
             }
             products.add(new Product(slot, name, buy, sell, held, stack));
         }
-        return new View(token, page, pages, balance, title, selected, quantity, List.copyOf(products));
+        return new View(token, page, pages, balance, title, selected, quantity, quote, List.copyOf(products));
     }
 
     static void send(UUID token, int action, int value) {

@@ -12,7 +12,7 @@ args = parser.parse_args()
 index = {
     "formatVersion": 1,
     "game": "minecraft",
-    "versionId": "1.1.0",
+    "versionId": "1.2.0",
     "name": "WinterShop Client",
     "summary": "WinterShop screen for the Christmas Paper server.",
     "dependencies": {"minecraft": "1.21.11", "fabric-loader": "0.18.4"},
@@ -33,7 +33,7 @@ index = {
 with ZipFile(args.jar) as jar:
     metadata = json.loads(jar.read("fabric.mod.json"))
     if metadata["id"] != "wintershop" or metadata["version"] != index["versionId"]:
-        parser.error("Expected the remapped WinterShop Client 1.1.0 jar")
+        parser.error("Expected the remapped WinterShop Client 1.2.0 jar")
 
 with ZipFile(args.output, "w", ZIP_DEFLATED) as pack:
     pack.writestr("modrinth.index.json", json.dumps(index, indent=2))

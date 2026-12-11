@@ -1,0 +1,3 @@
+housing:
+  initial-price: 25000
+  price-multiplier: 2

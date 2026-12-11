@@ -110,8 +110,8 @@ final class ShopScreen extends Screen {
         action(graphics, 151, 155, 32, 20, "-1", "", FROST, q > 1, 3, q - 1);
         action(graphics, 237, 155, 32, 20, "+1", "", FROST, q < 64, 3, q + 1);
         action(graphics, 272, 155, 37, 20, "+10", "", FROST, q < 64, 3, Math.min(64, q + 10));
-        boolean overflow = product.buy() > Long.MAX_VALUE / q;
-        long total = overflow ? Long.MAX_VALUE : product.buy() * q;
+        long total = view.quote();
+        boolean overflow = total <= 0;
         center(graphics, overflow ? "금액 한도 초과" : "총액 " + won(total), WIDTH / 2, 187, BUY);
         action(graphics, 106, 213, 95, 25, "상품 목록", "", FROST, true, 5, 0);
         action(graphics, 219, 213, 95, 25, "구매 확정", "", BUY,

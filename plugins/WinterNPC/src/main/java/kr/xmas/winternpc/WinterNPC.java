@@ -53,6 +53,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
         entityKey = new NamespacedKey(this, "npc-id");
         store = new NpcStore(getDataFolder().toPath().resolve("npcs.yml"));
         try {
@@ -67,13 +68,28 @@ public final class WinterNPC extends JavaPlugin implements Listener {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
                 event -> commands.register(event.registrar()));
         getServer().getPluginManager().registerEvents(this, this);
+        LandDeeds deeds = null;
+        if (getServer().getPluginManager().isPluginEnabled("WorldGuard")
+                && getServer().getPluginManager().isPluginEnabled("ItemsAdder")) {
+            try {
+                deeds = new LandDeeds(this);
+                ChunkHousing housing = new ChunkHousing(this, deeds);
+                getServer().getPluginManager().registerEvents(housing, this);
+                getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+                    event.registrar().register("주택구역", "주택 구역 관리", housing.command(true));
+                    event.registrar().register("집문서", "청크 소유권 확정", housing.command(false));
+                });
+            } catch (IOException | org.bukkit.configuration.InvalidConfigurationException error) {
+                getLogger().log(Level.SEVERE, "집문서 저장 데이터를 불러오지 못했습니다.", error);
+            }
+        }
         if (getServer().getPluginManager().isPluginEnabled("WinterEconomy")
                 && getServer().getPluginManager().isPluginEnabled("ItemsAdder")) {
             try {
                 saveResource("shops.yml", false);
                 ShopCatalog catalog = new ShopCatalog(getDataFolder().toPath().resolve("shops.yml").toFile());
                 market = new ShopMarket(getDataFolder().toPath().resolve("shop-market.yml"));
-                shopMenu = new ShopMenu(this, store, catalog, market);
+                shopMenu = new ShopMenu(this, store, catalog, market, deeds);
                 getServer().getScheduler().runTaskTimer(this, () -> {
                     try { market.tick(); }
                     catch (IOException error) { getLogger().log(Level.WARNING, "상점 가격 기록을 저장하지 못했습니다.", error); }
@@ -81,7 +97,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
                 getServer().getPluginManager().registerEvents(shopMenu, this);
                 getServer().getMessenger().registerIncomingPluginChannel(this, ShopMenu.CHANNEL, shopMenu);
                 getServer().getMessenger().registerOutgoingPluginChannel(this, ShopMenu.CHANNEL);
-                ShopCommands shopCommands = new ShopCommands(this, store, catalog, market);
+                ShopCommands shopCommands = new ShopCommands(this, store, catalog, market, deeds);
                 getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
                         event -> event.registrar().register("상점", "NPC 상점 상품 관리", shopCommands));
             } catch (IOException | org.bukkit.configuration.InvalidConfigurationException error) {

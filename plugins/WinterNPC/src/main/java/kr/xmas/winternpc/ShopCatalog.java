@@ -121,7 +121,7 @@ final class ShopCatalog {
         return "npc-" + npc.id();
     }
 
-    int register(Shop shop, String id, ItemStack sample, String label) throws IOException {
+    int register(Shop shop, String id, ItemStack sample, String label, long initialBuy) throws IOException {
         for (Offer offer : shop.offers().values()) {
             boolean same = id != null ? id.equals(offer.item())
                     : offer.template() != null && offer.storedStack().isSimilar(sample);
@@ -129,7 +129,7 @@ final class ShopCatalog {
         }
         int slot = nextSlot(shop.offers());
         String template = id == null ? Base64.getEncoder().encodeToString(sample.asOne().serializeAsBytes()) : null;
-        update(shop, new Offer(slot, id, template, label, "", 0, 0));
+        update(shop, new Offer(slot, id, template, label, "", initialBuy, 0));
         return slot;
     }
 

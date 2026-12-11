@@ -6,11 +6,12 @@
 | 작업물 | 소스 | 설치본 |
 | --- | --- | --- |
 | WinterFarming 2.1.6 | [plugins/WinterFarming](plugins/WinterFarming) | [ZIP](artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip) |
-| WinterFishing 1.3.2 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [ZIP](artifacts/WinterFishing-1.3.2-Original-Art-Full.zip) |
-| WinterNPC 1.3.2 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [JAR](artifacts/WinterNPC-1.3.2.jar) |
+| WinterFishing 1.3.0 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [ZIP](artifacts/WinterFishing-1.3.0-Original-Art-Full.zip) |
+| WinterNPC 1.4.0 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [JAR](artifacts/WinterNPC-1.4.0.jar) |
+| WinterHousing 1.0.0 | [plugins/WinterNPC](plugins/WinterNPC) | [검수 ZIP](artifacts/WinterHousing-1.0.0-Review.zip) |
 | WinterTPA 1.0.0 | [plugins/WinterTPA](plugins/WinterTPA) | [JAR](artifacts/WinterTPA-1.0.0.jar) |
 | WinterVillage 1.2.1 | [plugins/WinterVillage](plugins/WinterVillage) | [JAR](artifacts/WinterVillage-1.2.1.jar) · [ItemsAdder](artifacts/WinterVillage-ItemsAdder-1.2.0.zip) |
-| WinterShop Client 1.1.0 | [mods/WinterShopClient](mods/WinterShopClient) | [Modrinth 팩](artifacts/WinterShop-Client-1.1.0.mrpack) |
+| WinterShop Client 1.2.0 | [mods/WinterShopClient](mods/WinterShopClient) | [Modrinth 팩](artifacts/WinterShop-Client-1.2.0.mrpack) |
 | WinterEconomy 1.0.1 | [plugins/WinterEconomy](plugins/WinterEconomy) | [ZIP](artifacts/WinterEconomy-1.0.1.zip) |
 | ChristmasVanillaPlus 0.3.0 · 1.21.11 이식 | [resource-packs/ChristmasVanillaPlus](resource-packs/ChristmasVanillaPlus) | [ZIP](artifacts/ChristmasVanillaPlus-Season-0.3.0-MC1.21.11.zip) |
 

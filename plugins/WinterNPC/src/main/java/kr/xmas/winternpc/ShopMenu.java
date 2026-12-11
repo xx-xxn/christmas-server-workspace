@@ -38,7 +38,7 @@ import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
 final class ShopMenu implements Listener, PluginMessageListener {
-    static final String CHANNEL = "wintershop:screen_v2";
+    static final String CHANNEL = "wintershop:screen_v3";
     private static final int CARD_WIDTH = 140;
     private static final int CARD_ROWS = 4;
     private static final int PAGE_SIZE = CARD_ROWS * 2;
@@ -47,21 +47,23 @@ final class ShopMenu implements Listener, PluginMessageListener {
     private final NpcStore npcs;
     private final ShopCatalog catalog;
     private final ShopMarket market;
+    private final LandDeeds deeds;
 
     private final Map<UUID, Screen> screens = new HashMap<>();
 
     private record Product(Offer offer, ItemStack sample, long held, long buy, long sell) {
         long price(boolean selling) { return selling ? sell : buy; }
     }
-    private record Screen(UUID player, UUID npc, Shop shop, int page, int quantity) {}
+    private record Screen(UUID player, UUID npc, Shop shop, int page, int quantity, long quote) {}
     private record ClientScreen(Screen screen, UUID token, List<Product> cards, Product selected, int lastPage) {}
     private final Map<UUID, ClientScreen> clientScreens = new HashMap<>();
 
-    ShopMenu(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market) {
+    ShopMenu(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market, LandDeeds deeds) {
         this.plugin = plugin;
         this.npcs = npcs;
         this.catalog = catalog;
         this.market = market;
+        this.deeds = deeds;
     }
 
     boolean open(Player player, Npc npc) {
@@ -105,17 +107,21 @@ final class ShopMenu implements Listener, PluginMessageListener {
             long slot = firstSlot + index;
             Offer offer = slot <= Integer.MAX_VALUE ? shop.offers().get((int) slot) : null;
             Product product = null;
-            if (offer != null && offer.enabled()) {
+            if (offer != null && offer.enabled() && (deeds != null || !LandDeeds.ID.equals(offer.item()))) {
                 ItemStack sample = ShopInventory.sample(offer);
                 if (sample != null) {
                     long held = ShopInventory.count(storage, offer.item(), sample);
-                    product = new Product(offer, sample, held, market.price(id, offer, false), market.price(id, offer, true));
+                    boolean deed = LandDeeds.ID.equals(offer.item());
+                    long sell = deed ? 0 : market.price(id, offer, true);
+                    long buy = deed ? deeds.quote(player.getUniqueId(), 1) : market.price(id, offer, false);
+                    if (buy > 0 || sell > 0) product = new Product(offer, sample, held, buy, sell);
                 }
             }
             cards.add(product);
             if (product != null && offer.buy() > 0 && offer.equals(selected)) chosen = product;
         }
-        Screen screen = new Screen(player.getUniqueId(), id, shop, current, quantity);
+        long quote = chosen == null ? 0 : buyQuote(player, id, chosen.offer(), quantity);
+        Screen screen = new Screen(player.getUniqueId(), id, shop, current, quantity, quote);
         if (player.getListeningPluginChannels().contains(CHANNEL)) {
             showClient(player, screen, npc.name(), cards, chosen, lastPage, balance.getAsLong());
             return;
@@ -141,14 +147,14 @@ final class ShopMenu implements Listener, PluginMessageListener {
             Product product = chosen;
             body.add(DialogBody.item(product.sample()).build());
             body.add(DialogBody.plainMessage(Component.text(ShopTitle.name(product.offer(), product.sample()) + " · " + quantity + "개")));
-            body.add(DialogBody.plainMessage(Component.text("총액 " + totalText(product.buy(), quantity), ShopTitle.GREEN)));
+            body.add(DialogBody.plainMessage(Component.text("총액 " + (quote < 0 ? "금액 한도 초과" : ShopTitle.won(quote)), ShopTitle.GREEN)));
             for (int delta : new int[]{-10, -1, 10, 1}) {
                 int next = Math.clamp(quantity + delta, 1, MAX_QUANTITY);
                 buttons.add(button((delta > 0 ? "+" : "") + delta + "개", screen,
                         next != quantity ? p -> show(p, id, current, product.offer(), next) : null));
             }
             buttons.add(button("상품 목록", screen, p -> show(p, id, current, null, 1)));
-            buttons.add(button("구매 확정", screen, p -> trade(p, screen, product, false)));
+            buttons.add(button("구매 확정", screen, quote > 0 && quote <= balance.getAsLong() ? p -> trade(p, screen, product, false) : null));
         }
         DialogBase base = DialogBase.builder(Component.text(npc.name()))
                 .body(body).pause(false).afterAction(DialogBase.DialogAfterAction.NONE).build();
@@ -173,6 +179,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
             out.writeUTF(shortText(title));
             out.writeInt(chosen == null ? 0 : chosen.offer().slot());
             out.writeByte(screen.quantity());
+            out.writeLong(screen.quote());
             out.writeByte(visible.size());
             for (Product product : visible) {
                 Offer offer = product.offer();
@@ -282,8 +289,10 @@ final class ShopMenu implements Listener, PluginMessageListener {
         return 0;
     }
 
-    private String totalText(long price, int quantity) {
-        return price > Long.MAX_VALUE / quantity ? "금액 한도 초과" : ShopTitle.won(price * quantity);
+    private long buyQuote(Player player, UUID npc, Offer offer, int quantity) {
+        if (LandDeeds.ID.equals(offer.item())) return deeds == null ? -1 : deeds.quote(player.getUniqueId(), quantity);
+        long price = market.price(npc, offer, false);
+        return price > Long.MAX_VALUE / quantity ? -1 : price * quantity;
     }
 
     private void trade(Player player, Screen screen, Product product, boolean selling) {
@@ -300,9 +309,12 @@ final class ShopMenu implements Listener, PluginMessageListener {
             return;
         }
         Offer offer = product.offer();
-        long unit = market.price(screen.npc(), offer, selling);
+        boolean deed = LandDeeds.ID.equals(offer.item());
+        if (deed && (deeds == null || selling)) return;
+        long unit = deed ? deeds.quote(player.getUniqueId(), 1) : market.price(screen.npc(), offer, selling);
         if (unit <= 0) return;
-        if (unit != product.price(selling)) {
+        long currentQuote = selling ? 0 : buyQuote(player, screen.npc(), offer, screen.quantity());
+        if (unit != product.price(selling) || (!selling && currentQuote != screen.quote())) {
             show(player, screen.npc(), screen.page(), selling ? null : offer, screen.quantity());
             error(player, "가격이 변동되었습니다. 새 가격을 확인해 주세요.");
             return;
@@ -315,12 +327,12 @@ final class ShopMenu implements Listener, PluginMessageListener {
             return;
         }
         if (!offer.enabled() || held < 1 || held > Integer.MAX_VALUE || (!selling && held > MAX_QUANTITY)
-                || unit > Long.MAX_VALUE / held) {
+                || (selling ? unit > Long.MAX_VALUE / held : currentQuote <= 0)) {
             error(player, "이 수량으로 거래할 수 없습니다.");
             return;
         }
         int count = (int) held;
-        long total = unit * count;
+        long total = selling ? unit * count : currentQuote;
         ItemStack[] update = ShopInventory.copy(original);
         if (selling) {
             if (!ShopInventory.remove(update, offer.item(), product.sample(), count)) {
@@ -334,13 +346,23 @@ final class ShopMenu implements Listener, PluginMessageListener {
                 return;
             }
         }
-        inventory.setStorageContents(update);
         Economy.Result result = selling ? economy.deposit(player.getUniqueId(), total) : economy.withdraw(player.getUniqueId(), total);
         if (result != Economy.Result.SUCCESS) {
-            inventory.setStorageContents(original);
             error(player, result == Economy.Result.INSUFFICIENT_FUNDS ? "잔액이 부족합니다." : "거래를 저장하지 못했습니다.");
             return;
         }
+        if (deed) {
+            try {
+                deeds.change(player.getUniqueId(), count);
+            } catch (IOException error) {
+                Economy.Result refund = economy.deposit(player.getUniqueId(), total);
+                plugin.getLogger().log(java.util.logging.Level.SEVERE, "집문서 구매 기록 저장 실패. 환불 결과: " + refund, error);
+                error(player, refund == Economy.Result.SUCCESS ? "구매 기록을 저장하지 못해 환불했습니다."
+                        : "집문서 구매 기록과 자동 환불을 처리하지 못했습니다. 관리자에게 문의하세요.");
+                return;
+            }
+        }
+        inventory.setStorageContents(update);
         if (selling) market.record(screen.npc(), offer.slot(), count, total);
         player.sendMessage(Component.text(selling ? "판매 완료. " : "구매 완료. ")
                 .append(Component.text(ShopTitle.name(offer, product.sample()) + " " + count + "개 "))

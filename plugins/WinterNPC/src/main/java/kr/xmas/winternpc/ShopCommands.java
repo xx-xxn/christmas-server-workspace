@@ -22,14 +22,16 @@ final class ShopCommands implements BasicCommand {
     private final WinterNPC plugin;
     private final ShopCatalog catalog;
     private final ShopMarket market;
+    private final LandDeeds deeds;
     private final NpcStore npcs;
     private final Map<UUID, UUID> selections = new HashMap<>();
 
-    ShopCommands(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market) {
+    ShopCommands(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market, LandDeeds deeds) {
         this.plugin = plugin;
         this.npcs = npcs;
         this.catalog = catalog;
         this.market = market;
+        this.deeds = deeds;
     }
 
     @Override public String permission() { return "winternpc.admin"; }
@@ -104,8 +106,15 @@ final class ShopCommands implements BasicCommand {
         var display = meta == null ? null : meta.displayName();
         String label = display == null ? ShopTitle.itemName(stack)
                 : PlainTextComponentSerializer.plainText().serialize(display);
-        int slot = catalog.register(shop, custom == null ? null : custom.getNamespacedID(), stack, label);
+        String id = custom == null ? null : custom.getNamespacedID();
+        boolean deed = LandDeeds.ID.equals(id);
+        if (deed && deeds == null) throw new IllegalArgumentException("집문서 등록에는 WorldGuard가 필요합니다.");
+        int slot = catalog.register(shop, id, stack, label, deed ? deeds.initialPrice() : 0);
         player.sendMessage(shop.title() + " " + slot + "번 슬롯에 " + label + " 등록 완료.");
+        if (deed) {
+            player.sendMessage("개인별 집문서 가격이 자동 적용됩니다. 기준가는 WinterNPC config.yml에서 설정하세요.");
+            return;
+        }
         player.sendMessage("/상점 수정 " + (custom == null ? stack.getType().getKey().asString() : custom.getNamespacedID())
                 + " <구매|판매> <금액>으로 가격을 설정하세요.");
     }
@@ -120,6 +129,9 @@ final class ShopCommands implements BasicCommand {
             throw new IllegalArgumentException("구매 또는 판매와 금액을 한 쌍 이상 입력하세요.");
         }
         Offer offer = findOffer(shop, String.join(" ", List.of(args).subList(1, firstPrice)));
+        if (LandDeeds.ID.equals(offer.item())) {
+            throw new IllegalArgumentException("집문서 가격은 WinterNPC config.yml에서 설정하세요.");
+        }
         long buy = offer.buy();
         long sell = offer.sell();
         boolean buySet = false;

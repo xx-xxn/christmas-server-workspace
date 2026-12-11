@@ -1,8 +1,8 @@
 name: WinterNPC
-version: 1.3.2
+version: 1.4.0
 main: kr.xmas.winternpc.WinterNPC
 api-version: '1.21.11'
-softdepend: [ItemsAdder, WinterEconomy, Multiverse-Core]
+softdepend: [ItemsAdder, WinterEconomy, Multiverse-Core, WorldGuard, WorldEdit]
 permissions:
   winternpc.admin:
     description: NPC 생성, 수정, 삭제 및 목록 관리
