@@ -1,4 +1,4 @@
-# WinterNPC 1.2.1
+# WinterNPC 1.2.2
 
 Paper 1.21.11과 Java 21에서 동작합니다. 다른 플러그인을 설치할 필요가 없습니다. 서버를 끄고 JAR를 `plugins/`에 넣은 다음 시작하세요. 관리 명령에는 OP 권한 또는 `winternpc.admin` 권한이 필요합니다.
 
@@ -44,13 +44,14 @@ mvn install:install-file -Dfile=ItemsAdder_4.0.18.jar -DgroupId=dev.lone -Dartif
 mvn install:install-file -Dfile=WinterEconomy-1.0.1.jar -DgroupId=kr.xmas -DartifactId=WinterEconomy -Dversion=1.0.1 -Dpackaging=jar
 ```
 
-## 1.2.1 NPC 상점
+## 1.2.2 NPC 상점
 
 별도 상점 화면을 사용하려면 접속자에게 [Fabric 클라이언트 팩](../../mods/WinterShopClient/README.md)을 배포합니다.
 모드 없이 접속한 플레이어도 기존 대화상자로 거래할 수 있습니다.
 
 Paper 1.21.11에서 ItemsAdder 4.0.18과 WinterEconomy를 함께 사용합니다.
 JAR를 교체하고 서버를 재시작하세요. NPC의 위치와 기존 상품 및 가격은 보존됩니다.
+`/상점 제거 <아이템 ID 또는 이름>`은 선택한 NPC에서 해당 등록을 삭제합니다. 제거와 수정 명령 뒤에 Tab을 누르면 상품 ID가 표시됩니다. ID나 이름이 중복되면 `#슬롯번호`로 지정할 수 있습니다.
 
 ```text
 /엔피씨 생성 광물상점 위치 정면 기능 상점
@@ -61,6 +62,7 @@ JAR를 교체하고 서버를 재시작하세요. NPC의 위치와 기존 상품
 
 상점 기능을 켠 NPC 이름을 선택한 뒤 주 손에 상품을 들고 등록하세요. 손에 든 아이템은 소모되지 않습니다.
 이름 또는 ID로 가격을 설정합니다. 예를 들어 금괴를 등록한 다음 `/상점 수정 금괴 판매 120`을 실행할 수 있습니다.
+`/상점 제거 <아이템 ID 또는 이름>`은 선택한 NPC에서 해당 등록을 삭제합니다. 제거와 수정 명령 뒤에 Tab을 누르면 상품 ID가 표시됩니다. ID나 이름이 중복되면 `#슬롯번호`로 지정할 수 있습니다.
 새 방향을 지정하면 같은 카드의 기존 방향을 대체하며, 활성 방향의 가격을 0원으로 바꾸면 그 카드를 끕니다.
 
 상점 기능만 켠 새 NPC의 첫 상품은 1번 슬롯입니다. 슬롯은 왼쪽 위에서 1·2 / 3·4 / 5·6 / 7·8 순서입니다.

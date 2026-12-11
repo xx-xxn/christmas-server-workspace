@@ -136,9 +136,20 @@ final class ShopCatalog {
     void update(Shop shop, Offer offer) throws IOException {
         NavigableMap<Integer, Offer> offers = new TreeMap<>(shop.offers());
         offers.put(offer.slot(), offer);
-        Shop changed = snapshot(shop.id(), shop.title(), offers);
+        save(snapshot(shop.id(), shop.title(), offers));
+    }
+
+    void remove(Shop shop, Offer offer) throws IOException {
+        NavigableMap<Integer, Offer> offers = new TreeMap<>(shop.offers());
+        if (!offers.remove(offer.slot(), offer)) {
+            throw new IllegalArgumentException("등록된 아이템을 찾을 수 없습니다.");
+        }
+        save(snapshot(shop.id(), shop.title(), offers));
+    }
+
+    private void save(Shop changed) throws IOException {
         Map<String, Shop> updated = new LinkedHashMap<>(shops);
-        updated.put(NpcStore.key(shop.id()), changed);
+        updated.put(NpcStore.key(changed.id()), changed);
 
         YamlConfiguration yaml = new YamlConfiguration();
         ConfigurationSection entries = yaml.createSection("shops");

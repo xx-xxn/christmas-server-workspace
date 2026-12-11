@@ -40,7 +40,7 @@ final class ShopCommands implements BasicCommand {
             return;
         }
         if (args.length == 0) {
-            player.sendMessage("/상점 선택 <NPC 이름> | /상점 등록 | /상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액>");
+            player.sendMessage("/상점 선택 <NPC 이름> | /상점 등록 | /상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액> | /상점 제거 <아이템 ID 또는 이름>");
             return;
         }
         try {
@@ -56,6 +56,7 @@ final class ShopCommands implements BasicCommand {
                 }
                 case "등록" -> register(player, args, selected(player));
                 case "수정" -> price(player, args, selected(player));
+                case "제거" -> remove(player, args, selected(player));
                 default -> player.sendMessage("/상점 명령으로 사용법을 확인하세요.");
             }
         } catch (IllegalArgumentException error) {
@@ -67,16 +68,19 @@ final class ShopCommands implements BasicCommand {
     }
 
     private Shop selected(Player player) {
+        Npc npc = selectedNpc(player);
+        if (npc == null) throw new IllegalArgumentException("/상점 선택 <NPC 이름>을 먼저 실행하세요.");
+        return catalog.editable(npc);
+    }
+
+    private Npc selectedNpc(Player player) {
         UUID id = selections.get(player.getUniqueId());
         Npc npc = id == null ? null : npcs.get(id);
         if (id == null) {
             List<Npc> vendors = vendors();
             if (vendors.size() == 1) npc = vendors.getFirst();
         }
-        if (npc == null || !npc.actions().contains(Action.SHOP)) {
-            throw new IllegalArgumentException("/상점 선택 <NPC 이름>을 먼저 실행하세요.");
-        }
-        return catalog.editable(npc);
+        return npc != null && npc.actions().contains(Action.SHOP) ? npc : null;
     }
 
     private List<Npc> vendors() {
@@ -103,13 +107,7 @@ final class ShopCommands implements BasicCommand {
         if (args.length < 4) {
             throw new IllegalArgumentException("/상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액>");
         }
-        String name = NpcStore.key(String.join(" ", List.of(args).subList(1, args.length - 2)));
-        List<Offer> matches = shop.offers().values().stream().filter(offer -> offer.lookupId().equalsIgnoreCase(name)).toList();
-        if (matches.isEmpty()) {
-            matches = shop.offers().values().stream().filter(offer -> NpcStore.key(offer.label()).equals(name) || NpcStore.key(ShopTitle.name(offer)).equals(name)).toList();
-        }
-        if (matches.isEmpty()) throw new IllegalArgumentException("등록된 아이템을 찾을 수 없습니다.");
-        if (matches.size() > 1) throw new IllegalArgumentException("상품이 여럿입니다. 고유한 아이템 ID 또는 표시 이름을 입력하세요.");
+        Offer offer = findOffer(shop, String.join(" ", List.of(args).subList(1, args.length - 2)));
         String mode = args[args.length - 2];
         if (!mode.equals("구매") && !mode.equals("판매")) throw new IllegalArgumentException("구매 또는 판매를 입력하세요.");
         long value;
@@ -119,7 +117,6 @@ final class ShopCommands implements BasicCommand {
             throw new IllegalArgumentException("가격은 원 단위의 숫자로 입력하세요.");
         }
         if (value < 0) throw new IllegalArgumentException("가격은 0원 이상이어야 합니다.");
-        Offer offer = matches.getFirst();
         if (value == 0 && offer.price(mode.equals("판매")) == 0) {
             player.sendMessage("이 상품의 " + mode + "가 이미 꺼져 있습니다.");
             return;
@@ -132,14 +129,55 @@ final class ShopCommands implements BasicCommand {
                 + (value == 0 ? "꺼짐" : ShopTitle.won(value)));
     }
 
+    private void remove(Player player, String[] args, Shop shop) throws IOException {
+        if (args.length < 2 || args[1].isBlank()) {
+            throw new IllegalArgumentException("/상점 제거 <아이템 ID 또는 이름>");
+        }
+        String input = String.join(" ", List.of(args).subList(1, args.length));
+        Offer offer = findOffer(shop, input);
+        String label = ShopTitle.name(offer);
+        catalog.remove(shop, offer);
+        player.sendMessage(shop.title() + " " + offer.slot() + "번 슬롯에서 " + label + " 제거 완료.");
+    }
+
+    private Offer findOffer(Shop shop, String input) {
+        String name = NpcStore.key(input);
+        List<Offer> matches = shop.offers().values().stream()
+                .filter(offer -> name.equals(offer.lookupId()) || name.equals("#" + offer.slot())).toList();
+        if (matches.isEmpty()) {
+            matches = shop.offers().values().stream()
+                    .filter(offer -> NpcStore.key(offer.label()).equals(name)
+                            || NpcStore.key(ShopTitle.name(offer)).equals(name)).toList();
+        }
+        if (matches.isEmpty()) throw new IllegalArgumentException("등록된 아이템을 찾을 수 없습니다.");
+        if (matches.size() > 1) {
+            String slots = String.join(", ", matches.stream().map(offer -> "#" + offer.slot()).toList());
+            throw new IllegalArgumentException("상품이 여럿입니다. 고유한 아이템 ID 또는 슬롯 번호(" + slots + ")를 입력하세요.");
+        }
+        return matches.getFirst();
+    }
+
     @Override public Collection<String> suggest(CommandSourceStack source, String[] args) {
         if (!source.getSender().hasPermission(permission())) return List.of();
         if (args.length <= 1) {
             String prefix = args.length == 0 ? "" : args[0];
-            return List.of("선택", "등록", "수정").stream().filter(word -> word.startsWith(prefix)).toList();
+            return List.of("선택", "등록", "수정", "제거").stream().filter(word -> word.startsWith(prefix)).toList();
         }
         if (args[0].equals("선택") && args.length == 2) {
             return vendors().stream().map(Npc::name).filter(name -> name.startsWith(args[1])).toList();
+        }
+        if (args.length == 2 && (args[0].equals("제거") || args[0].equals("수정"))
+                && source.getSender() instanceof Player player) {
+            Npc npc = selectedNpc(player);
+            Shop shop = npc == null ? null : catalog.forNpc(npc);
+            if (shop == null) return List.of();
+            String prefix = NpcStore.key(args[1]);
+            return shop.offers().values().stream().map(Offer::lookupId).distinct()
+                    .filter(id -> id.startsWith(prefix) || (prefix.indexOf(':') < 0
+                            && id.substring(id.indexOf(':') + 1).startsWith(prefix))).toList();
+        }
+        if (args.length == 3 && args[0].equals("수정")) {
+            return List.of("구매", "판매").stream().filter(mode -> mode.startsWith(args[2])).toList();
         }
         return List.of();
     }
