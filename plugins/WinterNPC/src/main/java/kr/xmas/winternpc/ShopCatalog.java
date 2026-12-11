@@ -19,10 +19,17 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import kr.xmas.winternpc.NpcStore.Npc;
 
 final class ShopCatalog {
     record Offer(int slot, String item, String template, String label, String grade, long buy, long sell) {
         long price(boolean selling) { return selling ? sell : buy; }
+        boolean enabled() { return (buy > 0) != (sell > 0); }
+        boolean selling() { return sell > 0; }
+
+        String lookupId() {
+            return item != null ? item : storedStack().getType().getKey().asString();
+        }
 
         Offer priced(long buy, long sell) {
             return new Offer(slot, item, template, label, grade, buy, sell);
@@ -101,7 +108,20 @@ final class ShopCatalog {
     }
 
     Shop get(String name) { return name == null ? null : shops.get(NpcStore.key(name)); }
-    List<String> names() { return shops.values().stream().map(Shop::id).toList(); }
+    Shop forNpc(Npc npc) {
+        Shop personal = get(npcKey(npc));
+        if (personal != null) return personal;
+        return get(npc.shop());
+    }
+
+    Shop editable(Npc npc) {
+        Shop current = forNpc(npc);
+        return snapshot(npcKey(npc), npc.name(), current == null ? new TreeMap<>() : current.offers());
+    }
+
+    private String npcKey(Npc npc) {
+        return "npc-" + npc.id();
+    }
     boolean overlay() { return overlay; }
 
     int register(Shop shop, String id, ItemStack sample, String label) throws IOException {

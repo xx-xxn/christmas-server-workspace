@@ -31,15 +31,11 @@ def card_panel(name):
         draw.rectangle((6, 31, 169, 94), outline="#8bb7c5", fill="#1d3846")
         for x in (9, 27, 117, 135):
             draw.rectangle((x-2, 51, x+15, 69), outline="#698d9a", fill="#234756")
-    else:
-        for mode, x in (("buy", 133), ("sell", 151)):
-            draw.rectangle((x, 4, x+17, 19), outline="#a9d5e2" if mode == name else "#5c7885",
-                           fill="#31596a" if mode == name else "#1d3846")
     draw.line((5, 103, 170, 103), fill="#7494a3")
     panel.save(textures / f"{name}.png")
     write_font(name, [{"type":"bitmap", "file":f"wintershop:{name}.png", "height":126,"ascent":13,"chars":["\ue100"]}])
 
-for display in ("buy","sell","confirm"):
+for display in ("buy","confirm"):
     card_panel(display)
 
 path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
