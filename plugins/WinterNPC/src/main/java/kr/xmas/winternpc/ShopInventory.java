@@ -2,6 +2,7 @@ package kr.xmas.winternpc;
 
 import dev.lone.itemsadder.api.CustomStack;
 import org.bukkit.inventory.ItemStack;
+import kr.xmas.winternpc.ShopCatalog.Offer;
 
 final class ShopInventory {
     private ShopInventory() {}
@@ -12,22 +13,29 @@ final class ShopInventory {
         return copied;
     }
 
-    private static boolean matches(ItemStack item, String id) {
+    static ItemStack sample(Offer offer) {
+        if (offer.item() == null) return offer.storedStack();
+        CustomStack custom = CustomStack.getInstance(offer.item());
+        return custom == null ? null : custom.getItemStack().clone();
+    }
+
+    private static boolean matches(ItemStack item, String id, ItemStack sample) {
         if (item == null || item.isEmpty()) return false;
+        if (id == null) return item.isSimilar(sample);
         CustomStack custom = CustomStack.byItemStack(item);
         return custom != null && id.equals(custom.getNamespacedID());
     }
 
-    static long count(ItemStack[] items, String id) {
+    static long count(ItemStack[] items, String id, ItemStack sample) {
         long total = 0;
-        for (ItemStack item : items) if (matches(item, id)) total += item.getAmount();
+        for (ItemStack item : items) if (matches(item, id, sample)) total += item.getAmount();
         return total;
     }
 
-    static boolean remove(ItemStack[] items, String id, int amount) {
+    static boolean remove(ItemStack[] items, String id, ItemStack sample, int amount) {
         for (int i = 0; i < items.length && amount > 0; i++) {
             ItemStack item = items[i];
-            if (!matches(item, id)) continue;
+            if (!matches(item, id, sample)) continue;
             int taken = Math.min(item.getAmount(), amount);
             item.setAmount(item.getAmount() - taken);
             amount -= taken;

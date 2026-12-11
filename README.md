@@ -7,7 +7,7 @@
 | --- | --- | --- |
 | WinterFarming 2.1.6 | [plugins/WinterFarming](plugins/WinterFarming) | [ZIP](artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip) |
 | WinterFishing 1.3.0 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [ZIP](artifacts/WinterFishing-1.3.0-Original-Art-Full.zip) |
-| WinterNPC 1.1.0 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [ZIP](artifacts/WinterNPC-1.1.0-Shop.zip) |
+| WinterNPC 1.1.1 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [ZIP](artifacts/WinterNPC-1.1.1-Shop.zip) |
 | WinterEconomy 1.0.1 | [plugins/WinterEconomy](plugins/WinterEconomy) | [ZIP](artifacts/WinterEconomy-1.0.1.zip) |
 | ChristmasVanillaPlus 0.3.0 · 1.21.11 이식 | [resource-packs/ChristmasVanillaPlus](resource-packs/ChristmasVanillaPlus) | [ZIP](artifacts/ChristmasVanillaPlus-Season-0.3.0-MC1.21.11.zip) |
 

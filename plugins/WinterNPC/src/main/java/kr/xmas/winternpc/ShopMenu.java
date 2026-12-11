@@ -1,6 +1,5 @@
 package kr.xmas.winternpc;
 
-import dev.lone.itemsadder.api.CustomStack;
 import dev.lone.itemsadder.api.ItemsAdder;
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +62,7 @@ final class ShopMenu implements Listener {
 
     boolean open(Player player, Npc npc) {
         if (!npc.actions().contains(Action.SHOP)) return false;
-        show(player, npc.id(), false, 0, null, 1);
+        show(player, npc.id(), false, -1, null, 1);
         return true;
     }
 
@@ -94,19 +93,25 @@ final class ShopMenu implements Listener {
             return;
         }
         ItemStack[] storage = player.getInventory().getStorageContents();
-        List<Product> products = new ArrayList<>();
-        for (Offer offer : shop.offers()) {
-            if (offer.price(selling) == 0) continue;
-            CustomStack stack = CustomStack.getInstance(offer.item());
-            if (stack == null) continue;
-            long held = ShopInventory.count(storage, offer.item());
-            if (!selling || held > 0) products.add(new Product(offer, stack.getItemStack().clone(), held));
+        int lastPage = shop.offers().isEmpty() ? 0 : (shop.offers().lastKey() - 1) / PAGE_SIZE;
+        int current = page < 0 ? firstVisiblePage(shop, selling, storage) : Math.min(page, lastPage);
+        long firstSlot = (long) current * PAGE_SIZE + 1;
+        List<Product> cards = new ArrayList<>(PAGE_SIZE);
+        Product chosen = null;
+        for (int index = 0; index < PAGE_SIZE; index++) {
+            long slot = firstSlot + index;
+            Offer offer = slot <= Integer.MAX_VALUE ? shop.offers().get((int) slot) : null;
+            Product product = null;
+            if (offer != null && offer.price(selling) > 0) {
+                ItemStack sample = ShopInventory.sample(offer);
+                if (sample != null) {
+                    long held = ShopInventory.count(storage, offer.item(), sample);
+                    if (!selling || held > 0) product = new Product(offer, sample, held);
+                }
+            }
+            cards.add(product);
+            if (product != null && offer.equals(selected)) chosen = product;
         }
-        Product chosen = products.stream().filter(product -> product.offer().equals(selected)).findFirst().orElse(null);
-        int lastPage = Math.max(0, (products.size() - 1) / PAGE_SIZE);
-        int current = Math.max(0, Math.min(page, lastPage));
-        int start = current * PAGE_SIZE;
-        List<Product> cards = products.subList(start, Math.min(products.size(), start + PAGE_SIZE));
         boolean overlay = catalog.overlay();
         var model = new Model(shop, selling, current, cards, chosen, quantity, balance.getAsLong(), overlay);
         var screen = new Screen(player.getUniqueId(), id, model);
@@ -114,6 +119,17 @@ final class ShopMenu implements Listener {
         screen.inventory = Bukkit.createInventory(screen, SIZE, title);
         fill(screen.inventory, model, lastPage);
         player.openInventory(screen.inventory);
+    }
+
+    private int firstVisiblePage(Shop shop, boolean selling, ItemStack[] storage) {
+        for (Offer offer : shop.offers().values()) {
+            if (offer.price(selling) <= 0) continue;
+            ItemStack sample = ShopInventory.sample(offer);
+            if (sample != null && (!selling || ShopInventory.count(storage, offer.item(), sample) > 0)) {
+                return (offer.slot() - 1) / PAGE_SIZE;
+            }
+        }
+        return 0;
     }
 
     private Component title(Model m, int pages) {
@@ -124,6 +140,7 @@ final class ShopMenu implements Listener {
             title.line(133, 5, "구매", NamedTextColor.WHITE, 18).line(151, 5, "판매", NamedTextColor.WHITE, 18);
             for (int i = 0; i < m.cards().size(); i++) {
                 Product p = m.cards().get(i);
+                if (p == null) continue;
                 int x = 26 + (i % 2) * 90, y = 34 + (i / 2) * 18;
                 title.line(x, y, p.offer().label(), NamedTextColor.WHITE, 53);
                 long price = p.offer().price(m.selling());
@@ -133,7 +150,7 @@ final class ShopMenu implements Listener {
                     title.line(x + 35, y + 8, "x" + p.held(), ShopTitle.MUTED, 24);
                 }
             }
-            if (m.cards().isEmpty()) title.line(14, 52, "거래 가능한 품목이 없습니다", ShopTitle.MUTED, 145);
+            if (m.cards().stream().allMatch(java.util.Objects::isNull)) title.line(14, 52, "거래 가능한 품목이 없습니다", ShopTitle.MUTED, 145);
             title.line(83, 110, "<", NamedTextColor.WHITE, 6)
                     .line(92, 110, (m.page() + 1) + "/" + pages, NamedTextColor.WHITE, 30)
                     .line(119, 110, ">", NamedTextColor.WHITE, 6)
@@ -156,6 +173,7 @@ final class ShopMenu implements Listener {
         if (model.selected() == null) {
             for (int i = 0; i < model.cards().size(); i++) {
                 Product p = model.cards().get(i);
+                if (p == null) continue;
                 inventory.setItem(9 + (i / 2) * 9 + (i % 2) * 5, productIcon(p, model.selling()));
             }
             if (model.overlay()) return;
@@ -190,7 +208,8 @@ final class ShopMenu implements Listener {
         item.editMeta(meta -> {
             String grade = p.offer().grade();
             meta.displayName(Component.text((grade.isEmpty() ? "" : grade + " ") + p.offer().label()));
-            meta.lore(List.of(Component.text("보유 " + p.held() + "개", ShopTitle.MUTED),
+            meta.lore(List.of(Component.text("슬롯 " + p.offer().slot(), ShopTitle.MUTED),
+                    Component.text("보유 " + p.held() + "개", ShopTitle.MUTED),
                     Component.text("개당 ").append(Component.text(ShopTitle.won(p.offer().price(selling)), ShopTitle.GREEN))));
         });
         return item;
@@ -232,16 +251,16 @@ final class ShopMenu implements Listener {
         Model m = screen.model;
         if (m.selected() == null) {
             switch (slot) {
-                case 7, 8 -> show(player, screen.npc, slot == 8, 0, null, 1);
-                case 49 -> show(player, screen.npc, m.selling(), m.page() - 1, null, 1);
+                case 7, 8 -> show(player, screen.npc, slot == 8, -1, null, 1);
+                case 49 -> show(player, screen.npc, m.selling(), Math.max(0, m.page() - 1), null, 1);
                 case 51 -> show(player, screen.npc, m.selling(), m.page() + 1, null, 1);
                 case 53 -> player.closeInventory();
                 default -> {
                     int row = slot / 9 - 1, column = slot % 9;
                     if (row < 0 || row > 2 || column == 4) return;
                     int entry = row * 2 + (column >= 5 ? 1 : 0);
-                    if (entry < m.cards().size()) show(player, screen.npc, m.selling(), m.page(),
-                            m.cards().get(entry).offer(), 1);
+                    Product product = m.cards().get(entry);
+                    if (product != null) show(player, screen.npc, m.selling(), m.page(), product.offer(), 1);
                 }
             }
             return;
@@ -290,13 +309,13 @@ final class ShopMenu implements Listener {
         ItemStack[] original = ShopInventory.copy(inventory.getStorageContents());
         ItemStack[] update = ShopInventory.copy(original);
         if (m.selling()) {
-            if (!ShopInventory.remove(update, offer.item(), count)) {
+            if (!ShopInventory.remove(update, offer.item(), m.selected().sample(), count)) {
                 error(player, "판매할 아이템이 부족합니다.");
                 return;
             }
         } else {
-            CustomStack fresh = CustomStack.getInstance(offer.item());
-            if (fresh == null || !ShopInventory.add(update, fresh.getItemStack(), count, inventory.getMaxStackSize())) {
+            ItemStack fresh = ShopInventory.sample(offer);
+            if (fresh == null || !ShopInventory.add(update, fresh, count, inventory.getMaxStackSize())) {
                 error(player, "상품을 받으려면 인벤토리 공간이 필요합니다.");
                 return;
             }
