@@ -43,13 +43,11 @@ final class ShopCatalog {
     private static final Pattern ITEM_ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
     private final Map<String, Shop> shops = new LinkedHashMap<>();
     private final Path file;
-    private final boolean overlay;
 
     ShopCatalog(File file) throws IOException, InvalidConfigurationException {
         this.file = file.toPath();
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.load(file);
-        overlay = yaml.getBoolean("overlay", true);
         ConfigurationSection entries = yaml.getConfigurationSection("shops");
         if (entries == null) throw new InvalidConfigurationException("상점 목록이 없습니다.");
         for (String id : entries.getKeys(false)) {
@@ -122,7 +120,6 @@ final class ShopCatalog {
     private String npcKey(Npc npc) {
         return "npc-" + npc.id();
     }
-    boolean overlay() { return overlay; }
 
     int register(Shop shop, String id, ItemStack sample, String label) throws IOException {
         for (Offer offer : shop.offers().values()) {
@@ -144,7 +141,6 @@ final class ShopCatalog {
         updated.put(NpcStore.key(shop.id()), changed);
 
         YamlConfiguration yaml = new YamlConfiguration();
-        yaml.set("overlay", overlay);
         ConfigurationSection entries = yaml.createSection("shops");
         for (Shop entry : updated.values()) {
             ConfigurationSection section = entries.createSection(entry.id());

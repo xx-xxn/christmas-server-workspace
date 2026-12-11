@@ -1,5 +1,4 @@
 # 카드 텍스처를 합친 팩을 적용한 후 사용합니다.
-overlay: true
 shops:
   겨울시장:
     title: 겨울시장

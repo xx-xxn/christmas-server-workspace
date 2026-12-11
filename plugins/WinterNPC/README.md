@@ -1,4 +1,4 @@
-# WinterNPC 1.1.3
+# WinterNPC 1.1.4
 
 Paper 1.21.11과 Java 21에서 동작합니다. 다른 플러그인을 설치할 필요가 없습니다. 서버를 끄고 JAR를 `plugins/`에 넣은 다음 시작하세요. 관리 명령에는 OP 권한 또는 `winternpc.admin` 권한이 필요합니다.
 
@@ -44,10 +44,10 @@ mvn install:install-file -Dfile=ItemsAdder_4.0.18.jar -DgroupId=dev.lone -Dartif
 mvn install:install-file -Dfile=WinterEconomy-1.0.1.jar -DgroupId=kr.xmas -DartifactId=WinterEconomy -Dversion=1.0.1 -Dpackaging=jar
 ```
 
-## 1.1.3 NPC 상점
+## 1.1.4 NPC 상점
 
 Paper 1.21.11에서 ItemsAdder 4.0.18과 WinterEconomy를 함께 사용합니다.
-JAR와 상점 UI 리소스팩을 교체하세요. NPC의 위치와 기존 설정은 보존됩니다.
+JAR를 교체하고 서버를 재시작하세요. NPC의 위치와 기존 상품 및 가격은 보존됩니다.
 
 ```text
 /엔피씨 생성 광물상점 위치 정면 기능 상점
@@ -69,14 +69,8 @@ JAR와 상점 UI 리소스팩을 교체하세요. NPC의 위치와 기존 설정
 판매 카드는 클릭할 때 보관 인벤토리에 있는 해당 아이템 전량을 팔고 원 단위 잔액을 지급합니다.
 등록과 가격 변경은 관리자 권한으로 실행되며 `plugins/WinterNPC/shops.yml`에 즉시 저장됩니다.
 
-### 카드 리소스팩
+### 상점 화면
 
-- 개인 클라이언트에서 확인하려면 새 `WinterShop-ResourcePack.zip`을 Minecraft 1.21.11의 `resourcepacks` 폴더에 넣고 활성화합니다.
-- 서버에서 배포하려면 ZIP을 풀어 `plugins/WinterNPC/resource pack/assets`가 존재하도록 배치합니다.
-  ItemsAdder의 `config.yml`에 있는 `merge_other_plugins_resourcepacks_folders` 목록에
-  `WinterNPC/resource pack`을 추가한 뒤 서버를 재시작하고 `/iazip`을 실행합니다.
-- 리소스팩 적용 전에도 상점 기능을 시험하려면 `shops.yml`의 `overlay`를 `false`로 변경하고 서버를 다시 시작합니다.
-
-카드는 한 페이지에 8개이며 거래 버튼 위치에서 클릭합니다. 보유량이 없는 판매 카드는 비활성 상태로 표시됩니다.
-카드에서 줄여 표시한 상품명, 수량 및 가격은 아이콘에 마우스를 올리면 전체 값을 확인할 수 있습니다.
-인게임 설정의 GUI 크기에 따라 카드 화면 크기가 달라집니다.
+NPC를 누르면 보관함 없이 상품 8개가 두 열로 표시됩니다. 구매 수량 화면에서 아이템과 총액을 확인할 수 있습니다.
+상점 화면은 기본 클라이언트 대화상자와 글꼴을 사용합니다. 기존 WinterShop 오버레이는 제거해도 됩니다.
+ItemsAdder의 커스텀 아이템은 서버가 배포하는 기존 팩을 사용합니다.
