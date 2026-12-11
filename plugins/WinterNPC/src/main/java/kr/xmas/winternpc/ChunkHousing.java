@@ -69,9 +69,23 @@ final class ChunkHousing implements Listener {
     }
 
     private void manage(Player player, String[] args) {
+        if (args.length >= 2 && args[0].equals("월드")) {
+            String name = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+            World world = plugin.getServer().getWorld(name);
+            if (world == null || manager(world) == null) {
+                player.sendMessage("WorldGuard를 사용할 수 있는 로드된 월드 이름을 입력하세요.");
+                return;
+            }
+            plugin.getConfig().set("housing.allowed-world", world.getUID().toString());
+            plugin.saveConfig();
+            starts.clear();
+            requests.clear();
+            player.sendMessage(world.getName() + " 월드에서 보호 구역과 겹치지 않는 청크를 구매할 수 있습니다.");
+            return;
+        }
         Plot here = Plot.at(player.getLocation());
         if (args.length != 1) {
-            player.sendMessage("/주택구역 시작 | 끝 | 소유해제");
+            player.sendMessage("/주택구역 월드 <월드 이름> | 소유해제");
             return;
         }
         switch (args[0]) {
@@ -86,6 +100,7 @@ final class ChunkHousing implements Listener {
                     return;
                 }
                 var config = plugin.getConfig();
+                config.set("housing.allowed-world", null);
                 config.set("housing.area.world", here.world().toString());
                 config.set("housing.area.min-x", Math.min(start.x(), here.x()));
                 config.set("housing.area.max-x", Math.max(start.x(), here.x()));
@@ -96,12 +111,14 @@ final class ChunkHousing implements Listener {
                 player.sendMessage("두 모서리 사이를 주택 구역으로 설정했습니다.");
             }
             case "소유해제" -> reclaim(player, here);
-            default -> player.sendMessage("/주택구역 시작 | 끝 | 소유해제");
+            default -> player.sendMessage("/주택구역 월드 <월드 이름> | 소유해제");
         }
     }
 
     private boolean available(Plot plot) {
         var config = plugin.getConfig();
+        String allowedWorld = config.getString("housing.allowed-world");
+        if (allowedWorld != null) return plot.world().toString().equals(allowedWorld);
         return plot.world().toString().equals(config.getString("housing.area.world"))
                 && plot.x() >= config.getInt("housing.area.min-x") && plot.x() <= config.getInt("housing.area.max-x")
                 && plot.z() >= config.getInt("housing.area.min-z") && plot.z() <= config.getInt("housing.area.max-z");

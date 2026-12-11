@@ -1,4 +1,4 @@
-# WinterNPC 1.4.0
+# WinterNPC 1.4.1
 
 Paper 1.21.11과 Java 21에서 동작합니다. 다른 플러그인을 설치할 필요가 없습니다. 서버를 끄고 JAR를 `plugins/`에 넣은 다음 시작하세요. 관리 명령에는 OP 권한 또는 `winternpc.admin` 권한이 필요합니다.
 
@@ -44,7 +44,7 @@ mvn install:install-file -Dfile=ItemsAdder_4.0.18.jar -DgroupId=dev.lone -Dartif
 mvn install:install-file -Dfile=WinterEconomy-1.0.1.jar -DgroupId=kr.xmas -DartifactId=WinterEconomy -Dversion=1.0.1 -Dpackaging=jar
 ```
 
-## 1.4.0 NPC 상점
+## 1.4.1 NPC 상점
 
 별도 상점 화면을 사용하려면 접속자에게 [Fabric 클라이언트 팩](../../mods/WinterShopClient/README.md)을 배포합니다.
 모드 없이 접속한 플레이어도 기존 대화상자로 거래할 수 있습니다.
@@ -113,7 +113,7 @@ ItemsAdder의 커스텀 아이템은 서버가 배포하는 기존 팩을 사용
 
 Paper 1.21.11과 Java 21에서 WorldEdit 7.3.19, WorldGuard 7.0.16으로 검증했습니다. ItemsAdder도 필요합니다. `WinterHousing-ItemsAdder-1.0.0.zip`을 `plugins/ItemsAdder`에 풀고 서버 재시작 뒤 `/iazip`을 실행합니다.
 
-1. OP가 주택 구역의 한쪽 모서리 청크에 서서 `/주택구역 시작`을 실행하고, 반대쪽 모서리에서 `/주택구역 끝`을 실행합니다. 두 청크를 포함하는 직사각형이 구매 가능 구역입니다.
+1. OP가 `/주택구역 월드 <월드 이름>`을 한 번 실행합니다. 선택한 월드에서 기존 WorldGuard 보호 구역과 겹치지 않는 청크를 구매할 수 있습니다. 월드를 지정하기 전에는 기존에 설정한 직사각형 구역이 계속 적용됩니다.
 2. `/iaget winterhousing:land_deed`로 집문서를 얻고 상점을 선택한 뒤, 집문서를 손에 들어 `/상점 등록`을 실행합니다. 구매가가 자동으로 켜집니다.
 3. 플레이어가 NPC에게 집문서를 구매한 뒤, F3+G로 경계를 보고 주택 구역의 바닥을 주 손으로 우클릭합니다. [구매 확정]을 누르면 집문서 1장을 써서 해당 청크의 WorldGuard 소유권을 등록합니다. 기존 보호 구역과 겹치는 청크는 구매할 수 없습니다.
 4. OP는 회수할 청크에 서서 `/주택구역 소유해제`를 실행합니다. 해당 청크의 집문서 구역만 제거하고 이전 소유자의 누적 구매 횟수를 1회 차감합니다. 잔액은 변동하지 않습니다.

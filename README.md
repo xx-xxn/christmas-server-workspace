@@ -7,8 +7,8 @@
 | --- | --- | --- |
 | WinterFarming 2.1.6 | [plugins/WinterFarming](plugins/WinterFarming) | [ZIP](artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip) |
 | WinterFishing 1.3.0 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [ZIP](artifacts/WinterFishing-1.3.0-Original-Art-Full.zip) |
-| WinterNPC 1.4.0 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [JAR](artifacts/WinterNPC-1.4.0.jar) |
-| WinterHousing 1.0.0 | [plugins/WinterNPC](plugins/WinterNPC) | [검수 ZIP](artifacts/WinterHousing-1.0.0-Review.zip) |
+| WinterNPC 1.4.1 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [JAR](artifacts/WinterNPC-1.4.1.jar) |
+| WinterHousing 1.0.0 | [plugins/WinterNPC](plugins/WinterNPC) | [ItemsAdder 팩](artifacts/WinterHousing-ItemsAdder-1.0.0.zip) |
 | WinterTPA 1.0.0 | [plugins/WinterTPA](plugins/WinterTPA) | [JAR](artifacts/WinterTPA-1.0.0.jar) |
 | WinterVillage 1.2.1 | [plugins/WinterVillage](plugins/WinterVillage) | [JAR](artifacts/WinterVillage-1.2.1.jar) · [ItemsAdder](artifacts/WinterVillage-ItemsAdder-1.2.0.zip) |
 | WinterShop Client 1.2.0 | [mods/WinterShopClient](mods/WinterShopClient) | [Modrinth 팩](artifacts/WinterShop-Client-1.2.0.mrpack) |
