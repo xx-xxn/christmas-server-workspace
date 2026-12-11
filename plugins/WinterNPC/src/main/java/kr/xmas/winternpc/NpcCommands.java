@@ -74,7 +74,8 @@ final class NpcCommands {
             for (String value : List.of("켜기", "끄기")) result.add(name + " 바라보기 " + value);
             for (String value : List.of("이동", "상점", "이동,상점", "없음")) result.add(name + " 기능 " + value);
             result.add(name + " 상점 없음");
-            plugin.getServer().getWorlds().forEach(world -> result.add(name + " 목적지 " + world.getName()));
+            result.add(name + " 목적지 없음");
+            MultiverseSpawns.names(plugin).forEach(world -> result.add(name + " 목적지 " + world));
             result.add(name + " 스킨 기본");
         }
         return result;
@@ -191,9 +192,10 @@ final class NpcCommands {
                     yield npc.configured(actions, name(value));
                 }
                 case "목적지" -> {
-                    var world = plugin.getServer().getWorld(value);
-                    if (world == null) throw new IllegalArgumentException("로드된 월드 이름을 입력하세요.");
-                    yield npc.destination(world.getName());
+                    if (value.equals("없음")) yield npc.destination(null);
+                    String world = MultiverseSpawns.worldName(plugin, value);
+                    if (world == null) throw new IllegalArgumentException("Multiverse-Core에 등록된 월드 이름이나 별칭을 입력하세요.");
+                    yield npc.destination(world);
                 }
                 case "바라보기" -> npc.looking(looking(value));
                 default -> throw new IllegalArgumentException("수정 항목을 확인하세요.");

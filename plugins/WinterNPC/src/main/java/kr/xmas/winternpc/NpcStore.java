@@ -68,7 +68,8 @@ final class NpcStore {
         Npc destination(String world) {
             EnumSet<Action> updated = EnumSet.noneOf(Action.class);
             updated.addAll(actions);
-            updated.add(Action.TRAVEL);
+            if (world == null) updated.remove(Action.TRAVEL);
+            else updated.add(Action.TRAVEL);
             return new Npc(id, name, spot, looking, skin, updated, shop, world);
         }
         Npc configured(Set<Action> actions, String shop) { return new Npc(id, name, spot, looking, skin, actions, shop, destination); }

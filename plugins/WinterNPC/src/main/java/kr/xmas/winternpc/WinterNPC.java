@@ -277,13 +277,13 @@ public final class WinterNPC extends JavaPlugin implements Listener {
         if (npc == null || npc.actions().isEmpty()) return;
         if (npc.actions().contains(NpcStore.Action.TRAVEL) && npc.destination() != null) {
             Player player = event.getPlayer();
-            World world = getServer().getWorld(npc.destination());
-            if (world == null) {
+            Location destination = MultiverseSpawns.spawn(this, npc.destination());
+            if (destination == null) {
                 player.sendMessage("목적지 월드가 로드되어 있지 않습니다.");
                 return;
             }
             if (!travelling.add(player.getUniqueId())) return;
-            player.teleportAsync(world.getSpawnLocation(), org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN)
+            player.teleportAsync(destination, org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN)
                     .whenComplete((success, failure) -> getServer().getScheduler().runTask(this, () -> {
                         travelling.remove(player.getUniqueId());
                         if (player.isOnline()) player.sendMessage(failure == null && Boolean.TRUE.equals(success)

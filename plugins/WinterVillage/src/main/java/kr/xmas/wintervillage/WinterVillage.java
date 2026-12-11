@@ -8,6 +8,9 @@ import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Material;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.Collection;
+import java.util.List;
+import java.util.Locale;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -21,6 +24,8 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class WinterVillage extends JavaPlugin implements Listener {
@@ -32,6 +37,7 @@ public final class WinterVillage extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        migrateRewards();
         pendingRespawn = new NamespacedKey(this, "protected_respawn");
         getServer().getPluginManager().registerEvents(this, this);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
@@ -39,32 +45,87 @@ public final class WinterVillage extends JavaPlugin implements Listener {
                     @Override public String permission() { return "wintervillage.admin"; }
 
                     @Override
+                    public Collection<String> suggest(CommandSourceStack source, String[] args) {
+                        if (!source.getSender().hasPermission(permission())) return List.of();
+                        if (args.length <= 1) {
+                            String prefix = args.length == 0 ? "" : args[0];
+                            return List.of("설정", "해제").stream().filter(word -> word.startsWith(prefix)).toList();
+                        }
+                        if (args.length == 2 && args[0].equals("설정")) {
+                            String prefix = args[1].toLowerCase(Locale.ROOT);
+                            return MultiverseSpawns.names(WinterVillage.this).stream()
+                                    .filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix)).toList();
+                        }
+                        return List.of();
+                    }
+
+                    @Override
                     public void execute(CommandSourceStack source, String[] args) {
-                        if (!(source.getSender() instanceof Player player) || !player.hasPermission(permission())) return;
-                        if (args.length != 1 || !args[0].equals("설정")) {
-                            player.sendMessage("/마을 설정");
+                        var sender = source.getSender();
+                        if (!sender.hasPermission(permission())) return;
+                        if (args.length == 1 && args[0].equals("해제")) {
+                            getConfig().set("spawn", null);
+                            saveConfig();
+                            sender.sendMessage("마을 스폰 지정을 해제했습니다.");
                             return;
                         }
-                        Location location = player.getLocation();
-                        getConfig().set("spawn.world", location.getWorld().getName());
-                        getConfig().set("spawn.x", location.getX());
-                        getConfig().set("spawn.y", location.getY());
-                        getConfig().set("spawn.z", location.getZ());
-                        getConfig().set("spawn.yaw", location.getYaw());
-                        getConfig().set("spawn.pitch", location.getPitch());
-                        saveConfig();
-                        player.sendMessage("현재 위치를 마을 스폰으로 설정했습니다.");
+                        if (args.length >= 2 && args[0].equals("설정")) {
+                            String input = String.join(" ", List.of(args).subList(1, args.length));
+                            String world = MultiverseSpawns.worldName(WinterVillage.this, input);
+                            if (world == null) {
+                                sender.sendMessage("Multiverse-Core에 등록된 월드 이름이나 별칭을 입력하세요.");
+                                return;
+                            }
+                            getConfig().set("spawn", null);
+                            getConfig().set("spawn.multiverse-world", world);
+                            saveConfig();
+                            sender.sendMessage(world + " 월드의 Multiverse 스폰을 마을 스폰으로 지정했습니다.");
+                            return;
+                        }
+                        sender.sendMessage("/마을 설정 <Multiverse 월드 이름> | /마을 해제");
                     }
                 }));
     }
 
+    private void migrateRewards() {
+        var config = getConfig();
+        boolean hasBottles = config.contains("rewards.experience-bottle", true);
+        boolean hasMending = config.contains("rewards.mending-book", true);
+        if (hasBottles && hasMending) return;
+        boolean oldDefaults = !hasBottles && !hasMending
+                && config.getDouble("rewards.golden-carrot.chance") == 60
+                && config.getDouble("rewards.return-scroll.chance") == 30
+                && config.getDouble("rewards.protection-scroll.chance") == 10;
+        if (oldDefaults) {
+            config.set("rewards.golden-carrot.chance", 54);
+            config.set("rewards.return-scroll.chance", 25.5);
+        }
+        if (!hasBottles) {
+            config.set("rewards.experience-bottle.chance", oldDefaults ? 10 : 0);
+            config.set("rewards.experience-bottle.count", 3);
+        }
+        if (!hasMending) {
+            config.set("rewards.mending-book.chance", oldDefaults ? .5 : 0);
+            config.set("rewards.mending-book.count", 1);
+        }
+        saveConfig();
+    }
+
     private Location spawn() {
+        String multiverse = getConfig().getString("spawn.multiverse-world");
+        if (multiverse != null) return validSpawn(MultiverseSpawns.spawn(this, multiverse));
         String worldName = getConfig().getString("spawn.world");
         World world = worldName == null ? null : getServer().getWorld(worldName);
         if (world == null) return null;
         Location location = new Location(world, getConfig().getDouble("spawn.x"), getConfig().getDouble("spawn.y"),
                 getConfig().getDouble("spawn.z"), (float) getConfig().getDouble("spawn.yaw"),
                 (float) getConfig().getDouble("spawn.pitch"));
+        return validSpawn(location);
+    }
+
+    private Location validSpawn(Location location) {
+        if (location == null || location.getWorld() == null) return null;
+        World world = location.getWorld();
         return Double.isFinite(location.getX()) && Double.isFinite(location.getY()) && Double.isFinite(location.getZ())
                 && Float.isFinite(location.getYaw()) && Float.isFinite(location.getPitch())
                 && location.getBlockY() >= world.getMinHeight() && location.getBlockY() < world.getMaxHeight() ? location : null;
@@ -114,7 +175,7 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         int held = inventory.getHeldItemSlot();
         ItemStack[] slots = inventory.getStorageContents();
         if (!matches(slots[held], CRATE)) return;
-        String[] entries = {"golden-carrot", "return-scroll", "protection-scroll"};
+        String[] entries = {"golden-carrot", "return-scroll", "protection-scroll", "experience-bottle", "mending-book"};
         double[] chances = new double[entries.length];
         int[] counts = new int[entries.length];
         double total = 0;
@@ -156,7 +217,7 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         ItemStack[] updated = withReward(slots, held, reward, counts[selected], inventory.getMaxStackSize());
         if (updated == null) return;
         inventory.setStorageContents(updated);
-        String[] names = {"황금 당근", "마을 귀환권", "인벤토리 보호권"};
+        String[] names = {"황금 당근", "마을 귀환권", "인벤토리 보호권", "경험치 병", "수선 책"};
         player.sendMessage("겨울 보급 상자에서 " + names[selected] + " " + counts[selected] + "개를 얻었습니다.");
     }
 
@@ -165,6 +226,12 @@ public final class WinterVillage extends JavaPlugin implements Listener {
             case 0 -> new ItemStack(Material.GOLDEN_CARROT);
             case 1 -> returnScroll.getItemStack();
             case 2 -> protectionScroll.getItemStack();
+            case 3 -> new ItemStack(Material.EXPERIENCE_BOTTLE);
+            case 4 -> {
+                ItemStack book = new ItemStack(Material.ENCHANTED_BOOK);
+                book.editMeta(EnchantmentStorageMeta.class, meta -> meta.addStoredEnchant(Enchantment.MENDING, 1, false));
+                yield book;
+            }
             default -> throw new IllegalArgumentException("알 수 없는 보상");
         };
     }

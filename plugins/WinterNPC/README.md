@@ -1,4 +1,4 @@
-# WinterNPC 1.3.1
+# WinterNPC 1.3.2
 
 Paper 1.21.11과 Java 21에서 동작합니다. 다른 플러그인을 설치할 필요가 없습니다. 서버를 끄고 JAR를 `plugins/`에 넣은 다음 시작하세요. 관리 명령에는 OP 권한 또는 `winternpc.admin` 권한이 필요합니다.
 
@@ -44,7 +44,7 @@ mvn install:install-file -Dfile=ItemsAdder_4.0.18.jar -DgroupId=dev.lone -Dartif
 mvn install:install-file -Dfile=WinterEconomy-1.0.1.jar -DgroupId=kr.xmas -DartifactId=WinterEconomy -Dversion=1.0.1 -Dpackaging=jar
 ```
 
-## 1.3.1 NPC 상점
+## 1.3.2 NPC 상점
 
 별도 상점 화면을 사용하려면 접속자에게 [Fabric 클라이언트 팩](../../mods/WinterShopClient/README.md)을 배포합니다.
 모드 없이 접속한 플레이어도 기존 대화상자로 거래할 수 있습니다.
@@ -106,5 +106,5 @@ ItemsAdder의 커스텀 아이템은 서버가 배포하는 기존 팩을 사용
 /엔피씨 수정 야생 안내원 목적지 <야생 월드 이름>
 ```
 
-목적지를 지정하면 이동 기능이 활성화됩니다. 우클릭하면 지정한 월드의 현재 스폰으로 이동합니다.
+목적지를 지정하면 이동 기능이 활성화됩니다. 우클릭하면 지정한 월드의 현재 Multiverse-Core 스폰으로 이동합니다. `/엔피씨 수정 야생 안내원 목적지 없음`으로 이동 기능과 목적지를 해제합니다.
 목적지가 있는 이동 NPC가 상점 기능도 갖고 있으면 우클릭은 이동에 사용됩니다. 상점으로 쓰려면 `/엔피씨 수정 <이름> 기능 상점`을 사용하세요.

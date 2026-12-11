@@ -1,14 +1,20 @@
-# 관리자가 마을에 서서 /마을 설정을 실행하면 좌표가 저장됩니다.
+# /마을 설정 <Multiverse 월드 이름>으로 마을 스폰을 지정합니다.
 spawn: {}
 
 # 확률의 합은 100이어야 합니다. 아이템별 수량은 1~64입니다.
 rewards:
   golden-carrot:
-    chance: 60
+    chance: 54
     count: 4
   return-scroll:
-    chance: 30
+    chance: 25.5
     count: 1
   protection-scroll:
     chance: 10
+    count: 1
+  experience-bottle:
+    chance: 10
+    count: 3
+  mending-book:
+    chance: 0.5
     count: 1
