@@ -71,6 +71,8 @@ public final class WinterNPC extends JavaPlugin implements Listener {
                 ShopCatalog catalog = new ShopCatalog(getDataFolder().toPath().resolve("shops.yml").toFile());
                 shopMenu = new ShopMenu(this, store, catalog);
                 getServer().getPluginManager().registerEvents(shopMenu, this);
+                getServer().getMessenger().registerIncomingPluginChannel(this, ShopMenu.CHANNEL, shopMenu);
+                getServer().getMessenger().registerOutgoingPluginChannel(this, ShopMenu.CHANNEL);
                 ShopCommands shopCommands = new ShopCommands(this, store, catalog);
                 getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
                         event -> event.registrar().register("상점", "NPC 상점 상품 관리", shopCommands));

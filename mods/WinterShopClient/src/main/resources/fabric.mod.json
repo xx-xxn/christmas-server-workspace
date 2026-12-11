@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "wintershop",
+  "version": "1.0.0",
+  "name": "WinterShop Client",
+  "environment": "client",
+  "entrypoints": {"client": ["kr.xmas.wintershop.WinterShopClient"]},
+  "depends": {"fabricloader": ">=0.18.4", "fabric-api": "*", "minecraft": "1.21.11", "java": ">=21"}
+}

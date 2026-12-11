@@ -7,6 +7,11 @@ import io.papermc.paper.registry.data.dialog.DialogBase;
 import io.papermc.paper.registry.data.dialog.action.DialogAction;
 import io.papermc.paper.registry.data.dialog.body.DialogBody;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -30,8 +35,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.plugin.messaging.PluginMessageListener;
 
-final class ShopMenu implements Listener {
+final class ShopMenu implements Listener, PluginMessageListener {
+    static final String CHANNEL = "wintershop:screen_v1";
     private static final int CARD_WIDTH = 140;
     private static final int CARD_ROWS = 4;
     private static final int PAGE_SIZE = CARD_ROWS * 2;
@@ -44,6 +51,8 @@ final class ShopMenu implements Listener {
 
     private record Product(Offer offer, ItemStack sample, long held) {}
     private record Screen(UUID player, UUID npc, Shop shop, int page, int quantity) {}
+    private record ClientScreen(Screen screen, UUID token, List<Product> cards, Product selected, int lastPage) {}
+    private final Map<UUID, ClientScreen> clientScreens = new HashMap<>();
 
     ShopMenu(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog) {
         this.plugin = plugin;
@@ -103,6 +112,11 @@ final class ShopMenu implements Listener {
             if (product != null && !offer.selling() && offer.equals(selected)) chosen = product;
         }
         Screen screen = new Screen(player.getUniqueId(), id, shop, current, quantity);
+        if (player.getListeningPluginChannels().contains(CHANNEL)) {
+            showClient(player, screen, npc.name(), cards, chosen, lastPage, balance.getAsLong());
+            return;
+        }
+        clientScreens.remove(screen.player());
         List<DialogBody> body = new ArrayList<>();
         body.add(DialogBody.plainMessage(Component.text("잔액 " + ShopTitle.won(balance.getAsLong()), ShopTitle.GREEN)));
         List<ActionButton> buttons = new ArrayList<>();
@@ -136,6 +150,93 @@ final class ShopMenu implements Listener {
         Dialog dialog = Dialog.create(builder -> builder.empty().base(base).type(type));
         screens.put(screen.player(), screen);
         player.showDialog(dialog);
+    }
+
+    private void showClient(Player player, Screen screen, String title, List<Product> cards,
+                            Product chosen, int lastPage, long balance) {
+        List<Product> visible = cards.stream().filter(java.util.Objects::nonNull).toList();
+        UUID token = UUID.randomUUID();
+        var bytes = new ByteArrayOutputStream();
+        try (var out = new DataOutputStream(bytes)) {
+            out.writeByte(1);
+            out.writeLong(token.getMostSignificantBits());
+            out.writeLong(token.getLeastSignificantBits());
+            out.writeInt(screen.page());
+            out.writeInt(lastPage + 1);
+            out.writeLong(balance);
+            out.writeUTF(shortText(title));
+            out.writeInt(chosen == null ? 0 : chosen.offer().slot());
+            out.writeByte(screen.quantity());
+            out.writeByte(visible.size());
+            for (Product product : visible) {
+                Offer offer = product.offer();
+                out.writeInt(offer.slot());
+                out.writeUTF(shortText(ShopTitle.name(offer.label(), product.sample().getType())));
+                out.writeBoolean(offer.selling());
+                out.writeLong(offer.price(offer.selling()));
+                out.writeLong(product.held());
+                byte[] stack = product.sample().serializeAsBytes();
+                if (stack.length > 3000) stack = new ItemStack(product.sample().getType()).serializeAsBytes();
+                out.writeShort(stack.length);
+                out.write(stack);
+            }
+        } catch (IOException | RuntimeException error) {
+            plugin.getLogger().log(java.util.logging.Level.WARNING, "상점 화면 데이터를 만들지 못했습니다.", error);
+            error(player, "상점 화면을 열지 못했습니다.");
+            return;
+        }
+        screens.put(screen.player(), screen);
+        clientScreens.put(screen.player(), new ClientScreen(screen, token, visible, chosen, lastPage));
+        player.sendPluginMessage(plugin, CHANNEL, bytes.toByteArray());
+    }
+
+    private static String shortText(String value) {
+        return value.length() <= 200 ? value : value.substring(0, 200);
+    }
+
+    @Override
+    public void onPluginMessageReceived(String channel, Player player, byte[] message) {
+        if (!CHANNEL.equals(channel) || message.length != 21) return;
+        ClientScreen view = clientScreens.get(player.getUniqueId());
+        if (view == null) return;
+        try (var in = new DataInputStream(new ByteArrayInputStream(message))) {
+            UUID token = new UUID(in.readLong(), in.readLong());
+            if (!view.token().equals(token)) return;
+            int action = in.readUnsignedByte();
+            int value = in.readInt();
+            Screen screen = view.screen();
+            if (action == 0) {
+                clientScreens.remove(screen.player());
+                screens.remove(screen.player());
+                return;
+            }
+            Npc npc = npcs.get(screen.npc());
+            if (npc == null || !closeEnough(player, npc) || catalog.forNpc(npc) != screen.shop()
+                    || !npc.actions().contains(Action.SHOP) || player.getGameMode() == GameMode.SPECTATOR) {
+                close(player);
+                error(player, "상인 근처에서 이용해 주세요.");
+                return;
+            }
+            Product selected = view.selected();
+            if (action == 1 && selected == null && value >= 0 && value <= view.lastPage()) {
+                show(player, screen.npc(), value, null, 1);
+            } else if (action == 2 && selected == null) {
+                for (Product product : view.cards()) {
+                    if (product.offer().slot() != value) continue;
+                    if (product.offer().selling()) trade(player, screen, product);
+                    else show(player, screen.npc(), screen.page(), product.offer(), 1);
+                    break;
+                }
+            } else if (action == 3 && selected != null && value >= 1 && value <= MAX_QUANTITY) {
+                show(player, screen.npc(), screen.page(), selected.offer(), value);
+            } else if (action == 4 && selected != null && value == selected.offer().slot()) {
+                trade(player, screen, selected);
+            } else if (action == 5 && selected != null) {
+                show(player, screen.npc(), screen.page(), null, 1);
+            }
+        } catch (IOException ignored) {
+            // Incomplete payloads do not change shop state.
+        }
     }
 
     private ActionButton card(Screen screen, Product product) {
@@ -238,12 +339,17 @@ final class ShopMenu implements Listener {
 
     private void close(Player player) {
         screens.remove(player.getUniqueId());
-        player.closeDialog();
+        if (clientScreens.remove(player.getUniqueId()) != null) {
+            player.sendPluginMessage(plugin, CHANNEL, new byte[]{0});
+        } else {
+            player.closeDialog();
+        }
     }
 
     @EventHandler
     public void quit(PlayerQuitEvent event) {
         screens.remove(event.getPlayer().getUniqueId());
+        clientScreens.remove(event.getPlayer().getUniqueId());
     }
 
     void closeAll() {
@@ -253,6 +359,16 @@ final class ShopMenu implements Listener {
     }
 
     private void error(Player player, String reason) {
+        if (clientScreens.containsKey(player.getUniqueId())) {
+            var bytes = new ByteArrayOutputStream();
+            try (var out = new DataOutputStream(bytes)) {
+                out.writeByte(2);
+                out.writeUTF(reason);
+                player.sendPluginMessage(plugin, CHANNEL, bytes.toByteArray());
+            } catch (IOException exception) {
+                plugin.getLogger().log(java.util.logging.Level.FINE, "상점 오류 메시지를 만들지 못했습니다.", exception);
+            }
+        }
         player.sendMessage(Component.text("[오류]", NamedTextColor.RED)
                 .append(Component.text(" " + reason, NamedTextColor.WHITE)));
     }
