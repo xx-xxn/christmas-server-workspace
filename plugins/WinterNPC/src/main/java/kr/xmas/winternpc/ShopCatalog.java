@@ -24,7 +24,7 @@ import kr.xmas.winternpc.NpcStore.Npc;
 final class ShopCatalog {
     record Offer(int slot, String item, String template, String label, String grade, long buy, long sell) {
         long price(boolean selling) { return selling ? sell : buy; }
-        boolean enabled() { return (buy > 0) != (sell > 0); }
+        boolean enabled() { return buy > 0 || sell > 0; }
         boolean selling() { return sell > 0; }
 
         String lookupId() {

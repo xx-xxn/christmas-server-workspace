@@ -38,7 +38,7 @@ import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
 final class ShopMenu implements Listener, PluginMessageListener {
-    static final String CHANNEL = "wintershop:screen_v1";
+    static final String CHANNEL = "wintershop:screen_v2";
     private static final int CARD_WIDTH = 140;
     private static final int CARD_ROWS = 4;
     private static final int PAGE_SIZE = CARD_ROWS * 2;
@@ -46,18 +46,22 @@ final class ShopMenu implements Listener, PluginMessageListener {
     private final WinterNPC plugin;
     private final NpcStore npcs;
     private final ShopCatalog catalog;
+    private final ShopMarket market;
 
     private final Map<UUID, Screen> screens = new HashMap<>();
 
-    private record Product(Offer offer, ItemStack sample, long held) {}
+    private record Product(Offer offer, ItemStack sample, long held, long buy, long sell) {
+        long price(boolean selling) { return selling ? sell : buy; }
+    }
     private record Screen(UUID player, UUID npc, Shop shop, int page, int quantity) {}
     private record ClientScreen(Screen screen, UUID token, List<Product> cards, Product selected, int lastPage) {}
     private final Map<UUID, ClientScreen> clientScreens = new HashMap<>();
 
-    ShopMenu(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog) {
+    ShopMenu(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market) {
         this.plugin = plugin;
         this.npcs = npcs;
         this.catalog = catalog;
+        this.market = market;
     }
 
     boolean open(Player player, Npc npc) {
@@ -105,11 +109,11 @@ final class ShopMenu implements Listener, PluginMessageListener {
                 ItemStack sample = ShopInventory.sample(offer);
                 if (sample != null) {
                     long held = ShopInventory.count(storage, offer.item(), sample);
-                    product = new Product(offer, sample, held);
+                    product = new Product(offer, sample, held, market.price(id, offer, false), market.price(id, offer, true));
                 }
             }
             cards.add(product);
-            if (product != null && !offer.selling() && offer.equals(selected)) chosen = product;
+            if (product != null && offer.buy() > 0 && offer.equals(selected)) chosen = product;
         }
         Screen screen = new Screen(player.getUniqueId(), id, shop, current, quantity);
         if (player.getListeningPluginChannels().contains(CHANNEL)) {
@@ -122,7 +126,9 @@ final class ShopMenu implements Listener, PluginMessageListener {
         List<ActionButton> buttons = new ArrayList<>();
         if (chosen == null) {
             for (Product product : cards) {
-                if (product != null) buttons.add(card(screen, product));
+                if (product == null) continue;
+                if (product.buy() > 0) buttons.add(card(screen, product, false));
+                if (product.sell() > 0) buttons.add(card(screen, product, true));
             }
             if (buttons.isEmpty()) body.add(DialogBody.plainMessage(Component.text("거래할 상품이 없습니다.")));
             if (lastPage > 0) {
@@ -135,14 +141,14 @@ final class ShopMenu implements Listener, PluginMessageListener {
             Product product = chosen;
             body.add(DialogBody.item(product.sample()).build());
             body.add(DialogBody.plainMessage(Component.text(ShopTitle.name(product.offer(), product.sample()) + " · " + quantity + "개")));
-            body.add(DialogBody.plainMessage(Component.text("총액 " + totalText(product.offer().buy(), quantity), ShopTitle.GREEN)));
+            body.add(DialogBody.plainMessage(Component.text("총액 " + totalText(product.buy(), quantity), ShopTitle.GREEN)));
             for (int delta : new int[]{-10, -1, 10, 1}) {
                 int next = Math.clamp(quantity + delta, 1, MAX_QUANTITY);
                 buttons.add(button((delta > 0 ? "+" : "") + delta + "개", screen,
                         next != quantity ? p -> show(p, id, current, product.offer(), next) : null));
             }
             buttons.add(button("상품 목록", screen, p -> show(p, id, current, null, 1)));
-            buttons.add(button("구매 확정", screen, p -> trade(p, screen, product)));
+            buttons.add(button("구매 확정", screen, p -> trade(p, screen, product, false)));
         }
         DialogBase base = DialogBase.builder(Component.text(npc.name()))
                 .body(body).pause(false).afterAction(DialogBase.DialogAfterAction.NONE).build();
@@ -172,8 +178,8 @@ final class ShopMenu implements Listener, PluginMessageListener {
                 Offer offer = product.offer();
                 out.writeInt(offer.slot());
                 out.writeUTF(shortText(ShopTitle.name(offer, product.sample())));
-                out.writeBoolean(offer.selling());
-                out.writeLong(offer.price(offer.selling()));
+                out.writeLong(product.buy());
+                out.writeLong(product.sell());
                 out.writeLong(product.held());
                 byte[] stack = product.sample().serializeAsBytes();
                 if (stack.length > 3000) stack = new ItemStack(product.sample().getType()).serializeAsBytes();
@@ -220,17 +226,17 @@ final class ShopMenu implements Listener, PluginMessageListener {
             Product selected = view.selected();
             if (action == 1 && selected == null && value >= 0 && value <= view.lastPage()) {
                 show(player, screen.npc(), value, null, 1);
-            } else if (action == 2 && selected == null) {
+            } else if ((action == 2 || action == 6) && selected == null) {
                 for (Product product : view.cards()) {
                     if (product.offer().slot() != value) continue;
-                    if (product.offer().selling()) trade(player, screen, product);
-                    else show(player, screen.npc(), screen.page(), product.offer(), 1);
+                    if (action == 6 && product.sell() > 0) trade(player, screen, product, true);
+                    else if (action == 2 && product.buy() > 0) show(player, screen.npc(), screen.page(), product.offer(), 1);
                     break;
                 }
             } else if (action == 3 && selected != null && value >= 1 && value <= MAX_QUANTITY) {
                 show(player, screen.npc(), screen.page(), selected.offer(), value);
             } else if (action == 4 && selected != null && value == selected.offer().slot()) {
-                trade(player, screen, selected);
+                trade(player, screen, selected, false);
             } else if (action == 5 && selected != null) {
                 show(player, screen.npc(), screen.page(), null, 1);
             }
@@ -239,11 +245,10 @@ final class ShopMenu implements Listener, PluginMessageListener {
         }
     }
 
-    private ActionButton card(Screen screen, Product product) {
+    private ActionButton card(Screen screen, Product product, boolean selling) {
         Offer offer = product.offer();
-        boolean selling = offer.selling();
         boolean available = !selling || product.held() > 0;
-        String price = ShopTitle.won(offer.price(selling));
+        String price = ShopTitle.won(product.price(selling));
         String name = ShopTitle.name(offer, product.sample());
         Component label = ShopTitle.card(name, product.sample().getType(), selling, available, price,
                 plugin.getConfig().getBoolean("shop.card-resource-pack", true));
@@ -252,7 +257,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
                 .append(Component.newline()).append(Component.text("개당 " + price))
                 .hoverEvent(product.sample().asHoverEvent());
         return ActionButton.create(label, tooltip, CARD_WIDTH, available ? action(screen, player -> {
-            if (selling) trade(player, screen, product);
+            if (selling) trade(player, screen, product, true);
             else show(player, screen.npc(), screen.page(), offer, 1);
         }) : null);
     }
@@ -281,7 +286,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
         return price > Long.MAX_VALUE / quantity ? "금액 한도 초과" : ShopTitle.won(price * quantity);
     }
 
-    private void trade(Player player, Screen screen, Product product) {
+    private void trade(Player player, Screen screen, Product product, boolean selling) {
         Npc npc = npcs.get(screen.npc());
         if (npc == null || !npc.actions().contains(Action.SHOP) || catalog.forNpc(npc) != screen.shop()
                 || !closeEnough(player, npc) || player.getGameMode() == GameMode.SPECTATOR) {
@@ -295,8 +300,13 @@ final class ShopMenu implements Listener, PluginMessageListener {
             return;
         }
         Offer offer = product.offer();
-        boolean selling = offer.selling();
-        long unit = offer.price(selling);
+        long unit = market.price(screen.npc(), offer, selling);
+        if (unit <= 0) return;
+        if (unit != product.price(selling)) {
+            show(player, screen.npc(), screen.page(), selling ? null : offer, screen.quantity());
+            error(player, "가격이 변동되었습니다. 새 가격을 확인해 주세요.");
+            return;
+        }
         PlayerInventory inventory = player.getInventory();
         ItemStack[] original = ShopInventory.copy(inventory.getStorageContents());
         long held = selling ? ShopInventory.count(original, offer.item(), product.sample()) : screen.quantity();
@@ -331,6 +341,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
             error(player, result == Economy.Result.INSUFFICIENT_FUNDS ? "잔액이 부족합니다." : "거래를 저장하지 못했습니다.");
             return;
         }
+        if (selling) market.record(screen.npc(), offer.slot(), count, total);
         player.sendMessage(Component.text(selling ? "판매 완료. " : "구매 완료. ")
                 .append(Component.text(ShopTitle.name(offer, product.sample()) + " " + count + "개 "))
                 .append(Component.text(ShopTitle.won(total), ShopTitle.GREEN)));

@@ -22,12 +22,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public final class WinterShopClient implements ClientModInitializer {
-    record Product(int slot, String name, boolean selling, long unit, long held, ItemStack stack) {}
+    record Product(int slot, String name, long buy, long sell, long held, ItemStack stack) {}
     record View(UUID token, int page, int pages, long balance, String title,
                 int selected, int quantity, List<Product> products) {}
 
     record Payload(byte[] data) implements CustomPacketPayload {
-        static final Type<Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("wintershop", "screen_v1"));
+        static final Type<Payload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("wintershop", "screen_v2"));
         static final StreamCodec<RegistryFriendlyByteBuf, Payload> CODEC = StreamCodec.of(
                 (buffer, payload) -> buffer.writeBytes(payload.data()),
                 buffer -> {
@@ -82,8 +82,8 @@ public final class WinterShopClient implements ClientModInitializer {
         for (int index = 0; index < count; index++) {
             int slot = in.readInt();
             String name = in.readUTF();
-            boolean selling = in.readBoolean();
-            long unit = in.readLong();
+            long buy = in.readLong();
+            long sell = in.readLong();
             long held = in.readLong();
             int length = in.readUnsignedShort();
             if (length > 3000) throw new IOException("Invalid item size");
@@ -97,7 +97,7 @@ public final class WinterShopClient implements ClientModInitializer {
             } catch (IOException | RuntimeException exception) {
                 stack = ItemStack.EMPTY;
             }
-            products.add(new Product(slot, name, selling, unit, held, stack));
+            products.add(new Product(slot, name, buy, sell, held, stack));
         }
         return new View(token, page, pages, balance, title, selected, quantity, List.copyOf(products));
     }

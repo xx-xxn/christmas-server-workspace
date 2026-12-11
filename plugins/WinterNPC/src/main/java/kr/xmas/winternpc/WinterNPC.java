@@ -47,6 +47,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
     private NpcStore store;
     private NamespacedKey entityKey;
     private ShopMenu shopMenu;
+    private ShopMarket market;
 
     @Override
     public void onEnable() {
@@ -69,11 +70,16 @@ public final class WinterNPC extends JavaPlugin implements Listener {
             try {
                 saveResource("shops.yml", false);
                 ShopCatalog catalog = new ShopCatalog(getDataFolder().toPath().resolve("shops.yml").toFile());
-                shopMenu = new ShopMenu(this, store, catalog);
+                market = new ShopMarket(getDataFolder().toPath().resolve("shop-market.yml"));
+                shopMenu = new ShopMenu(this, store, catalog, market);
+                getServer().getScheduler().runTaskTimer(this, () -> {
+                    try { market.tick(); }
+                    catch (IOException error) { getLogger().log(Level.WARNING, "상점 가격 기록을 저장하지 못했습니다.", error); }
+                }, 20, 20);
                 getServer().getPluginManager().registerEvents(shopMenu, this);
                 getServer().getMessenger().registerIncomingPluginChannel(this, ShopMenu.CHANNEL, shopMenu);
                 getServer().getMessenger().registerOutgoingPluginChannel(this, ShopMenu.CHANNEL);
-                ShopCommands shopCommands = new ShopCommands(this, store, catalog);
+                ShopCommands shopCommands = new ShopCommands(this, store, catalog, market);
                 getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
                         event -> event.registrar().register("상점", "NPC 상점 상품 관리", shopCommands));
             } catch (IOException | org.bukkit.configuration.InvalidConfigurationException error) {
@@ -87,6 +93,10 @@ public final class WinterNPC extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         if (shopMenu != null) shopMenu.closeAll();
+        if (market != null) {
+            try { market.save(); }
+            catch (IOException error) { getLogger().log(Level.WARNING, "상점 가격 기록을 저장하지 못했습니다.", error); }
+        }
         visible.values().forEach(Entity::remove);
         visible.clear();
         pendingSkins.clear();

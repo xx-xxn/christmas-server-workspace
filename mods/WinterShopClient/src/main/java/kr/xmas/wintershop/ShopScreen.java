@@ -88,9 +88,16 @@ final class ShopScreen extends Screen {
         item(graphics, product.stack(), x + 14, y + 7, 1.9f);
         center(graphics, "보유 " + product.held() + "개", x + 29, y + 38, PAPER);
         line(graphics, product.name(), x + 59, y + 8, PAPER, 128);
-        action(graphics, x + 109, y + 22, 76, 25, product.selling() ? "판매" : "구매",
-                won(product.unit()), product.selling() ? SELL : BUY,
-                !product.selling() || product.held() > 0, 2, product.slot());
+        boolean dual = product.buy() > 0 && product.sell() > 0;
+        int right = x + 185;
+        if (product.buy() > 0) {
+            action(graphics, right - (dual ? 123 : 76), y + 22, dual ? 59 : 76, 25, "구매",
+                    won(product.buy()), BUY, true, 2, product.slot());
+        }
+        if (product.sell() > 0) {
+            action(graphics, right - (dual ? 59 : 76), y + 22, dual ? 59 : 76, 25, "판매",
+                    won(product.sell()), SELL, product.held() > 0, 6, product.slot());
+        }
     }
 
     private void purchase(GuiGraphics graphics, Product product) {
@@ -103,8 +110,8 @@ final class ShopScreen extends Screen {
         action(graphics, 151, 155, 32, 20, "-1", "", FROST, q > 1, 3, q - 1);
         action(graphics, 237, 155, 32, 20, "+1", "", FROST, q < 64, 3, q + 1);
         action(graphics, 272, 155, 37, 20, "+10", "", FROST, q < 64, 3, Math.min(64, q + 10));
-        boolean overflow = product.unit() > Long.MAX_VALUE / q;
-        long total = overflow ? Long.MAX_VALUE : product.unit() * q;
+        boolean overflow = product.buy() > Long.MAX_VALUE / q;
+        long total = overflow ? Long.MAX_VALUE : product.buy() * q;
         center(graphics, overflow ? "금액 한도 초과" : "총액 " + won(total), WIDTH / 2, 187, BUY);
         action(graphics, 106, 213, 95, 25, "상품 목록", "", FROST, true, 5, 0);
         action(graphics, 219, 213, 95, 25, "구매 확정", "", BUY,

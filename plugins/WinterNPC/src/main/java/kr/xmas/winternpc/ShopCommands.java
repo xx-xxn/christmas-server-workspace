@@ -21,13 +21,15 @@ import org.bukkit.entity.Player;
 final class ShopCommands implements BasicCommand {
     private final WinterNPC plugin;
     private final ShopCatalog catalog;
+    private final ShopMarket market;
     private final NpcStore npcs;
     private final Map<UUID, UUID> selections = new HashMap<>();
 
-    ShopCommands(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog) {
+    ShopCommands(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market) {
         this.plugin = plugin;
         this.npcs = npcs;
         this.catalog = catalog;
+        this.market = market;
     }
 
     @Override public String permission() { return "winternpc.admin"; }
@@ -57,6 +59,11 @@ final class ShopCommands implements BasicCommand {
                 case "등록" -> register(player, args, selected(player));
                 case "수정" -> price(player, args, selected(player));
                 case "제거" -> remove(player, args, selected(player));
+                case "변동" -> {
+                    if (args.length == 3) market.configure(args[1], args[2]);
+                    else if (args.length != 1) throw new IllegalArgumentException("/상점 변동 <간격|기준|변동폭|한도> <값>");
+                    player.sendMessage(market.settings());
+                }
                 default -> player.sendMessage("/상점 명령으로 사용법을 확인하세요.");
             }
         } catch (IllegalArgumentException error) {
@@ -107,27 +114,41 @@ final class ShopCommands implements BasicCommand {
         if (args.length < 4) {
             throw new IllegalArgumentException("/상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액>");
         }
-        Offer offer = findOffer(shop, String.join(" ", List.of(args).subList(1, args.length - 2)));
-        String mode = args[args.length - 2];
-        if (!mode.equals("구매") && !mode.equals("판매")) throw new IllegalArgumentException("구매 또는 판매를 입력하세요.");
-        long value;
-        try {
-            value = Long.parseLong(args[args.length - 1]);
-        } catch (NumberFormatException error) {
-            throw new IllegalArgumentException("가격은 원 단위의 숫자로 입력하세요.");
+        int firstPrice = 2;
+        while (firstPrice < args.length && !isDirection(args[firstPrice])) firstPrice++;
+        if (firstPrice == args.length || (args.length - firstPrice) % 2 != 0) {
+            throw new IllegalArgumentException("구매 또는 판매와 금액을 한 쌍 이상 입력하세요.");
         }
-        if (value < 0) throw new IllegalArgumentException("가격은 0원 이상이어야 합니다.");
-        if (value == 0 && offer.price(mode.equals("판매")) == 0) {
-            player.sendMessage("이 상품의 " + mode + "가 이미 꺼져 있습니다.");
-            return;
+        Offer offer = findOffer(shop, String.join(" ", List.of(args).subList(1, firstPrice)));
+        long buy = offer.buy();
+        long sell = offer.sell();
+        boolean buySet = false;
+        boolean sellSet = false;
+        for (int index = firstPrice; index < args.length; index += 2) {
+            String mode = args[index];
+            if (!isDirection(mode)) throw new IllegalArgumentException("구매 또는 판매를 입력하세요.");
+            long value;
+            try { value = Long.parseLong(args[index + 1]); }
+            catch (NumberFormatException error) { throw new IllegalArgumentException("가격은 원 단위의 숫자로 입력하세요."); }
+            if (value < 0) throw new IllegalArgumentException("가격은 0원 이상이어야 합니다.");
+            if (mode.equals("구매") && !buySet) {
+                buy = value;
+                buySet = true;
+            } else if (mode.equals("판매") && !sellSet) {
+                sell = value;
+                sellSet = true;
+            } else {
+                throw new IllegalArgumentException("구매와 판매는 각각 한 번만 입력하세요.");
+            }
         }
-        boolean purchase = mode.equals("구매");
-        long buy = purchase ? value : value == 0 ? offer.buy() : 0;
-        long sell = purchase ? value == 0 ? offer.sell() : 0 : value;
         catalog.update(shop, offer.priced(buy, sell));
-        player.sendMessage(shop.title() + " " + offer.slot() + "번 " + ShopTitle.name(offer) + " · " + mode + " "
-                + (value == 0 ? "꺼짐" : ShopTitle.won(value)));
+        player.sendMessage(shop.title() + " " + offer.slot() + "번 " + ShopTitle.name(offer)
+                + " · 기준 구매가 " + priceLabel(buy) + " · 기준 판매가 " + priceLabel(sell));
     }
+
+    private static boolean isDirection(String value) { return value.equals("구매") || value.equals("판매"); }
+
+    private static String priceLabel(long amount) { return amount == 0 ? "꺼짐" : ShopTitle.won(amount); }
 
     private void remove(Player player, String[] args, Shop shop) throws IOException {
         if (args.length < 2 || args[1].isBlank()) {
@@ -137,6 +158,9 @@ final class ShopCommands implements BasicCommand {
         Offer offer = findOffer(shop, input);
         String label = ShopTitle.name(offer);
         catalog.remove(shop, offer);
+        market.forget(selectedNpc(player).id(), offer.slot());
+        try { market.save(); }
+        catch (IOException error) { plugin.getLogger().log(Level.WARNING, "상점 가격 기록을 저장하지 못했습니다.", error); }
         player.sendMessage(shop.title() + " " + offer.slot() + "번 슬롯에서 " + label + " 제거 완료.");
     }
 
@@ -161,7 +185,7 @@ final class ShopCommands implements BasicCommand {
         if (!source.getSender().hasPermission(permission())) return List.of();
         if (args.length <= 1) {
             String prefix = args.length == 0 ? "" : args[0];
-            return List.of("선택", "등록", "수정", "제거").stream().filter(word -> word.startsWith(prefix)).toList();
+            return List.of("선택", "등록", "수정", "제거", "변동").stream().filter(word -> word.startsWith(prefix)).toList();
         }
         if (args[0].equals("선택") && args.length == 2) {
             return vendors().stream().map(Npc::name).filter(name -> name.startsWith(args[1])).toList();
@@ -175,6 +199,15 @@ final class ShopCommands implements BasicCommand {
             return shop.offers().values().stream().map(Offer::lookupId).distinct()
                     .filter(id -> id.startsWith(prefix) || (prefix.indexOf(':') < 0
                             && id.substring(id.indexOf(':') + 1).startsWith(prefix))).toList();
+        }
+        if (args.length == 2 && args[0].equals("변동")) {
+            return List.of("간격", "기준", "변동폭", "한도").stream().filter(option -> option.startsWith(args[1])).toList();
+        }
+        if (args.length == 3 && args[0].equals("변동") && args[1].equals("기준")) {
+            return List.of("판매량", "판매총액").stream().filter(option -> option.startsWith(args[2])).toList();
+        }
+        if (args.length == 5 && args[0].equals("수정") && isDirection(args[2])) {
+            return List.of(args[2].equals("구매") ? "판매" : "구매").stream().filter(mode -> mode.startsWith(args[4])).toList();
         }
         if (args.length == 3 && args[0].equals("수정")) {
             return List.of("구매", "판매").stream().filter(mode -> mode.startsWith(args[2])).toList();
