@@ -1,0 +1,4 @@
+name: WinterTPA
+version: 1.0.0
+main: kr.xmas.wintertpa.WinterTPA
+api-version: '1.21.11'

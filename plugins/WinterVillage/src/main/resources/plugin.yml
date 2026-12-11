@@ -1,0 +1,8 @@
+name: WinterVillage
+version: 1.2.0
+main: kr.xmas.wintervillage.WinterVillage
+api-version: '1.21.11'
+depend: [ItemsAdder]
+permissions:
+  wintervillage.admin:
+    default: op

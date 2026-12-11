@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
@@ -46,6 +47,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
     private final Map<UUID, UUID> pendingSkins = new HashMap<>();
     private NpcStore store;
     private NamespacedKey entityKey;
+    private final Set<UUID> travelling = new java.util.HashSet<>();
     private ShopMenu shopMenu;
     private ShopMarket market;
 
@@ -273,6 +275,22 @@ public final class WinterNPC extends JavaPlugin implements Listener {
         if (event.getHand() != EquipmentSlot.HAND) return;
         Npc npc = store.get(UUID.fromString(id));
         if (npc == null || npc.actions().isEmpty()) return;
+        if (npc.actions().contains(NpcStore.Action.TRAVEL) && npc.destination() != null) {
+            Player player = event.getPlayer();
+            World world = getServer().getWorld(npc.destination());
+            if (world == null) {
+                player.sendMessage("목적지 월드가 로드되어 있지 않습니다.");
+                return;
+            }
+            if (!travelling.add(player.getUniqueId())) return;
+            player.teleportAsync(world.getSpawnLocation(), org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN)
+                    .whenComplete((success, failure) -> getServer().getScheduler().runTask(this, () -> {
+                        travelling.remove(player.getUniqueId());
+                        if (player.isOnline()) player.sendMessage(failure == null && Boolean.TRUE.equals(success)
+                                ? "야생 월드로 이동했습니다." : "야생 월드로 이동하지 못했습니다.");
+                    }));
+            return;
+        }
         if (shopMenu != null && shopMenu.open(event.getPlayer(), npc)) return;
         event.getPlayer().sendActionBar(Component.text("이 NPC의 기능은 아직 연결되지 않았습니다."));
     }

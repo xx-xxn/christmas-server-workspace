@@ -21,7 +21,7 @@ import kr.xmas.winternpc.NpcStore.Spot;
 
 final class NpcCommands {
     private static final Set<String> OPTIONS = Set.of("기능", "상점", "스킨", "바라보기", "위치");
-    private static final List<String> EDITS = List.of("이름", "위치", "기능", "상점", "스킨", "바라보기");
+    private static final List<String> EDITS = List.of("목적지", "이름", "위치", "기능", "상점", "스킨", "바라보기");
     private static final Pattern TOKEN = Pattern.compile("\"([^\"]*)\"|([^\\s\"]+)|(\"[^\"]*$)");
     private static final Pattern ACCOUNT = Pattern.compile("[A-Za-z0-9_]{1,16}");
     private record Word(String text, boolean quoted) {}
@@ -74,6 +74,7 @@ final class NpcCommands {
             for (String value : List.of("켜기", "끄기")) result.add(name + " 바라보기 " + value);
             for (String value : List.of("이동", "상점", "이동,상점", "없음")) result.add(name + " 기능 " + value);
             result.add(name + " 상점 없음");
+            plugin.getServer().getWorlds().forEach(world -> result.add(name + " 목적지 " + world.getName()));
             result.add(name + " 스킨 기본");
         }
         return result;
@@ -142,7 +143,7 @@ final class NpcCommands {
             index = end;
         }
         if (shop != null) actions.add(Action.SHOP);
-        Npc npc = new Npc(UUID.randomUUID(), name, Spot.at(player.getLocation(), inFront), looking, null, actions, shop);
+        Npc npc = new Npc(UUID.randomUUID(), name, Spot.at(player.getLocation(), inFront), looking, null, actions, shop, null);
         if (!plugin.save(npc, false, sender)) return 0;
         sender.sendMessage(name + " NPC를 생성했습니다.");
         if (skin != null) plugin.changeSkin(npc, skin, sender);
@@ -188,6 +189,11 @@ final class NpcCommands {
                     }
                     actions.add(Action.SHOP);
                     yield npc.configured(actions, name(value));
+                }
+                case "목적지" -> {
+                    var world = plugin.getServer().getWorld(value);
+                    if (world == null) throw new IllegalArgumentException("로드된 월드 이름을 입력하세요.");
+                    yield npc.destination(world.getName());
                 }
                 case "바라보기" -> npc.looking(looking(value));
                 default -> throw new IllegalArgumentException("수정 항목을 확인하세요.");

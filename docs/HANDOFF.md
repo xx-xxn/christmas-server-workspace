@@ -3,14 +3,14 @@
 ## 현재 상태
 
 - WinterFarming 2.1.6은 나무 화단 연결, 씨앗별 아이콘, 5종 좌클릭 수확, 구별되는 완숙 모델과 등급 별을 포함합니다.
-- WinterFishing은 1.3.0 Original Art Full 배포본이 기준입니다. 이 저장소의 ItemsAdder 콘텐츠는 그 ZIP과 맞췄습니다. 구버전 SVG·프로시저럴 제작 도구를 다시 실행하면 현행 그림이 덮일 수 있습니다.
-- WinterNPC 1.3.0에는 한글 NPC 명령, 스킨, 정중앙 배치, 3블록 시선 추적과 구매·판매 상점이 있습니다. 야생 이동은 저장된 기능 구분만 있습니다.
+- WinterFishing은 1.3.1 Original Art Full 배포본이 기준입니다. 이 저장소의 ItemsAdder 콘텐츠는 그 ZIP과 맞췄습니다. 구버전 SVG·프로시저럴 제작 도구를 다시 실행하면 현행 그림이 덮일 수 있습니다.
+- WinterNPC 1.3.1에는 한글 NPC 명령, 스킨, 정중앙 배치, 3블록 시선 추적과 구매·판매 상점이 있습니다. 목적지가 지정된 이동 NPC는 해당 월드 스폰으로 이동시킵니다.
 - WinterEconomy 1.0.1은 원화, 시작 잔액, 송금, 관리자 지급·차감 및 Bukkit 서비스 인터페이스를 제공합니다.
 - ChristmasVanillaPlus 26.3 원본을 1.21.11 리소스팩 형식 75.0으로 변환했습니다. 클라이언트 렌더링은 아직 확인하지 않았습니다.
 
 ## 상점 설치 및 검증
 
-1. WinterEconomy 1.0.1과 ItemsAdder 4.0.18을 먼저 설치하고, WinterNPC 1.3.0을 넣습니다.
+1. WinterEconomy 1.0.1과 ItemsAdder 4.0.18을 먼저 설치하고, WinterNPC 1.3.1을 넣습니다.
 2. NPC의 기능을 상점으로 지정합니다. `/상점 선택 광물상점`으로 NPC를 선택한 뒤 아이템을 들고 `/상점 등록`을 실행합니다.
 3. 실제 아이템 모델이 있는 카드 화면은 [WinterShop Client 팩](../mods/WinterShopClient/README.md)을 설치한 클라이언트에서 엽니다. 기존 클라이언트는 대화상자를 사용합니다.
 4. 격리된 Paper 1.21.11에서 WinterEconomy 1.0.1과 ItemsAdder API 대체 구현으로 NPC별 상품 분리, 수량 구매, 일괄 판매 및 잔액 부족 처리를 검증했습니다. 실제 ItemsAdder와 클라이언트에서의 렌더링은 확인이 필요합니다.
@@ -18,3 +18,9 @@
 공개 소개 사이트는 https://xx-xxn.github.io/christmas-vanilla-plus/ 입니다.
 
 가격은 `/상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액>`으로 설정합니다. 한 페이지에 2열 × 4행을 표시하며 대화상자 버튼으로 거래합니다. 카드마다 구매·판매 가격을 함께 지정할 수 있으며, 설정한 기준가에 시장 배율을 적용합니다. 구매는 수량 선택, 판매는 소지 수량 일괄 처리입니다.
+
+## 이동과 마을 아이템
+
+- [통합 검수 ZIP](../artifacts/Winter-Travel-and-Village-Review.zip)에는 최신 WinterTPA, WinterNPC, WinterVillage와 마을용 ItemsAdder 아이콘 및 설치 순서가 들어 있습니다.
+- 마을 귀환권과 보호권의 도착점은 `/마을 설정`으로 공유합니다. 보급 상자 확률과 수량은 WinterVillage 설정에서, 상자 구매가는 NPC 상점에서 관리합니다.
+- Paper 1.21.11 테스트에서 요청 버튼과 수신자 구분, NPC 목적지 이동, 귀환권 소모, 사망 보호 이벤트, 상자 공간 부족과 지급 처리를 확인했습니다. 테스트에서는 가상 플레이어와 ItemsAdder 대체 구현을 사용했습니다.

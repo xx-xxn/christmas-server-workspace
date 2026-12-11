@@ -56,16 +56,22 @@ final class NpcStore {
 
     record Skin(String player, UUID profile, String texture, String signature) {}
 
-    record Npc(UUID id, String name, Spot spot, boolean looking, Skin skin, Set<Action> actions, String shop) {
+    record Npc(UUID id, String name, Spot spot, boolean looking, Skin skin, Set<Action> actions, String shop, String destination) {
         Npc {
             actions = Set.copyOf(actions);
         }
 
-        Npc named(String name) { return new Npc(id, name, spot, looking, skin, actions, shop); }
-        Npc moved(Spot spot) { return new Npc(id, name, spot, looking, skin, actions, shop); }
-        Npc looking(boolean enabled) { return new Npc(id, name, spot, enabled, skin, actions, shop); }
-        Npc skinned(Skin skin) { return new Npc(id, name, spot, looking, skin, actions, shop); }
-        Npc configured(Set<Action> actions, String shop) { return new Npc(id, name, spot, looking, skin, actions, shop); }
+        Npc named(String name) { return new Npc(id, name, spot, looking, skin, actions, shop, destination); }
+        Npc moved(Spot spot) { return new Npc(id, name, spot, looking, skin, actions, shop, destination); }
+        Npc looking(boolean enabled) { return new Npc(id, name, spot, enabled, skin, actions, shop, destination); }
+        Npc skinned(Skin skin) { return new Npc(id, name, spot, looking, skin, actions, shop, destination); }
+        Npc destination(String world) {
+            EnumSet<Action> updated = EnumSet.noneOf(Action.class);
+            updated.addAll(actions);
+            updated.add(Action.TRAVEL);
+            return new Npc(id, name, spot, looking, skin, updated, shop, world);
+        }
+        Npc configured(Set<Action> actions, String shop) { return new Npc(id, name, spot, looking, skin, actions, shop, destination); }
     }
 
     private final Path path;
@@ -112,7 +118,7 @@ final class NpcStore {
             Skin skin = node.isConfigurationSection("skin")
                     ? new Skin(required(node, "skin.player"), UUID.fromString(required(node, "skin.profile")),
                     required(node, "skin.texture"), required(node, "skin.signature")) : null;
-            entries.put(id, new Npc(id, name, spot, node.getBoolean("look-at-player"), skin, actions, node.getString("shop")));
+            entries.put(id, new Npc(id, name, spot, node.getBoolean("look-at-player"), skin, actions, node.getString("shop"), node.getString("destination-world")));
         }
     }
 
@@ -160,6 +166,7 @@ final class NpcStore {
         node.set("look-at-player", npc.looking());
         node.set("actions", new ArrayList<>(npc.actions().stream().map(Action::name).sorted().toList()));
         node.set("shop", npc.shop());
+        node.set("destination-world", npc.destination());
         if (npc.skin() != null) {
             node.set("skin.player", npc.skin().player());
             node.set("skin.profile", npc.skin().profile().toString());
