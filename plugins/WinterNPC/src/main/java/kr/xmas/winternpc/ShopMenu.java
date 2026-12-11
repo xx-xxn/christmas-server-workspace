@@ -32,7 +32,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
 final class ShopMenu implements Listener {
-    private static final int CARD_WIDTH = 112;
+    private static final int CARD_WIDTH = 140;
     private static final int CARD_ROWS = 4;
     private static final int PAGE_SIZE = CARD_ROWS * 2;
     private static final int MAX_QUANTITY = 64;
@@ -107,14 +107,20 @@ final class ShopMenu implements Listener {
         body.add(DialogBody.plainMessage(Component.text("잔액 " + ShopTitle.won(balance.getAsLong()), ShopTitle.GREEN)));
         List<ActionButton> buttons = new ArrayList<>();
         if (chosen == null) {
-            body.add(DialogBody.plainMessage(Component.text("페이지 " + (current + 1) + " / " + (lastPage + 1))));
-            for (Product product : cards) buttons.add(card(screen, product));
-            buttons.add(button("이전 페이지", screen, current > 0 ? p -> show(p, id, current - 1, null, 1) : null));
-            buttons.add(button("다음 페이지", screen, current < lastPage ? p -> show(p, id, current + 1, null, 1) : null));
+            for (Product product : cards) {
+                if (product != null) buttons.add(card(screen, product));
+            }
+            if (buttons.isEmpty()) body.add(DialogBody.plainMessage(Component.text("거래할 상품이 없습니다.")));
+            if (lastPage > 0) {
+                body.add(DialogBody.plainMessage(Component.text("페이지 " + (current + 1) + " / " + (lastPage + 1))));
+                buttons.add(button("이전 페이지", screen, current > 0 ? p -> show(p, id, current - 1, null, 1) : null));
+                buttons.add(button("다음 페이지", screen, current < lastPage ? p -> show(p, id, current + 1, null, 1) : null));
+            }
+            if (buttons.isEmpty()) buttons.add(button("닫기", screen, this::close));
         } else {
             Product product = chosen;
             body.add(DialogBody.item(product.sample()).build());
-            body.add(DialogBody.plainMessage(Component.text(product.offer().label() + " · " + quantity + "개")));
+            body.add(DialogBody.plainMessage(Component.text(ShopTitle.name(product.offer().label(), product.sample().getType()) + " · " + quantity + "개")));
             body.add(DialogBody.plainMessage(Component.text("총액 " + totalText(product.offer().buy(), quantity), ShopTitle.GREEN)));
             for (int delta : new int[]{-10, -1, 10, 1}) {
                 int next = Math.clamp(quantity + delta, 1, MAX_QUANTITY);
@@ -133,15 +139,14 @@ final class ShopMenu implements Listener {
     }
 
     private ActionButton card(Screen screen, Product product) {
-        if (product == null) return button("—", screen, null);
         Offer offer = product.offer();
         boolean selling = offer.selling();
         boolean available = !selling || product.held() > 0;
         String price = ShopTitle.won(offer.price(selling));
-        Component label = Component.text(offer.label() + " ")
-                .append(Component.text((selling ? "판매 " : "구매 ") + price,
-                        available ? (selling ? NamedTextColor.RED : ShopTitle.GREEN) : NamedTextColor.GRAY));
-        Component tooltip = Component.text(offer.label())
+        String name = ShopTitle.name(offer.label(), product.sample().getType());
+        Component label = ShopTitle.card(name, product.sample().getType(), selling, available, price,
+                plugin.getConfig().getBoolean("shop.card-resource-pack", true));
+        Component tooltip = Component.text(name)
                 .append(Component.newline()).append(Component.text("보유 " + product.held() + "개"))
                 .append(Component.newline()).append(Component.text("개당 " + price))
                 .hoverEvent(product.sample().asHoverEvent());

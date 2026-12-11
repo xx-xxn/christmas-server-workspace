@@ -1,4 +1,4 @@
-# WinterNPC 1.1.4
+# WinterNPC 1.1.5
 
 Paper 1.21.11과 Java 21에서 동작합니다. 다른 플러그인을 설치할 필요가 없습니다. 서버를 끄고 JAR를 `plugins/`에 넣은 다음 시작하세요. 관리 명령에는 OP 권한 또는 `winternpc.admin` 권한이 필요합니다.
 
@@ -44,7 +44,7 @@ mvn install:install-file -Dfile=ItemsAdder_4.0.18.jar -DgroupId=dev.lone -Dartif
 mvn install:install-file -Dfile=WinterEconomy-1.0.1.jar -DgroupId=kr.xmas -DartifactId=WinterEconomy -Dversion=1.0.1 -Dpackaging=jar
 ```
 
-## 1.1.4 NPC 상점
+## 1.1.5 NPC 상점
 
 Paper 1.21.11에서 ItemsAdder 4.0.18과 WinterEconomy를 함께 사용합니다.
 JAR를 교체하고 서버를 재시작하세요. NPC의 위치와 기존 상품 및 가격은 보존됩니다.
@@ -72,5 +72,13 @@ JAR를 교체하고 서버를 재시작하세요. NPC의 위치와 기존 상품
 ### 상점 화면
 
 NPC를 누르면 보관함 없이 상품 8개가 두 열로 표시됩니다. 구매 수량 화면에서 아이템과 총액을 확인할 수 있습니다.
-상점 화면은 기본 클라이언트 대화상자와 글꼴을 사용합니다. 기존 WinterShop 오버레이는 제거해도 됩니다.
+상점 화면은 기본 클라이언트 대화상자와 글꼴을 사용합니다. 별도 리소스팩이 상품 카드에만 금색 테두리와 아이콘을 적용합니다.
+ZIP의 `WinterShop-ResourcePack-1.1.5.zip`을 풀고, 나온 `assets`를 `plugins/WinterNPC/resource pack/assets` 경로에 맞춰 복사하세요.
+ItemsAdder의 `merge_other_plugins_resourcepacks_folders`에 `WinterNPC/resource pack`이 있으면 그대로 두고 서버 재시작 후 `/iazip`을 실행합니다.
+팩을 사용하지 않을 때는 `plugins/WinterNPC/config.yml`에 다음 설정을 추가하고 재시작합니다.
+
+```yaml
+shop:
+  card-resource-pack: false
+```
 ItemsAdder의 커스텀 아이템은 서버가 배포하는 기존 팩을 사용합니다.
