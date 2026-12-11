@@ -29,7 +29,8 @@ import org.bukkit.inventory.PlayerInventory;
 
 final class ShopMenu implements Listener {
     private static final int SIZE = 54;
-    private static final int PAGE_SIZE = 6;
+    private static final int CARD_ROWS = 4;
+    private static final int PAGE_SIZE = CARD_ROWS * 2;
     private static final int MAX_QUANTITY = 64;
     private final WinterNPC plugin;
     private final NpcStore npcs;
@@ -127,24 +128,26 @@ final class ShopMenu implements Listener {
 
     private Component title(Model m, int pages) {
         Product selected = m.selected();
-        var title = new ShopTitle(selected != null ? "confirm" : "buy");
+        var title = new ShopTitle(selected != null ? "confirm" : "market");
         title.line(8, 5, m.title(), NamedTextColor.WHITE, 111);
+        if (selected == null) title.line(129, 5, "단가 원", ShopTitle.MUTED, 40);
         if (selected == null) {
             for (int i = 0; i < m.cards().size(); i++) {
                 Product p = m.cards().get(i);
                 if (p == null) continue;
-                int x = 26 + (i % 2) * 90, y = 34 + (i / 2) * 18;
+                int x = 26 + (i % 2) * 90, y = 35 + (i / 2) * 18;
+                boolean selling = p.offer().selling();
+                long price = p.offer().price(selling);
+                var actionColor = selling ? (p.held() == 0 ? ShopTitle.MUTED : ShopTitle.RED) : ShopTitle.GREEN;
                 title.line(x, y, p.offer().label(), NamedTextColor.WHITE, 53);
-                String kind = p.offer().selling() ? "판매" : "구매";
-                long price = p.offer().price(p.offer().selling());
-                title.line(x, y + 8, kind, NamedTextColor.WHITE, 18);
-                title.line(x + 20, y + 8, price <= 9999 ? price + "원" : ShopTitle.won(price),
-                        ShopTitle.GREEN, 35);
+                title.line(x, y + 8, compact(p.held()), ShopTitle.MUTED, 18);
+                title.line(x + 18, y + 8, selling ? "판매" : "구매", actionColor, 18);
+                title.line(x + 36, y + 8, compact(price), actionColor, 18);
             }
             if (m.cards().stream().allMatch(java.util.Objects::isNull)) title.line(14, 52, "거래 가능한 품목이 없습니다", ShopTitle.MUTED, 145);
-            title.line(83, 110, "<", NamedTextColor.WHITE, 6)
+            title.line(83, 110, "<", m.page() == 0 ? ShopTitle.MUTED : NamedTextColor.WHITE, 6)
                     .line(92, 110, (m.page() + 1) + "/" + pages, NamedTextColor.WHITE, 30)
-                    .line(119, 110, ">", NamedTextColor.WHITE, 6)
+                    .line(119, 110, ">", m.page() + 1 == pages ? ShopTitle.MUTED : NamedTextColor.WHITE, 6)
                     .line(151, 110, "닫기", NamedTextColor.WHITE, 18);
         } else {
             title.line(14, 34, selected.offer().label(), NamedTextColor.WHITE, 148)
@@ -165,7 +168,14 @@ final class ShopMenu implements Listener {
             for (int i = 0; i < model.cards().size(); i++) {
                 Product p = model.cards().get(i);
                 if (p == null) continue;
-                inventory.setItem(9 + (i / 2) * 9 + (i % 2) * 5, productIcon(p));
+                int icon = 9 + (i / 2) * 9 + (i % 2) * 5;
+                inventory.setItem(icon, productIcon(p));
+                if (!model.overlay()) {
+                    Material material = p.offer().selling() ? (p.held() == 0 ? Material.GRAY_DYE : Material.RED_DYE)
+                            : Material.LIME_DYE;
+                    inventory.setItem(icon + 2, button(material, (p.offer().selling() ? "판매 " : "구매 ")
+                            + ShopTitle.won(p.offer().price(p.offer().selling()))));
+                }
             }
             if (model.overlay()) return;
             inventory.setItem(45, button(Material.GOLD_NUGGET, "잔액 " + ShopTitle.won(model.balance())));
@@ -211,6 +221,15 @@ final class ShopMenu implements Listener {
         return item;
     }
 
+    private String compact(long amount) {
+        if (amount < 1000) return Long.toString(amount);
+        if (amount < 10000) return (amount / 1000) + "k+";
+        if (amount < 100000) return (amount / 1000) + "k";
+        if (amount < 1000000) return "<1M";
+        if (amount < 100000000) return (amount / 1000000) + "M";
+        return "+++";
+    }
+
     private String totalText(long price, int quantity) {
         return price > Long.MAX_VALUE / quantity ? "금액 한도 초과" : ShopTitle.won(price * quantity);
     }
@@ -246,11 +265,14 @@ final class ShopMenu implements Listener {
                 case 53 -> player.closeInventory();
                 default -> {
                     int row = slot / 9 - 1, column = slot % 9;
-                    if (row < 0 || row > 2 || column == 4) return;
+                    if (row < 0 || row >= CARD_ROWS || (column != 2 && column != 3 && column != 7 && column != 8)) return;
                     int entry = row * 2 + (column >= 5 ? 1 : 0);
                     Product product = m.cards().get(entry);
                     if (product == null) return;
-                    if (product.offer().selling()) trade(player, screen, product);
+                    if (product.offer().selling()) {
+                        if (product.held() == 0) return;
+                        trade(player, screen, product);
+                    }
                     else show(player, screen.npc, m.page(), product.offer(), 1);
                 }
             }

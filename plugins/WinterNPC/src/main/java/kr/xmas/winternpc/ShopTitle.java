@@ -8,6 +8,7 @@ import net.kyori.adventure.text.format.TextColor;
 
 final class ShopTitle {
     static final TextColor GREEN = TextColor.color(0x65ed95);
+    static final TextColor RED = TextColor.color(0xff7474);
     static final TextColor MUTED = TextColor.color(0xb0ccd2);
     private static final Key SPACE = Key.key("wintershop", "space");
     private Component title = Component.empty();

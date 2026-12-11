@@ -20,22 +20,28 @@ def card_panel(name):
     draw = ImageDraw.Draw(panel)
     draw.rectangle((1, 1, 174, 124), outline="#7494a3")
     draw.line((2, 23, 173, 23), fill="#7494a3")
-    for row in range(3):
-        for x in (6, 96):
-            y = 34 + 18 * row
-            draw.rectangle((x, y, x+75, y+17), fill="#1d3846", outline="#476774")
-            draw.line((x+1, y, x+74, y), fill="#8bb7c5")
-            draw.rectangle((x+1, y+2, x+18, y+16), fill="#10252e")
+    if name == "market":
+        panel.paste((19, 24, 25, 241), (2, 2, 174, 124))
+        for row in range(4):
+            for x, right in ((5, 79), (95, 172)):
+                y = 34 + 18 * row
+                draw.rectangle((x, y, right, y + 17), fill=(42, 44, 40, 245))
+                draw.line((x, y, right, y), fill="#c4ad80")
+                draw.rectangle((x + 1, y + 1, x + 18, y + 17), fill="#141817")
+                button = x + 38
+                draw.rectangle((button, y + 8, right, y + 17), fill="#151c1b")
+        for x in (79, 115, 151):
+            draw.rectangle((x, 107, x + 19, 123), outline="#70664e", fill="#202521")
     if name == "confirm":
         draw.rectangle((3, 25, 172, 104), fill="#152934")
         draw.rectangle((6, 31, 169, 94), outline="#8bb7c5", fill="#1d3846")
         for x in (9, 27, 117, 135):
             draw.rectangle((x-2, 51, x+15, 69), outline="#698d9a", fill="#234756")
-    draw.line((5, 103, 170, 103), fill="#7494a3")
+    draw.line((5, 106, 170, 106), fill="#a69774")
     panel.save(textures / f"{name}.png")
     write_font(name, [{"type":"bitmap", "file":f"wintershop:{name}.png", "height":126,"ascent":13,"chars":["\ue100"]}])
 
-for display in ("buy","confirm"):
+for display in ("market","confirm"):
     card_panel(display)
 
 path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
@@ -66,7 +72,7 @@ ascii_chars = "".join(chr(i) for i in range(32,127))
 hangul = "".join(chr(i) for i in range(0xac00,0xd7a4))
 ascii_rows = atlas("latin", ascii_chars, 16, 5, 8)
 hangul_rows = atlas("hangul", hangul, 112, 8, 8)
-for y in (5, 34, 42, 52, 60, 70, 78, 48, 56, 77, 82, 110):
+for y in (5, 34, 35, 42, 43, 52, 53, 56, 61, 71, 77, 79, 89, 97, 110):
     write_font(f"line_{y}", [
         {"type":"bitmap","file":"wintershop:latin.png","height":9,"ascent":13-y,"chars":ascii_rows},
         {"type":"bitmap","file":"wintershop:hangul.png","height":9,"ascent":13-y,"chars":hangul_rows},
