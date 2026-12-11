@@ -1,38 +1,60 @@
 package kr.xmas.winternpc;
 
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
-import java.util.Map;
+import java.util.Properties;
+import kr.xmas.winternpc.ShopCatalog.Offer;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.ShadowColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 
 final class ShopTitle {
     static final TextColor GREEN = TextColor.color(0x65ed95);
     private static final Key CARD_FONT = Key.key("wintershop", "card");
-    private static final Map<Material, String> MINERAL_NAMES = Map.ofEntries(
-            Map.entry(Material.COAL_BLOCK, "석탄 블록"),
-            Map.entry(Material.IRON_BLOCK, "철 블록"),
-            Map.entry(Material.GOLD_BLOCK, "금 블록"),
-            Map.entry(Material.COPPER_BLOCK, "구리 블록"),
-            Map.entry(Material.EXPOSED_COPPER, "약간 녹슨 구리"),
-            Map.entry(Material.WEATHERED_COPPER, "녹슨 구리"),
-            Map.entry(Material.OXIDIZED_COPPER, "산화된 구리"),
-            Map.entry(Material.REDSTONE_BLOCK, "레드스톤 블록"),
-            Map.entry(Material.LAPIS_BLOCK, "청금석 블록"),
-            Map.entry(Material.EMERALD_BLOCK, "에메랄드 블록"),
-            Map.entry(Material.DIAMOND_BLOCK, "다이아몬드 블록"),
-            Map.entry(Material.NETHERITE_BLOCK, "네더라이트 블록"));
+    private static final Properties KOREAN_NAMES = loadNames();
 
     private ShopTitle() {}
 
+    private static Properties loadNames() {
+        Properties names = new Properties();
+        try (var bytes = ShopTitle.class.getResourceAsStream("/ko-item-names.properties")) {
+            if (bytes == null) throw new IllegalStateException("Missing Korean item names");
+            try (var reader = new InputStreamReader(bytes, StandardCharsets.UTF_8)) {
+                names.load(reader);
+            }
+        } catch (IOException error) {
+            throw new UncheckedIOException("Could not load Korean item names", error);
+        }
+        return names;
+    }
+
     static String won(long amount) { return String.format(Locale.KOREA, "%,d원", amount); }
 
-    static String name(String label, Material material) {
-        String vanillaLabel = material.name().replace('_', ' ');
-        return label.equalsIgnoreCase(vanillaLabel) ? MINERAL_NAMES.getOrDefault(material, label) : label;
+    static String itemName(ItemStack stack) {
+        Material material = stack.getType();
+        String key = material.getKey().getKey();
+        String fallback = key.replace('_', ' ');
+        return KOREAN_NAMES.getProperty(stack.translationKey(),
+                KOREAN_NAMES.getProperty("item.minecraft." + key,
+                        KOREAN_NAMES.getProperty("block.minecraft." + key, fallback)));
+    }
+
+    static String name(Offer offer, ItemStack stack) {
+        String label = offer.label();
+        String originalDefault = stack.getType().name().replace('_', ' ');
+        return offer.item() == null && label.equalsIgnoreCase(originalDefault)
+                ? itemName(stack) : label;
+    }
+
+    static String name(Offer offer) {
+        return offer.item() == null ? name(offer, offer.storedStack()) : offer.label();
     }
 
     static Component card(String name, Material material, boolean selling, boolean available, String price, boolean decorated) {

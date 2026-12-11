@@ -134,7 +134,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
         } else {
             Product product = chosen;
             body.add(DialogBody.item(product.sample()).build());
-            body.add(DialogBody.plainMessage(Component.text(ShopTitle.name(product.offer().label(), product.sample().getType()) + " · " + quantity + "개")));
+            body.add(DialogBody.plainMessage(Component.text(ShopTitle.name(product.offer(), product.sample()) + " · " + quantity + "개")));
             body.add(DialogBody.plainMessage(Component.text("총액 " + totalText(product.offer().buy(), quantity), ShopTitle.GREEN)));
             for (int delta : new int[]{-10, -1, 10, 1}) {
                 int next = Math.clamp(quantity + delta, 1, MAX_QUANTITY);
@@ -171,7 +171,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
             for (Product product : visible) {
                 Offer offer = product.offer();
                 out.writeInt(offer.slot());
-                out.writeUTF(shortText(ShopTitle.name(offer.label(), product.sample().getType())));
+                out.writeUTF(shortText(ShopTitle.name(offer, product.sample())));
                 out.writeBoolean(offer.selling());
                 out.writeLong(offer.price(offer.selling()));
                 out.writeLong(product.held());
@@ -244,7 +244,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
         boolean selling = offer.selling();
         boolean available = !selling || product.held() > 0;
         String price = ShopTitle.won(offer.price(selling));
-        String name = ShopTitle.name(offer.label(), product.sample().getType());
+        String name = ShopTitle.name(offer, product.sample());
         Component label = ShopTitle.card(name, product.sample().getType(), selling, available, price,
                 plugin.getConfig().getBoolean("shop.card-resource-pack", true));
         Component tooltip = Component.text(name)
@@ -332,7 +332,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
             return;
         }
         player.sendMessage(Component.text(selling ? "판매 완료. " : "구매 완료. ")
-                .append(Component.text(offer.label() + " " + count + "개 "))
+                .append(Component.text(ShopTitle.name(offer, product.sample()) + " " + count + "개 "))
                 .append(Component.text(ShopTitle.won(total), ShopTitle.GREEN)));
         show(player, screen.npc(), screen.page(), null, 1);
     }

@@ -1,4 +1,4 @@
-# WinterNPC 1.2.0
+# WinterNPC 1.2.1
 
 Paper 1.21.11과 Java 21에서 동작합니다. 다른 플러그인을 설치할 필요가 없습니다. 서버를 끄고 JAR를 `plugins/`에 넣은 다음 시작하세요. 관리 명령에는 OP 권한 또는 `winternpc.admin` 권한이 필요합니다.
 
@@ -44,7 +44,7 @@ mvn install:install-file -Dfile=ItemsAdder_4.0.18.jar -DgroupId=dev.lone -Dartif
 mvn install:install-file -Dfile=WinterEconomy-1.0.1.jar -DgroupId=kr.xmas -DartifactId=WinterEconomy -Dversion=1.0.1 -Dpackaging=jar
 ```
 
-## 1.2.0 NPC 상점
+## 1.2.1 NPC 상점
 
 별도 상점 화면을 사용하려면 접속자에게 [Fabric 클라이언트 팩](../../mods/WinterShopClient/README.md)을 배포합니다.
 모드 없이 접속한 플레이어도 기존 대화상자로 거래할 수 있습니다.

@@ -14,9 +14,9 @@ import net.minecraft.world.item.ItemStack;
 final class ShopScreen extends Screen {
     private static final int WIDTH = 420;
     private static final int HEIGHT = 318;
-    private static final int GOLD = 0xffc8b283;
-    private static final int PAPER = 0xfff1e9d5;
-    private static final int MUTED = 0xffbfbaa9;
+    private static final int FROST = 0xfface2f3;
+    private static final int PAPER = 0xfff0f8ff;
+    private static final int MUTED = 0xffb0c9d9;
     private static final int BUY = 0xff84dfa2;
     private static final int SELL = 0xffff8984;
     private final View view;
@@ -52,15 +52,15 @@ final class ShopScreen extends Screen {
         pointerX = (int) Math.floor((mouseX - left) / scale);
         pointerY = (int) Math.floor((mouseY - top) / scale);
         hits.clear();
-        graphics.fill(0, 0, width, height, 0x59000000);
+        graphics.fill(0, 0, width, height, 0x55091220);
         var pose = graphics.pose();
         pose.pushMatrix();
         pose.translate(left, top);
         pose.scale(scale);
-        panel(graphics, 0, 0, WIDTH, HEIGHT, 0xd61c1914, GOLD);
-        line(graphics, view.title(), 14, 12, GOLD, WIDTH - 70);
-        graphics.fill(1, 29, WIDTH - 1, 30, 0xff675a43);
-        action(graphics, WIDTH - 41, 6, 32, 18, "닫기", "", GOLD, true, 0, 0);
+        panel(graphics, 0, 0, WIDTH, HEIGHT, 0xd6122335, FROST);
+        line(graphics, view.title(), 14, 12, FROST, WIDTH - 70);
+        graphics.fill(1, 29, WIDTH - 1, 30, 0xff4e718c);
+        action(graphics, WIDTH - 41, 6, 32, 18, "닫기", "", FROST, true, 0, 0);
         Product selected = view.products().stream().filter(item -> item.slot() == view.selected()).findFirst().orElse(null);
         if (selected == null) {
             if (view.products().isEmpty()) center(graphics, "거래할 상품이 없습니다.", WIDTH / 2, 145, MUTED);
@@ -70,21 +70,21 @@ final class ShopScreen extends Screen {
         } else {
             purchase(graphics, selected);
         }
-        graphics.fill(1, 276, WIDTH - 1, 277, 0xff675a43);
+        graphics.fill(1, 276, WIDTH - 1, 277, 0xff4e718c);
         line(graphics, "잔액 " + won(view.balance()), 14, 289, BUY, 153);
         if (selected == null && view.pages() > 1) {
-            action(graphics, 178, 284, 24, 19, "‹", "", GOLD, view.page() > 0, 1, view.page() - 1);
+            action(graphics, 178, 284, 24, 19, "‹", "", FROST, view.page() > 0, 1, view.page() - 1);
             center(graphics, (view.page() + 1) + " / " + view.pages(), 228, 290, PAPER);
-            action(graphics, 254, 284, 24, 19, "›", "", GOLD, view.page() + 1 < view.pages(), 1, view.page() + 1);
+            action(graphics, 254, 284, 24, 19, "›", "", FROST, view.page() + 1 < view.pages(), 1, view.page() + 1);
         }
         if (!feedback.isEmpty()) line(graphics, feedback, 14, 305, SELL, WIDTH - 28);
         pose.popMatrix();
     }
 
     private void card(GuiGraphics graphics, Product product, int x, int y) {
-        panel(graphics, x, y, 194, 54, 0xba363027, 0xff786850);
-        graphics.fill(x + 1, y, x + 193, y + 1, GOLD);
-        panel(graphics, x + 8, y + 6, 43, 41, 0xde1a1814, 0xff816e52);
+        panel(graphics, x, y, 194, 54, 0xba24405a, 0xff5a7b94);
+        graphics.fill(x + 1, y, x + 193, y + 1, FROST);
+        panel(graphics, x + 8, y + 6, 43, 41, 0xde15283b, 0xff6d93ac);
         item(graphics, product.stack(), x + 14, y + 7, 1.9f);
         center(graphics, "보유 " + product.held() + "개", x + 29, y + 38, PAPER);
         line(graphics, product.name(), x + 59, y + 8, PAPER, 128);
@@ -94,19 +94,19 @@ final class ShopScreen extends Screen {
     }
 
     private void purchase(GuiGraphics graphics, Product product) {
-        panel(graphics, 35, 51, 350, 204, 0xc0363027, GOLD);
+        panel(graphics, 35, 51, 350, 204, 0xc024405a, FROST);
         item(graphics, product.stack(), 178, 63, 4);
         center(graphics, product.name(), WIDTH / 2, 136, PAPER);
         int q = view.quantity();
         center(graphics, "수량 " + q + "개", WIDTH / 2, 160, PAPER);
-        action(graphics, 111, 155, 37, 20, "-10", "", GOLD, q > 1, 3, Math.max(1, q - 10));
-        action(graphics, 151, 155, 32, 20, "-1", "", GOLD, q > 1, 3, q - 1);
-        action(graphics, 237, 155, 32, 20, "+1", "", GOLD, q < 64, 3, q + 1);
-        action(graphics, 272, 155, 37, 20, "+10", "", GOLD, q < 64, 3, Math.min(64, q + 10));
+        action(graphics, 111, 155, 37, 20, "-10", "", FROST, q > 1, 3, Math.max(1, q - 10));
+        action(graphics, 151, 155, 32, 20, "-1", "", FROST, q > 1, 3, q - 1);
+        action(graphics, 237, 155, 32, 20, "+1", "", FROST, q < 64, 3, q + 1);
+        action(graphics, 272, 155, 37, 20, "+10", "", FROST, q < 64, 3, Math.min(64, q + 10));
         boolean overflow = product.unit() > Long.MAX_VALUE / q;
         long total = overflow ? Long.MAX_VALUE : product.unit() * q;
         center(graphics, overflow ? "금액 한도 초과" : "총액 " + won(total), WIDTH / 2, 187, BUY);
-        action(graphics, 106, 213, 95, 25, "상품 목록", "", GOLD, true, 5, 0);
+        action(graphics, 106, 213, 95, 25, "상품 목록", "", FROST, true, 5, 0);
         action(graphics, 219, 213, 95, 25, "구매 확정", "", BUY,
                 !overflow && total <= view.balance(), 4, product.slot());
     }
@@ -125,7 +125,7 @@ final class ShopScreen extends Screen {
         Hit hit = new Hit(x, y, w, h, action, value);
         if (enabled) hits.add(hit);
         boolean hovered = enabled && hit.contains(pointerX, pointerY);
-        panel(graphics, x, y, w, h, hovered ? 0xff514838 : 0xee27221b, enabled ? GOLD : 0xff645d52);
+        panel(graphics, x, y, w, h, hovered ? 0xff3c6580 : 0xee1c354b, enabled ? FROST : 0xff546b7b);
         center(graphics, label, x + w / 2, y + (price.isEmpty() ? (h - 8) / 2 : 3), enabled ? accent : MUTED);
         if (!price.isEmpty()) {
             String text = font.plainSubstrByWidth(price, w - 5);

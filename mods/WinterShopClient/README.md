@@ -1,9 +1,9 @@
 # WinterShop Client
 
 Minecraft Java 1.21.11, Java 21, Fabric Loader 0.18.4 및 Fabric API가 필요합니다.
-Modrinth App에서 `WinterShop-Client-1.0.0.mrpack`을 가져오면 필요한 클라이언트 구성이 설치됩니다.
+Modrinth App에서 `WinterShop-Client-1.0.1.mrpack`을 가져오면 필요한 클라이언트 구성이 설치됩니다.
 
-서버에는 Paper용 `WinterNPC-1.2.0.jar`를 설치합니다. 기존 WinterEconomy와 ItemsAdder 및 배포 중인 아이템 리소스팩은 계속 사용합니다.
+서버에는 Paper용 `WinterNPC-1.2.1.jar`를 설치합니다. 기존 WinterEconomy와 ItemsAdder 및 배포 중인 아이템 리소스팩은 계속 사용합니다.
 NPC 상점 명령과 기존 상품 목록은 그대로 사용할 수 있습니다.
 
 - 상품 이미지는 서버가 전달한 아이템으로 렌더링합니다. ItemsAdder 모델은 해당 서버 리소스팩을 수락한 뒤 표시됩니다.

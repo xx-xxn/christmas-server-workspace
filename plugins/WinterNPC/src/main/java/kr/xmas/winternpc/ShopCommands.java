@@ -91,7 +91,7 @@ final class ShopCommands implements BasicCommand {
         CustomStack custom = CustomStack.byItemStack(stack);
         var meta = stack.getItemMeta();
         var display = meta == null ? null : meta.displayName();
-        String label = display == null ? materialLabel(stack.getType())
+        String label = display == null ? ShopTitle.itemName(stack)
                 : PlainTextComponentSerializer.plainText().serialize(display);
         int slot = catalog.register(shop, custom == null ? null : custom.getNamespacedID(), stack, label);
         player.sendMessage(shop.title() + " " + slot + "번 슬롯에 " + label + " 등록 완료.");
@@ -106,7 +106,7 @@ final class ShopCommands implements BasicCommand {
         String name = NpcStore.key(String.join(" ", List.of(args).subList(1, args.length - 2)));
         List<Offer> matches = shop.offers().values().stream().filter(offer -> offer.lookupId().equalsIgnoreCase(name)).toList();
         if (matches.isEmpty()) {
-            matches = shop.offers().values().stream().filter(offer -> NpcStore.key(offer.label()).equals(name)).toList();
+            matches = shop.offers().values().stream().filter(offer -> NpcStore.key(offer.label()).equals(name) || NpcStore.key(ShopTitle.name(offer)).equals(name)).toList();
         }
         if (matches.isEmpty()) throw new IllegalArgumentException("등록된 아이템을 찾을 수 없습니다.");
         if (matches.size() > 1) throw new IllegalArgumentException("상품이 여럿입니다. 고유한 아이템 ID 또는 표시 이름을 입력하세요.");
@@ -128,26 +128,8 @@ final class ShopCommands implements BasicCommand {
         long buy = purchase ? value : value == 0 ? offer.buy() : 0;
         long sell = purchase ? value == 0 ? offer.sell() : 0 : value;
         catalog.update(shop, offer.priced(buy, sell));
-        player.sendMessage(shop.title() + " " + offer.slot() + "번 " + offer.label() + " · " + mode + " "
+        player.sendMessage(shop.title() + " " + offer.slot() + "번 " + ShopTitle.name(offer) + " · " + mode + " "
                 + (value == 0 ? "꺼짐" : ShopTitle.won(value)));
-    }
-
-    private String materialLabel(org.bukkit.Material material) {
-        return switch (material) {
-            case IRON_INGOT -> "철괴";
-            case GOLD_INGOT -> "금괴";
-            case COPPER_INGOT -> "구리 주괴";
-            case NETHERITE_INGOT -> "네더라이트 주괴";
-            case DIAMOND -> "다이아몬드";
-            case EMERALD -> "에메랄드";
-            case COAL -> "석탄";
-            case LAPIS_LAZULI -> "청금석";
-            case REDSTONE -> "레드스톤 가루";
-            case RAW_IRON -> "철 원석";
-            case RAW_GOLD -> "금 원석";
-            case RAW_COPPER -> "구리 원석";
-            default -> material.name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ');
-        };
     }
 
     @Override public Collection<String> suggest(CommandSourceStack source, String[] args) {
