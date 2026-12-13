@@ -15,6 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -92,7 +93,7 @@ public final class BoardClient implements ClientModInitializer {
             synced = false;
         }));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
-        WorldRenderEvents.BEFORE_TRANSLUCENT.register(this::render);
+        WorldRenderEvents.AFTER_ENTITIES.register(this::render);
     }
 
     private void receive(Minecraft mc, byte[] packet) {
@@ -219,7 +220,9 @@ public final class BoardClient implements ClientModInitializer {
         float iw = w * scale, ih = h * scale;
         float left = (b.w - iw) / 2f, bottom = (b.h - ih) / 2f;
         PoseStack.Pose pose = context.matrices().last();
-        var vertices = context.consumers().getBuffer(RenderTypes.entityCutoutNoCull(b.key));
+        var layer = RenderTypes.entityCutoutNoCull(b.key);
+        var consumers = context.consumers();
+        var vertices = consumers.getBuffer(layer);
         float blackU = .5f / (w + 2), blackV = .5f / (h + 2);
         if (left > 0) {
             quad(vertices, pose, b, camera, 0, 0, left, b.h, blackU, blackV, blackU, blackV);
@@ -231,6 +234,7 @@ public final class BoardClient implements ClientModInitializer {
         }
         quad(vertices, pose, b, camera, left, bottom, left + iw, bottom + ih,
             1f / (w + 2), 1f / (h + 2), (w + 1f) / (w + 2), (h + 1f) / (h + 2));
+        if (consumers instanceof MultiBufferSource.BufferSource buffers) buffers.endBatch(layer);
     }
     private static void quad(VertexConsumer buf, PoseStack.Pose pose, Board b, Vec3 cam,
             float l, float bot, float r, float top, float u0, float v0, float u1, float v1) {

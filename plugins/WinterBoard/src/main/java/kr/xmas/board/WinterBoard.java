@@ -21,7 +21,7 @@ public final class WinterBoard extends JavaPlugin implements Listener {
     private static final String ADMIN = "winterboard.admin";
     private static final int CHUNK_BYTES = 24_000;
     private final Map<String, Board> boards = new LinkedHashMap<>();
-    private final Set<UUID> clients = new HashSet<>();
+    private final Map<UUID, Long> clients = new HashMap<>();
     private final Map<UUID, Long> lastRequest = new HashMap<>();
     private final ExecutorService downloads = Executors.newSingleThreadExecutor();
     private File registry;
@@ -189,7 +189,7 @@ public final class WinterBoard extends JavaPlugin implements Listener {
                 e.getHand() != EquipmentSlot.HAND || e.getClickedBlock() == null || !p.hasPermission(ADMIN)) return;
         Board b = find(e.getClickedBlock(), e.getBlockFace());
         if (b == null) return;
-        if (!clients.contains(p.getUniqueId())) {
+        if (!clients.containsKey(p.getUniqueId())) {
             p.sendMessage("전광판 설정에 WinterBoard Fabric 클라이언트 모드가 필요합니다.");
             return;
         }
@@ -207,10 +207,14 @@ public final class WinterBoard extends JavaPlugin implements Listener {
         try (var in = new DataInputStream(new ByteArrayInputStream(data))) {
             int action = in.readUnsignedByte();
             if (action == 1) {
-                if (clients.add(p.getUniqueId())) sync(p);
+                long now = System.currentTimeMillis();
+                if (now - clients.getOrDefault(p.getUniqueId(), 0L) >= 1_000) {
+                    clients.put(p.getUniqueId(), now);
+                    sync(p);
+                }
                 return;
             }
-            if (!clients.contains(p.getUniqueId())) return;
+            if (!clients.containsKey(p.getUniqueId())) return;
             Board b = boards.get(in.readUTF());
             if (b == null || !b.near(p, 64)) return;
             if (action == 4) {
@@ -334,7 +338,7 @@ public final class WinterBoard extends JavaPlugin implements Listener {
     }
     private void syncAll() { for (Player p : Bukkit.getOnlinePlayers()) sync(p); }
     private void sync(Player p) {
-        if (!clients.contains(p.getUniqueId())) return;
+        if (!clients.containsKey(p.getUniqueId())) return;
         var active = boards.values().stream().filter(b -> b.world.equals(p.getWorld().getUID()) && b.started > 0).toList();
         send(p, out -> {
             out.writeByte(1); out.writeByte(active.size());
