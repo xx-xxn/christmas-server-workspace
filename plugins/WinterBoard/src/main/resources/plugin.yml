@@ -1,0 +1,10 @@
+name: WinterBoard
+version: 1.0.0
+main: kr.xmas.board.WinterBoard
+api-version: '1.21.11'
+commands:
+  전광판:
+    permission: winterboard.admin
+permissions:
+  winterboard.admin:
+    default: op
