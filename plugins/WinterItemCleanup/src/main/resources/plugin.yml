@@ -1,0 +1,5 @@
+name: WinterItemCleanup
+version: 1.0.0
+main: kr.xmas.cleanup.WinterItemCleanup
+api-version: '1.21.11'
+description: Clears dropped items across loaded worlds every ten minutes.
