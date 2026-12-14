@@ -25,6 +25,7 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -91,22 +92,44 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         var config = getConfig();
         boolean hasBottles = config.contains("rewards.experience-bottle", true);
         boolean hasMending = config.contains("rewards.mending-book", true);
-        if (hasBottles && hasMending) return;
+        boolean hasFireworks = config.contains("rewards.firework-rocket", true);
+        boolean hasElytra = config.contains("rewards.elytra", true);
+        if (hasBottles && hasMending && hasFireworks && hasElytra) return;
         boolean oldDefaults = !hasBottles && !hasMending
                 && config.getDouble("rewards.golden-carrot.chance") == 60
                 && config.getDouble("rewards.return-scroll.chance") == 30
                 && config.getDouble("rewards.protection-scroll.chance") == 10;
-        if (oldDefaults) {
-            config.set("rewards.golden-carrot.chance", 54);
+        boolean previousDefaults = hasBottles && hasMending
+                && config.getDouble("rewards.golden-carrot.chance") == 54
+                && config.getDouble("rewards.return-scroll.chance") == 25.5
+                && config.getDouble("rewards.protection-scroll.chance") == 10
+                && config.getDouble("rewards.experience-bottle.chance") == 10
+                && config.getDouble("rewards.mending-book.chance") == .5;
+        boolean upgrade = !hasFireworks && !hasElytra && (oldDefaults || previousDefaults);
+        if (upgrade) {
+            config.set("rewards.golden-carrot.chance", 39);
             config.set("rewards.return-scroll.chance", 25.5);
+            config.set("rewards.experience-bottle.chance", 8);
         }
         if (!hasBottles) {
-            config.set("rewards.experience-bottle.chance", oldDefaults ? 10 : 0);
+            if (!upgrade) config.set("rewards.experience-bottle.chance", 0);
             config.set("rewards.experience-bottle.count", 3);
         }
         if (!hasMending) {
-            config.set("rewards.mending-book.chance", oldDefaults ? .5 : 0);
+            config.set("rewards.mending-book.chance", upgrade ? .5 : 0);
             config.set("rewards.mending-book.count", 1);
+        }
+        if (!hasFireworks) {
+            config.set("rewards.firework-rocket.chance", upgrade ? 15 : 0);
+            config.set("rewards.firework-rocket.count", 5);
+            config.set("rewards.firework-rocket.flight-duration", 3);
+        }
+        if (!hasElytra) {
+            config.set("rewards.elytra.chance", upgrade ? 2 : 0);
+            config.set("rewards.elytra.count", 1);
+        }
+        if (!upgrade && (!hasFireworks || !hasElytra)) {
+            getLogger().info("기존 보상 확률을 유지했습니다. config.yml에서 새 보상의 확률과 합계 100%를 확인하세요.");
         }
         saveConfig();
     }
@@ -175,7 +198,7 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         int held = inventory.getHeldItemSlot();
         ItemStack[] slots = inventory.getStorageContents();
         if (!matches(slots[held], CRATE)) return;
-        String[] entries = {"golden-carrot", "return-scroll", "protection-scroll", "experience-bottle", "mending-book"};
+        String[] entries = {"golden-carrot", "return-scroll", "protection-scroll", "experience-bottle", "mending-book", "firework-rocket", "elytra"};
         double[] chances = new double[entries.length];
         int[] counts = new int[entries.length];
         double total = 0;
@@ -193,6 +216,11 @@ public final class WinterVillage extends JavaPlugin implements Listener {
             player.sendMessage("보급 상자의 보상 확률 합계가 100%여야 합니다.");
             return;
         }
+        int flight = getConfig().getInt("rewards.firework-rocket.flight-duration", 3);
+        if (chances[5] > 0 && (flight < 1 || flight > 3)) {
+            player.sendMessage("폭죽 비행 시간은 1~3으로 설정해 주세요.");
+            return;
+        }
         var returnScroll = CustomStack.getInstance(RETURN);
         var protectionScroll = CustomStack.getInstance(PROTECTION);
         if ((chances[1] > 0 && returnScroll == null) || (chances[2] > 0 && protectionScroll == null)) {
@@ -202,7 +230,7 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         // Ensure every possible reward can fit before rolling. Failed openings cannot reroll for free.
         for (int index = 0; index < entries.length; index++) {
             if (chances[index] == 0) continue;
-            ItemStack reward = reward(index, returnScroll, protectionScroll);
+            ItemStack reward = reward(index, returnScroll, protectionScroll, flight);
             if (withReward(slots, held, reward, counts[index], inventory.getMaxStackSize()) == null) {
                 player.sendMessage("보상을 받을 인벤토리 공간을 확보해 주세요.");
                 return;
@@ -213,15 +241,15 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         while (selected < chances.length - 1 && roll >= chances[selected]) {
             roll -= chances[selected++];
         }
-        ItemStack reward = reward(selected, returnScroll, protectionScroll);
+        ItemStack reward = reward(selected, returnScroll, protectionScroll, flight);
         ItemStack[] updated = withReward(slots, held, reward, counts[selected], inventory.getMaxStackSize());
         if (updated == null) return;
         inventory.setStorageContents(updated);
-        String[] names = {"황금 당근", "마을 귀환권", "인벤토리 보호권", "경험치 병", "수선 책"};
+        String[] names = {"황금 당근", "마을 귀환권", "인벤토리 보호권", "경험치 병", "수선 책", "비행 시간 " + flight + " 폭죽", "겉날개"};
         player.sendMessage("겨울 보급 상자에서 " + names[selected] + " " + counts[selected] + "개를 얻었습니다.");
     }
 
-    private static ItemStack reward(int index, CustomStack returnScroll, CustomStack protectionScroll) {
+    private static ItemStack reward(int index, CustomStack returnScroll, CustomStack protectionScroll, int flight) {
         return switch (index) {
             case 0 -> new ItemStack(Material.GOLDEN_CARROT);
             case 1 -> returnScroll.getItemStack();
@@ -232,6 +260,12 @@ public final class WinterVillage extends JavaPlugin implements Listener {
                 book.editMeta(EnchantmentStorageMeta.class, meta -> meta.addStoredEnchant(Enchantment.MENDING, 1, false));
                 yield book;
             }
+            case 5 -> {
+                ItemStack rocket = new ItemStack(Material.FIREWORK_ROCKET);
+                rocket.editMeta(FireworkMeta.class, meta -> meta.setPower(flight));
+                yield rocket;
+            }
+            case 6 -> new ItemStack(Material.ELYTRA);
             default -> throw new IllegalArgumentException("알 수 없는 보상");
         };
     }

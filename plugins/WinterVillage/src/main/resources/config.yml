@@ -4,7 +4,7 @@ spawn: {}
 # 확률의 합은 100이어야 합니다. 아이템별 수량은 1~64입니다.
 rewards:
   golden-carrot:
-    chance: 54
+    chance: 39
     count: 4
   return-scroll:
     chance: 25.5
@@ -13,8 +13,16 @@ rewards:
     chance: 10
     count: 1
   experience-bottle:
-    chance: 10
+    chance: 8
     count: 3
   mending-book:
     chance: 0.5
+    count: 1
+  firework-rocket:
+    chance: 15
+    count: 5
+    # 폭죽 별 없는 비행용 로켓의 비행 시간 (1~3)
+    flight-duration: 3
+  elytra:
+    chance: 2
     count: 1
