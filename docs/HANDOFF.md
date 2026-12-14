@@ -21,7 +21,7 @@
 
 ## 이동과 마을 아이템
 
-- [통합 검수 ZIP](../artifacts/Winter-Travel-and-Village-Review.zip)에는 최신 WinterTPA, WinterNPC, WinterVillage와 마을용 ItemsAdder 아이콘 및 설치 순서가 들어 있습니다.
+- [통합 검수 ZIP](../artifacts/Winter-Travel-and-Village-Review.zip)에는 당시의 WinterTPA, WinterNPC, WinterVillage와 마을용 ItemsAdder 아이콘 및 설치 순서가 들어 있습니다.
 - 마을 귀환권과 보호권의 도착점은 `/마을 설정 <Multiverse 월드>`으로 공유합니다. 보급 상자 확률과 수량은 WinterVillage 설정에서, 상자 구매가는 NPC 상점에서 관리합니다.
 - Paper 1.21.11 테스트에서 요청 버튼과 수신자 구분, NPC 목적지 이동, 귀환권 소모, 사망 보호 이벤트, 상자 공간 부족과 지급 처리를 확인했습니다. 테스트에서는 가상 플레이어와 ItemsAdder 대체 구현을 사용했습니다.
 
@@ -31,3 +31,23 @@
 
 [집문서 팩](../artifacts/WinterHousing-ItemsAdder-1.0.0.zip)을 ItemsAdder에 넣고 [WinterNPC 1.4.1](../artifacts/WinterNPC-1.4.1.jar)을 서버에 설치합니다. 상점 클라이언트는 1.2.0을 사용합니다. 서버의 WorldEdit과 WorldGuard가 필요합니다.
 OP가 `/주택구역 월드 <월드 이름>`으로 구매 가능 월드를 지정하고, 상점에 `winterhousing:land_deed`를 등록합니다. 구입가는 플레이어별 25,000원부터 두 배씩 증가합니다. `/주택구역 소유해제`는 현재 청크의 집문서 소유권을 지우고 이전 소유자의 구입 횟수를 한 번 차감합니다.
+
+## 전광판 및 정리 플러그인
+
+- [WinterBoard 설치 ZIP](../artifacts/WinterBoard-1.0.0.zip)의 서버 JAR는 Paper의 `plugins`에 설치합니다. 클라이언트 JAR는 Fabric API와 함께 Fabric 1.21.11의 `mods`에 넣습니다. 격리된 Paper·Fabric 환경에서 최초 접속 시 표시, 벽 등록·제거, 우클릭 설정창, HTTPS GIF 재생·정지를 확인했습니다.
+- [WinterItemCleanup 1.0.0](../artifacts/WinterItemCleanup-1.0.0.jar)은 전체 월드의 드롭 아이템을 10분 간격으로 정리합니다. 1분, 30초, 5초 전에 안내합니다.
+
+## 스폰 건축
+
+- 새 마을 작업의 스키매틱은 [마을 10×10청크](../artifacts/WinterSpawn-New-Village-10x10.schem), [트리 광장](../artifacts/WinterSpawn-New-Village-Tree-Plaza.schem), [대장간 정원](../artifacts/WinterSpawn-New-Village-Smith-Garden.schem), [사탕 아치](../artifacts/WinterSpawn-New-Village-Candy-Arch.schem)입니다.
+- 다른 시안의 스키매틱과 미리보기는 `artifacts/`에서 원래 파일명으로 찾을 수 있습니다. 운영 서버의 월드와 실제 배치 상태는 이 작업본에서 확인할 수 없습니다.
+
+## 대화에서 정한 상점 기준가
+
+서버에 입력한 실제 가격은 운영 서버의 저장 데이터를 확인해야 합니다. 아래는 대화에서 정리한 1개당 기준가입니다.
+
+- 바닐라 판매가(원): 밀 씨앗 1, 감자 4, 독이 있는 감자 12, 당근 4, 호박씨 1, 수박씨 1, 건초 더미 45, 수박 블록 18, 호박 15. 밀은 건초 더미로 묶어 판매합니다.
+- 배추 씨앗 14원, 배추 일반·고급·영웅·전설 판매가 25·40·70·150원.
+- 겨울무 씨앗 18원, 겨울무 일반·고급·영웅·전설 판매가 28·45·80·170원.
+- 서리열매·오로라열매·빙정근 씨앗은 각 95원, 일반·희귀·영웅·전설·신화 판매가는 각각 65·110·190·420·1,000원.
+- 일반 구리 블록의 기준가는 120원입니다. 플레이어별 집문서 첫 구매가는 25,000원이며 기본 배율은 2입니다.
