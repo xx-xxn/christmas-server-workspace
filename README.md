@@ -1,30 +1,39 @@
 # Christmas 서버 작업공간
 
-기준 환경은 **Minecraft Java 1.21.11 · Paper · Java 21 · ItemsAdder 4.0.18**입니다.
-다른 ChatGPT, Codex 또는 Claude에서 작업할 때는 저장소 접근 권한을 가진 GitHub 계정을 연결하고, [AGENTS.md](AGENTS.md)와 [인수인계](docs/HANDOFF.md)를 먼저 읽도록 요청하세요.
+최신 작업물을 모은 저장소입니다. 구버전 배포본과 이전 건축 시안을 정리했습니다.
 
-| 작업물 | 소스 | 설치본 |
+현재 배포 파일은 **Minecraft Java 1.21.11 · Paper · Java 21 · ItemsAdder 4.0.18** 기준입니다.
+새 작업 지침의 Java 26.3과 기존 배포본의 호환성은 구분해야 합니다. 이번 정리는 기존 바이너리의 버전 변경을 포함하지 않습니다.
+
+| 항목 | 소스 | 최종 설치본 |
 | --- | --- | --- |
-| WinterFarming 2.1.6 | [plugins/WinterFarming](plugins/WinterFarming) | [ZIP](artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip) |
-| WinterFishing 1.3.0 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [ZIP](artifacts/WinterFishing-1.3.0-Original-Art-Full.zip) |
-| WinterNPC 1.4.1 + 상점 UI | [plugins/WinterNPC](plugins/WinterNPC) | [JAR](artifacts/WinterNPC-1.4.1.jar) |
-| WinterHousing 1.0.0 | [plugins/WinterNPC](plugins/WinterNPC) | [ItemsAdder 팩](artifacts/WinterHousing-ItemsAdder-1.0.0.zip) |
-| WinterTPA 1.0.0 | [plugins/WinterTPA](plugins/WinterTPA) | [JAR](artifacts/WinterTPA-1.0.0.jar) |
-| WinterVillage 1.2.1 | [plugins/WinterVillage](plugins/WinterVillage) | [JAR](artifacts/WinterVillage-1.2.1.jar) · [ItemsAdder](artifacts/WinterVillage-ItemsAdder-1.2.0.zip) |
-| WinterShop Client 1.2.0 | [mods/WinterShopClient](mods/WinterShopClient) | [Modrinth 팩](artifacts/WinterShop-Client-1.2.0.mrpack) |
-| WinterEconomy 1.0.1 | [plugins/WinterEconomy](plugins/WinterEconomy) | [ZIP](artifacts/WinterEconomy-1.0.1.zip) |
-| ChristmasVanillaPlus 0.3.0 · 1.21.11 이식 | [resource-packs/ChristmasVanillaPlus](resource-packs/ChristmasVanillaPlus) | [바닐라 랜턴 버전](artifacts/ChristmasVanillaPlus-Season-0.3.0-MC1.21.11-Vanilla-Lanterns.zip) |
-| WinterBoard 1.0.0 | [Paper 플러그인](plugins/WinterBoard) · [Fabric 모드](mods/WinterBoardClient) | [설치 ZIP](artifacts/WinterBoard-1.0.0.zip) |
-| WinterItemCleanup 1.0.0 | [plugins/WinterItemCleanup](plugins/WinterItemCleanup) | [JAR](artifacts/WinterItemCleanup-1.0.0.jar) |
-| WinterSpawn 건축 | [건축 설치 파일 목록](docs/HANDOFF.md#스폰-건축) | [스키매틱 모음](artifacts) |
+| WinterNPC 1.4.3 | [plugins/WinterNPC](plugins/WinterNPC) | [다운로드](artifacts/WinterNPC-1.4.3.jar) |
+| WinterEconomy 1.0.2 | [plugins/WinterEconomy](plugins/WinterEconomy) | [다운로드](artifacts/WinterEconomy-1.0.2.jar) |
+| WinterTPA 1.0.1 | [plugins/WinterTPA](plugins/WinterTPA) | [다운로드](artifacts/WinterTPA-1.0.1.jar) |
+| WinterVillage 1.2.2 | [plugins/WinterVillage](plugins/WinterVillage) | [다운로드](artifacts/WinterVillage-1.2.2-Supply-Crate.zip) |
+| WinterIdentity 1.0.0 | [plugins/WinterIdentity](plugins/WinterIdentity) | [다운로드](artifacts/WinterIdentity-1.0.0-FirstJoin.zip) |
+| WinterVillagerGuard 1.0.0 | [plugins/WinterVillagerGuard](plugins/WinterVillagerGuard) | [다운로드](artifacts/WinterVillagerGuard-1.0.0.jar) |
+| WinterItemCleanup 1.0.0 | [plugins/WinterItemCleanup](plugins/WinterItemCleanup) | [다운로드](artifacts/WinterItemCleanup-1.0.0.jar) |
+| WinterFarming 2.1.6 | [plugins/WinterFarming](plugins/WinterFarming) | [다운로드](artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip) |
+| WinterFishing 1.3.0 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [다운로드](artifacts/WinterFishing-1.3.0-Original-Art-Full.zip) |
+| WinterBoard 1.0.1 | [plugins/WinterBoard](plugins/WinterBoard) | [다운로드](artifacts/WinterBoard-1.0.1.zip) |
+| WinterShop Client 1.2.0 | [mods/WinterShopClient](mods/WinterShopClient) | [다운로드](artifacts/WinterShop-Client-1.2.0.mrpack) |
+| 주아체 통합 리소스팩 | [resource-packs/WinterJuaFont](resource-packs/WinterJuaFont) | [다운로드](artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip) |
 
-각 소스 폴더의 README에 빌드와 사용 방법이 있습니다. 배포한 ZIP의 품목과 텍스처가 기준입니다.
-ItemsAdder와 Paper는 프로젝트에 포함하지 않았습니다. Paper API는 Maven에서 받아오고, ItemsAdder는 사용 권한이 있는 JAR을 각자의 Maven 로컬 저장소에 등록하세요.
+전체 배포 목록은 [LATEST.json](LATEST.json), 설치·인수인계는 [docs/HANDOFF.md](docs/HANDOFF.md)를 확인하세요.
+건축은 [현재 스폰 ZIP](winter_spawn_current.zip)과 artifacts의 New-Village 구성품을 보존했습니다.
+소스·설정·제작 도구와 재현에 사용하는 inputs 원본은 보존했습니다.
+배포 파일 검증값은 [SHA256SUMS](SHA256SUMS)에 있습니다.
+
+사이트 재제작 시 [사이트 인수인계](docs/SITE-HANDOFF.md)와 LATEST.json을 기준으로 다운로드 목록을 구성하세요.
+기존 공개 사이트는 별도 저장소 christmas-vanilla-plus에 있으며 이번 정리는 해당 사이트를 변경하지 않습니다.
+
+## 빌드
+
+각 소스 폴더의 README를 참고하세요. ItemsAdder와 Paper 본체는 포함하지 않습니다.
 
 ```sh
 mvn install:install-file -Dfile=/path/ItemsAdder_4.0.18.jar -DgroupId=dev.lone -DartifactId=itemsadder -Dversion=4.0.18 -Dpackaging=jar
 mvn -f plugins/WinterEconomy/pom.xml install
 mvn -f plugins/WinterNPC/pom.xml package
 ```
-
-원본 그림에서 새로 생성해야 할 때 쓰는 자료는 `inputs/`에 있습니다. 설치와 재현을 위한 ZIP 검증값은 [SHA256SUMS](SHA256SUMS)에 있습니다.

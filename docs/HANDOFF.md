@@ -1,46 +1,41 @@
-# 이어서 작업할 때
+# 최신 작업 인수인계
 
-## 현재 상태
+최종 배포 파일은 루트 README와 LATEST.json을 기준으로 사용합니다.
+기존 배포 환경은 Paper 1.21.11 · Java 21 · ItemsAdder 4.0.18입니다. 신규 26.3 제작 지침에 맞춘 이식은 별도 검증이 필요합니다.
 
-- WinterFarming 2.1.6은 나무 화단 연결, 씨앗별 아이콘, 5종 좌클릭 수확, 구별되는 완숙 모델과 등급 별을 포함합니다.
-- WinterFishing은 1.3.0 Original Art Full 배포본이 기준입니다. 이 저장소의 ItemsAdder 콘텐츠는 그 ZIP과 맞췄습니다. 구버전 SVG·프로시저럴 제작 도구를 다시 실행하면 현행 그림이 덮일 수 있습니다.
-- WinterNPC 1.4.1에는 한글 NPC 명령, 스킨, 정중앙 배치, 3블록 시선 추적과 구매·판매 상점이 있습니다. 목적지가 지정된 이동 NPC는 해당 월드의 Multiverse-Core 스폰으로 이동시킵니다.
-- WinterEconomy 1.0.1은 원화, 시작 잔액, 송금, 관리자 지급·차감 및 Bukkit 서비스 인터페이스를 제공합니다.
-- ChristmasVanillaPlus 26.3 원본을 1.21.11 리소스팩 형식 75.0으로 변환했습니다. 클라이언트 렌더링은 아직 확인하지 않았습니다.
+## 설치와 구성
 
-## 상점 설치 및 검증
+- WinterEconomy 1.0.2를 먼저 설치하고 WinterNPC 1.4.3을 사용합니다.
+- WinterIdentity 1.0.0과 WinterTPA 1.0.1은 한글 닉네임 대상 검색에 연동됩니다.
+- WinterVillage 1.2.2와 WinterVillage-ItemsAdder-1.2.0.zip을 사용합니다.
+- NPC 카드 화면은 WinterShop Client 1.2.0을 설치합니다. 기본 클라이언트는 대화상자를 사용합니다.
+- 주택 기능은 WinterHousing-ItemsAdder-1.0.0.zip과 WorldEdit·WorldGuard를 사용합니다.
+- 전광판은 WinterBoard 1.0.1 서버 JAR와 WinterBoardClient 1.0.1 및 Fabric API를 함께 사용합니다.
+- WinterItemCleanup 1.0.0은 전체 월드 드롭 아이템을 10분마다 정리하고 사전 안내합니다.
+- WinterFarming 2.1.6과 WinterFishing 1.3.0 Original Art Full은 각 ZIP의 현행 모델·그림을 기준으로 합니다. 과거 제작 도구를 무작정 재실행하면 현행 그림을 덮을 수 있습니다.
 
-1. WinterEconomy 1.0.1과 ItemsAdder 4.0.18을 먼저 설치하고, WinterNPC 1.4.1을 넣습니다.
-2. NPC의 기능을 상점으로 지정합니다. `/상점 선택 광물상점`으로 NPC를 선택한 뒤 아이템을 들고 `/상점 등록`을 실행합니다.
-3. 실제 아이템 모델이 있는 카드 화면은 [WinterShop Client 팩](../mods/WinterShopClient/README.md)을 설치한 클라이언트에서 엽니다. 기존 클라이언트는 대화상자를 사용합니다.
-4. 격리된 Paper 1.21.11에서 WinterEconomy 1.0.1과 ItemsAdder API 대체 구현으로 NPC별 상품 분리, 수량 구매, 일괄 판매 및 잔액 부족 처리를 검증했습니다. 실제 ItemsAdder와 클라이언트에서의 렌더링은 확인이 필요합니다.
+## 상점과 주택
 
-공개 소개 사이트는 https://xx-xxn.github.io/christmas-vanilla-plus/ 입니다.
+`/상점 선택 <이름>` 후 아이템을 들고 `/상점 등록`을 사용합니다.
+가격은 `/상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액>`으로 지정합니다.
+2열 × 4행 카드, 수량 선택 구매와 소지 수량 일괄 판매를 지원합니다.
+`/상점 변동 켜기` 또는 `/상점 변동 끄기`로 선택한 NPC의 시세를 지정합니다.
+카드 UI의 변동 남은 시간은 매초 갱신됩니다.
 
-가격은 `/상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액>`으로 설정합니다. 한 페이지에 2열 × 4행을 표시하며 대화상자 버튼으로 거래합니다. 카드마다 구매·판매 가격을 함께 지정할 수 있으며, 설정한 기준가에 시장 배율을 적용합니다. 구매는 수량 선택, 판매는 소지 수량 일괄 처리입니다.
+집문서 첫 구매 10,000원, 두 번째 25,000원, 이후 1.5배입니다. 기존 설정 변경은 [가격 안내](Housing-Price-1.4.2.md)를 확인하세요.
+OP가 `/주택구역 월드 <월드 이름>`으로 구매 가능 월드를 지정합니다.
+상점에 `winterhousing:land_deed`를 등록합니다. `/주택구역 소유해제`는 현재 청크 소유권을 지우고 구입 횟수를 한 번 차감합니다.
 
-## 이동과 마을 아이템
+## 이동
 
-- [통합 검수 ZIP](../artifacts/Winter-Travel-and-Village-Review.zip)에는 당시의 WinterTPA, WinterNPC, WinterVillage와 마을용 ItemsAdder 아이콘 및 설치 순서가 들어 있습니다.
-- 마을 귀환권과 보호권의 도착점은 `/마을 설정 <Multiverse 월드>`으로 공유합니다. 보급 상자 확률과 수량은 WinterVillage 설정에서, 상자 구매가는 NPC 상점에서 관리합니다.
-- Paper 1.21.11 테스트에서 요청 버튼과 수신자 구분, NPC 목적지 이동, 귀환권 소모, 사망 보호 이벤트, 상자 공간 부족과 지급 처리를 확인했습니다. 테스트에서는 가상 플레이어와 ItemsAdder 대체 구현을 사용했습니다.
-
-- WinterNPC 1.4.1와 WinterVillage 1.2.1에서는 Multiverse-Core 스폰을 사용할 때마다 다시 조회합니다. `/엔피씨 수정 <이름> 목적지 없음`과 `/마을 해제`로 지정을 지울 수 있습니다.
-
-## 주택 청크
-
-[집문서 팩](../artifacts/WinterHousing-ItemsAdder-1.0.0.zip)을 ItemsAdder에 넣고 [WinterNPC 1.4.1](../artifacts/WinterNPC-1.4.1.jar)을 서버에 설치합니다. 상점 클라이언트는 1.2.0을 사용합니다. 서버의 WorldEdit과 WorldGuard가 필요합니다.
-OP가 `/주택구역 월드 <월드 이름>`으로 구매 가능 월드를 지정하고, 상점에 `winterhousing:land_deed`를 등록합니다. 구입가는 플레이어별 25,000원부터 두 배씩 증가합니다. `/주택구역 소유해제`는 현재 청크의 집문서 소유권을 지우고 이전 소유자의 구입 횟수를 한 번 차감합니다.
-
-## 전광판 및 정리 플러그인
-
-- [WinterBoard 설치 ZIP](../artifacts/WinterBoard-1.0.0.zip)의 서버 JAR는 Paper의 `plugins`에 설치합니다. 클라이언트 JAR는 Fabric API와 함께 Fabric 1.21.11의 `mods`에 넣습니다. 격리된 Paper·Fabric 환경에서 최초 접속 시 표시, 벽 등록·제거, 우클릭 설정창, HTTPS GIF 재생·정지를 확인했습니다.
-- [WinterItemCleanup 1.0.0](../artifacts/WinterItemCleanup-1.0.0.jar)은 전체 월드의 드롭 아이템을 10분 간격으로 정리합니다. 1분, 30초, 5초 전에 안내합니다.
+마을 귀환권·보호권 도착점은 `/마을 설정 <Multiverse 월드>`으로 공유합니다.
+Multiverse-Core 스폰을 사용할 때마다 다시 조회합니다.
+`/엔피씨 수정 <이름> 목적지 없음`과 `/마을 해제`로 목적지를 지웁니다.
 
 ## 스폰 건축
 
-- 새 마을 작업의 스키매틱은 [마을 10×10청크](../artifacts/WinterSpawn-New-Village-10x10.schem), [트리 광장](../artifacts/WinterSpawn-New-Village-Tree-Plaza.schem), [대장간 정원](../artifacts/WinterSpawn-New-Village-Smith-Garden.schem), [사탕 아치](../artifacts/WinterSpawn-New-Village-Candy-Arch.schem)입니다.
-- 다른 시안의 스키매틱과 미리보기는 `artifacts/`에서 원래 파일명으로 찾을 수 있습니다. 운영 서버의 월드와 실제 배치 상태는 이 작업본에서 확인할 수 없습니다.
+루트의 winter_spawn_current.zip과 artifacts의 WinterSpawn-New-Village 구성품·인게임 사진을 보존했습니다.
+이전 대안 시안은 정리했습니다. 실제 운영 월드 배치 상태는 확인되지 않았습니다.
 
 ## 대화에서 정한 상점 기준가
 
@@ -50,7 +45,7 @@ OP가 `/주택구역 월드 <월드 이름>`으로 구매 가능 월드를 지�
 - 배추 씨앗 14원, 배추 일반·고급·영웅·전설 판매가 25·40·70·150원.
 - 겨울무 씨앗 18원, 겨울무 일반·고급·영웅·전설 판매가 28·45·80·170원.
 - 서리열매·오로라열매·빙정근 씨앗은 각 95원, 일반·희귀·영웅·전설·신화 판매가는 각각 65·110·190·420·1,000원.
-- 일반 구리 블록의 기준가는 120원입니다. 플레이어별 집문서 첫 구매가는 25,000원이며 기본 배율은 2입니다.
+- 일반 구리 블록의 기준가는 120원입니다. 집문서는 첫 구매 10,000원, 두 번째 25,000원, 이후 1.5배입니다.
 
 ## 보급상자 1.2.2
 
@@ -74,7 +69,7 @@ WinterIdentity 1.0.0, WinterTPA 1.0.1, WinterEconomy 1.0.2를 함께 설치합�
 
 ## 서버 글꼴 주아체
 
-사용자가 주아체를 선택했습니다. resource-packs/WinterJuaFont에 소스와 병합 도구가 있습니다. artifacts/WinterJuaFont-1.0.0-Install.zip을 참고하세요. 현재 운영 서버의 최종 배포 ZIP을 받아 병합하는 단계와 인게임 검증이 남아 있습니다.
+사용자가 주아체를 선택했습니다. resource-packs/WinterJuaFont에 소스와 병합 도구가 있습니다. artifacts/WinterJuaFont-1.0.0-Install.zip을 참고하세요. 제공받은 운영팩은 ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip으로 병합·배포했고 사용자가 적용을 확인했습니다. 자세한 내용은 Jua-Server-Pack-Merge-2026-12-14.md를 확인하세요.
 
 ## 일반 주민 거래·번식 제한
 

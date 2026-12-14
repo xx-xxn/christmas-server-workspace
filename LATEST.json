@@ -1,0 +1,194 @@
+{
+  "updated_at": "2026-12-14",
+  "repository": "xx-xxn/christmas-server-workspace",
+  "existing_release_minecraft": "1.21.11",
+  "new_work_target_minecraft": "26.3",
+  "artifacts": [
+    {
+      "path": "artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
+      "sha256": "f4be37ceaca3f545d3c2cffcc0d700ebe20396bd8cb8a9abb4db813a983bb050",
+      "size_bytes": 11630839
+    },
+    {
+      "path": "artifacts/WinterBoard-1.0.1.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoard-1.0.1.jar",
+      "sha256": "efa5e59334933cb4b8d0467baf3e93ed9902f254d55ff3f7868cce1f83445473",
+      "size_bytes": 18673
+    },
+    {
+      "path": "artifacts/WinterBoard-1.0.1.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoard-1.0.1.zip",
+      "sha256": "0016e3f2f30aeba79d831306bd3d3a01a92fab7a283f94c3576980c2a6ae8532",
+      "size_bytes": 39727
+    },
+    {
+      "path": "artifacts/WinterBoardClient-1.0.1.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoardClient-1.0.1.jar",
+      "sha256": "55ca54bcd0b9024b7ae26f12bb7cb0a806f0841f704beff53d2191e9153d265e",
+      "size_bytes": 20799
+    },
+    {
+      "path": "artifacts/WinterEconomy-1.0.2.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterEconomy-1.0.2.jar",
+      "sha256": "b4c9f017c14f185f89d950c729f755737df0b58b9ae5834800e6ba93a9ddb70c",
+      "size_bytes": 23496
+    },
+    {
+      "path": "artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip",
+      "sha256": "b18e05ee63faa941f4c5385d1e222427f03d0ff10c8ac2b8084168896520c279",
+      "size_bytes": 90235
+    },
+    {
+      "path": "artifacts/WinterFishing-1.3.0-Original-Art-Full.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFishing-1.3.0-Original-Art-Full.zip",
+      "sha256": "62dd0465d02bcd0433a99fad5eea90d907c72cd50c032f81529982ae9cb9ca97",
+      "size_bytes": 281076
+    },
+    {
+      "path": "artifacts/WinterHousing-ItemsAdder-1.0.0.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterHousing-ItemsAdder-1.0.0.zip",
+      "sha256": "bda863a48603a58a14c106d4b4ed3e93020026c533693c8d8b25049f669e0bb0",
+      "size_bytes": 842
+    },
+    {
+      "path": "artifacts/WinterIdentity-1.0.0-FirstJoin.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterIdentity-1.0.0-FirstJoin.zip",
+      "sha256": "905996aa88d4e3b8e2c322593606e940469f0ff655f875d2dd96b9a57664c6f8",
+      "size_bytes": 49461
+    },
+    {
+      "path": "artifacts/WinterIdentity-1.0.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterIdentity-1.0.0.jar",
+      "sha256": "b2c088474c54b64417157772a899bf7074710fca3308fb33ef7a25a8fd8b1398",
+      "size_bytes": 17122
+    },
+    {
+      "path": "artifacts/WinterItemCleanup-1.0.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterItemCleanup-1.0.0.jar",
+      "sha256": "74e9dddabfb99d546cd7576227f6e519a7eea74245eb4eb065020e86b42cea7f",
+      "size_bytes": 2736
+    },
+    {
+      "path": "artifacts/WinterJuaFont-1.0.0-Install.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterJuaFont-1.0.0-Install.zip",
+      "sha256": "699bb4ba96667e4c8d3d6ef20857e507f1b1fc5ce7defcc95c3a5f12afb11dfc",
+      "size_bytes": 704279
+    },
+    {
+      "path": "artifacts/WinterJuaFont-1.0.0-MC1.21.11.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterJuaFont-1.0.0-MC1.21.11.zip",
+      "sha256": "00a0db5465f8502fb57d5081f2d62a5b2c9e14353229e81325334099161e7606",
+      "size_bytes": 716286
+    },
+    {
+      "path": "artifacts/WinterNPC-1.4.3-Market.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.3-Market.zip",
+      "sha256": "c592fadb86de19f893daf757a5219a9df94001a7b7191f1045a2a513d0d16582",
+      "size_bytes": 161893
+    },
+    {
+      "path": "artifacts/WinterNPC-1.4.3.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.3.jar",
+      "sha256": "fdd8abb9b03fcabc6b3f33c3810d5069f945f133b20593e4aa65980ae3570a1a",
+      "size_bytes": 163526
+    },
+    {
+      "path": "artifacts/WinterShop-Client-1.2.0.mrpack",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShop-Client-1.2.0.mrpack",
+      "sha256": "603907b0aec612f180802882c9341a8e7bdd06f5ee69ba6e0641ea811bae347f",
+      "size_bytes": 15752
+    },
+    {
+      "path": "artifacts/WinterShopClient-1.2.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShopClient-1.2.0.jar",
+      "sha256": "280a8c3b237d86dc80e140f8ec690040352837f174b596c80da30b1ced3fa29d",
+      "size_bytes": 16207
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-10x10.schem",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-10x10.schem",
+      "sha256": "24b6ca22856f146359fe29364019bfaa8226a6dc4bdacde858f958470d50688a",
+      "size_bytes": 14633
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-Candy-Arch-InGame.jpg",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-Candy-Arch-InGame.jpg",
+      "sha256": "6023afdad148b7a3c5e20777fbb13b1d3b1d8b84b3d03c7a278e42f3b763bb87",
+      "size_bytes": 395222
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-Candy-Arch.schem",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-Candy-Arch.schem",
+      "sha256": "c2b66aa574ee57f306cc6f8fa47e9fd670d60c2386d75a6e8595258cdb693f9d",
+      "size_bytes": 1130
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-InGame.jpg",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-InGame.jpg",
+      "sha256": "8263588b754bbdc95b745c8cdd2a18f64d582706d2d08f6b97709d67ba2da906",
+      "size_bytes": 595530
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-Smith-Garden-InGame.jpg",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-Smith-Garden-InGame.jpg",
+      "sha256": "a15324ee32f7b0885e4f5ab3807a082eda720036423299f332ad97237163e874",
+      "size_bytes": 609706
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-Smith-Garden.schem",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-Smith-Garden.schem",
+      "sha256": "edcec4449146eed3c53c9750819ccebe8845659e0952717109e13b79d7373508",
+      "size_bytes": 4275
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-Tree-Plaza-InGame.jpg",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-Tree-Plaza-InGame.jpg",
+      "sha256": "aca23f2ac8fdcf1e27fa0890394f7c86cb6fc281d668467bbacb3a75f4fe0611",
+      "size_bytes": 632070
+    },
+    {
+      "path": "artifacts/WinterSpawn-New-Village-Tree-Plaza.schem",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterSpawn-New-Village-Tree-Plaza.schem",
+      "sha256": "f3c198e91f27a2cc8f07f41ca0271b5cf6158610c7f29f50b8682c7bb0dfe772",
+      "size_bytes": 5606
+    },
+    {
+      "path": "artifacts/WinterTPA-1.0.1.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterTPA-1.0.1.jar",
+      "sha256": "ea44fd48db340cee094abaf66db2a0afb5a486e61bd0b9df404c265197b8185c",
+      "size_bytes": 9568
+    },
+    {
+      "path": "artifacts/WinterVillage-1.2.2-Supply-Crate.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-1.2.2-Supply-Crate.zip",
+      "sha256": "cf7bdc8498667634355e01c97e5f7dbfea089d39c511db15af4a6aa73ba025e0",
+      "size_bytes": 14927
+    },
+    {
+      "path": "artifacts/WinterVillage-1.2.2.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-1.2.2.jar",
+      "sha256": "dd7a948a2492250d44da71032baf47952e90097429386ec4674b4444f0e4a258",
+      "size_bytes": 13069
+    },
+    {
+      "path": "artifacts/WinterVillage-ItemsAdder-1.2.0.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-ItemsAdder-1.2.0.zip",
+      "sha256": "2abf166e6715515f917349f14a64a84833f8ec4f74dc2f1aac53822a70cce69d",
+      "size_bytes": 1634
+    },
+    {
+      "path": "artifacts/WinterVillagerGuard-1.0.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillagerGuard-1.0.0.jar",
+      "sha256": "6611a97537a4ac26fa9278a5db74d29c9a7712e241caabd7ca34e32b81bd23fb",
+      "size_bytes": 2250
+    },
+    {
+      "path": "winter_spawn_current.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/winter_spawn_current.zip",
+      "sha256": "7d138559158839310f34969d5bfcc0d0c3b3380ab2aed40c0c415d02eee75f4c",
+      "size_bytes": 49421
+    }
+  ]
+}
