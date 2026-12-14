@@ -63,3 +63,7 @@ OP가 `/주택구역 월드 <월드 이름>`으로 구매 가능 월드를 지�
 ## NPC별 시세 1.4.3
 
 WinterNPC 1.4.3에서 /상점 선택 후 /상점 변동 켜기·끄기로 시세 대상 NPC를 지정합니다. 미지정 NPC는 고정 가격입니다. 카드 상점 하단에 매초 남은 시간이 표시되며 기본 대화상자는 열었을 때 기준입니다. 설치와 검증은 plugins/WinterNPC/README.md 및 docs/Market-1.4.3.md를 참고하세요.
+
+## 전광판 GIF 용량 1.0.1
+
+GIF 제한을 2MiB로 확대했습니다. artifacts/WinterBoard-1.0.1.zip의 서버 JAR과 클라이언트 모드를 모두 교체하세요. 기존 해상도·프레임·총픽셀 제한은 적용됩니다. 검증은 docs/WinterBoard-1.0.1-verification.md를 참고하세요.

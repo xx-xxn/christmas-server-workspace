@@ -9,7 +9,7 @@ import javax.imageio.stream.MemoryCacheImageInputStream;
 import org.w3c.dom.Node;
 
 final class Gif {
-    static final int MAX_BYTES = 512 * 1024;
+    static final int MAX_BYTES = 2 * 1024 * 1024;
     record Frame(BufferedImage image, int endMs) {}
     record Animation(int width, int height, List<Frame> frames, int duration) {}
 
