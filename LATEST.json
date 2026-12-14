@@ -5,6 +5,12 @@
   "new_work_target_minecraft": "26.3",
   "artifacts": [
     {
+      "path": "artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack",
+      "sha256": "dfe6c7d721306c172a7d5600c2c6cc407d2978a06de85575c6bfcbc27e4f40f7",
+      "size_bytes": 38176
+    },
+    {
       "path": "artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
       "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
       "sha256": "f4be37ceaca3f545d3c2cffcc0d700ebe20396bd8cb8a9abb4db813a983bb050",

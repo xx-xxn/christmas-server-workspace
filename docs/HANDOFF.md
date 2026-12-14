@@ -78,3 +78,7 @@ WinterVillagerGuard 1.0.0을 서버 plugins에 넣고 재시작합니다. 전 �
 ## 전광판 영역 선택 1.1.0
 
 서버 JAR만 WinterBoard 1.1.0으로 교체합니다. 클라이언트는 WinterBoardClient 1.0.1 유지입니다. /전광판 선택1 → 선택2 → 설치로 두 모서리 직사각형을 등록하고 벽 없이도 표시합니다. /전광판 목록의 설정 버튼 또는 /전광판 설정 <번호>로 조준 없이 설정창을 엽니다. 설치와 검증 범위는 plugins/WinterBoard/README.md 및 docs/WinterBoard-1.1.0-verification.md를 참고하세요.
+
+## 참가자 최적화 접속팩
+
+artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack을 Modrinth App으로 가져옵니다. 사용자 제공 최적화 모드 17개와 자체 클라이언트 모드 2개를 포함합니다. 설명·재생성 도구는 modpacks/ChristmasClient에 있습니다. 서버 주소·셰이더·서버 Voice Chat 플러그인은 별도입니다. 실제 클라이언트 실행 검증 대기입니다. 사이트 다운로드 링크는 사용자가 직접 설정할 수 있도록 유지했습니다.

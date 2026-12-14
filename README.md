@@ -20,6 +20,8 @@
 | WinterShop Client 1.2.0 | [mods/WinterShopClient](mods/WinterShopClient) | [다운로드](artifacts/WinterShop-Client-1.2.0.mrpack) |
 | 주아체 통합 리소스팩 | [resource-packs/WinterJuaFont](resource-packs/WinterJuaFont) | [다운로드](artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip) |
 
+참가자용 최적화 통합팩은 [Christmas Client 1.0.1](artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack)입니다. [설치 안내](modpacks/ChristmasClient/README.md)를 참고하세요.
+
 전체 배포 목록은 [LATEST.json](LATEST.json), 설치·인수인계는 [docs/HANDOFF.md](docs/HANDOFF.md)를 확인하세요.
 건축은 [현재 스폰 ZIP](winter_spawn_current.zip)과 artifacts의 New-Village 구성품을 보존했습니다.
 소스·설정·제작 도구와 재현에 사용하는 inputs 원본은 보존했습니다.
