@@ -11,16 +11,16 @@
       "size_bytes": 11630839
     },
     {
-      "path": "artifacts/WinterBoard-1.0.1.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoard-1.0.1.jar",
-      "sha256": "efa5e59334933cb4b8d0467baf3e93ed9902f254d55ff3f7868cce1f83445473",
-      "size_bytes": 18673
+      "path": "artifacts/WinterBoard-1.1.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoard-1.1.0.jar",
+      "sha256": "e3952b39a0ae8c5b898fee199a5beb82c04d4c97dd8a64935cb65b908325c8cb",
+      "size_bytes": 23638
     },
     {
-      "path": "artifacts/WinterBoard-1.0.1.zip",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoard-1.0.1.zip",
-      "sha256": "0016e3f2f30aeba79d831306bd3d3a01a92fab7a283f94c3576980c2a6ae8532",
-      "size_bytes": 39727
+      "path": "artifacts/WinterBoard-1.1.0.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterBoard-1.1.0.zip",
+      "sha256": "6fb6d931ba65abe954899db5ffa0f029468a6ed47739e94cc08cea1cf752977d",
+      "size_bytes": 44837
     },
     {
       "path": "artifacts/WinterBoardClient-1.0.1.jar",

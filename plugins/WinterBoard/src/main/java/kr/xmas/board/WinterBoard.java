@@ -25,6 +25,10 @@ public final class WinterBoard extends JavaPlugin implements Listener {
     private final Map<UUID, Long> lastRequest = new HashMap<>();
     private final ExecutorService downloads = Executors.newSingleThreadExecutor();
     private File registry;
+    private record Anchor(UUID world, int x, int y, int z, int nx, int nz) {}
+    private final Map<UUID, Anchor> firstCorners = new HashMap<>();
+    private final Map<UUID, Anchor> secondCorners = new HashMap<>();
+
 
     private static final class Board {
         final String id;
@@ -114,71 +118,139 @@ public final class WinterBoard extends JavaPlugin implements Listener {
         Files.move(temporary, registry.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
     }
 
+    private static final String USAGE = "/전광판 선택1 · 선택2 · 설치 · 취소 · 목록 · 설정 <번호> · 제거 [번호]";
+
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player p)) return true;
-        if (args.length == 0) {
-            p.sendMessage("/전광판 설치 <가로> <세로>   /전광판 제거");
-            return true;
+        if (!p.hasPermission(ADMIN)) { p.sendMessage("전광판 관리 권한이 없습니다."); return true; }
+        if (args.length == 0) { p.sendMessage(USAGE); return true; }
+        String action = args[0];
+        if (action.equals("취소") && args.length == 1) {
+            firstCorners.remove(p.getUniqueId()); secondCorners.remove(p.getUniqueId());
+            p.sendMessage("전광판 영역 선택을 취소했습니다."); return true;
         }
-        var hit = p.rayTraceBlocks(6);
-        if (hit == null || hit.getHitBlock() == null || hit.getHitBlockFace() == null ||
-                hit.getHitBlockFace().getModY() != 0) {
-            p.sendMessage("전광판으로 사용할 벽의 앞면을 바라봐 주세요.");
-            return true;
-        }
-        Block block = hit.getHitBlock();
-        BlockFace face = hit.getHitBlockFace();
-        if (args[0].equals("제거") && args.length == 1) {
-            Board b = find(block, face);
-            if (b == null) p.sendMessage("이 위치에 설치된 전광판이 없습니다.");
-            else {
-                boards.remove(b.id);
-                try {
-                    save();
-                } catch (IOException e) {
-                    boards.put(b.id, b);
-                    p.sendMessage("전광판 설정을 저장하지 못했습니다.");
-                    return true;
-                }
-                deleteGif(b, b.rev);
-                syncAll();
-                p.sendMessage("전광판을 제거했습니다.");
+        if (action.equals("목록") && args.length == 1) {
+            if (boards.isEmpty()) p.sendMessage("설치된 전광판이 없습니다.");
+            int number = 0;
+            for (Board board : boards.values()) {
+                int n = ++number;
+                p.sendMessage(net.kyori.adventure.text.Component.text(n + ". " + board.w + "×" + board.h
+                        + " · " + board.x + ", " + board.y + ", " + board.z + " [설정]")
+                        .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/전광판 설정 " + board.id)));
             }
-        } else if (args[0].equals("설치") && args.length == 3) {
+            return true;
+        }
+        if ((action.equals("설정") || action.equals("제거")) && args.length == 2) {
+            Board board = byIdentifier(args[1]);
+            if (board == null) { p.sendMessage("해당 전광판이 없습니다. /전광판 목록을 확인해 주세요."); return true; }
+            if (action.equals("설정")) open(p, board); else remove(p, board);
+            return true;
+        }
+        if (action.equals("설치") && args.length == 1) {
+            Anchor a = firstCorners.get(p.getUniqueId()), b = secondCorners.get(p.getUniqueId());
+            if (a == null || b == null) {
+                p.sendMessage("첫 모서리의 앞면을 보고 /전광판 선택1, 반대 모서리를 보고 /전광판 선택2를 입력해 주세요."); return true;
+            }
+            if (!a.world.equals(b.world) || !a.world.equals(p.getWorld().getUID())) {
+                p.sendMessage("같은 월드에서 두 모서리를 선택하고 설치해 주세요."); return true;
+            }
+            try {
+                if (install(p, SelectionRegion.between(a.x, a.y, a.z, b.x, b.y, b.z, a.nx, a.nz))) {
+                    firstCorners.remove(p.getUniqueId()); secondCorners.remove(p.getUniqueId());
+                }
+            } catch (IllegalArgumentException error) { p.sendMessage(error.getMessage()); }
+            return true;
+        }
+        boolean select = (action.equals("선택1") || action.equals("선택2")) && args.length == 1;
+        boolean legacy = action.equals("설치") && args.length == 3;
+        boolean removeLook = action.equals("제거") && args.length == 1;
+        if (!select && !legacy && !removeLook) { p.sendMessage(USAGE); return true; }
+        var hit = p.rayTraceBlocks(6);
+        if (hit == null || hit.getHitBlock() == null || hit.getHitBlockFace() == null) {
+            p.sendMessage("6블록 이내의 모서리 블록을 바라봐 주세요. 블록은 선택 후 치워도 됩니다."); return true;
+        }
+        Block block = hit.getHitBlock(); BlockFace face = hit.getHitBlockFace();
+        if (action.equals("선택2")) {
+            Anchor a = firstCorners.get(p.getUniqueId());
+            if (a == null) { p.sendMessage("먼저 /전광판 선택1을 입력해 주세요."); return true; }
+            if (!a.world.equals(p.getWorld().getUID())) { p.sendMessage("첫 번째 모서리와 같은 월드에서 선택해 주세요."); return true; }
+            try {
+                SelectionRegion region = SelectionRegion.between(a.x, a.y, a.z, block.getX(), block.getY(), block.getZ(), a.nx, a.nz);
+                secondCorners.put(p.getUniqueId(), new Anchor(a.world, block.getX(), block.getY(), block.getZ(), a.nx, a.nz));
+                p.sendMessage("두 번째 모서리 선택 완료 · " + region.width() + "×" + region.height() + "블록. /전광판 설치로 확정하세요.");
+            } catch (IllegalArgumentException error) { p.sendMessage(error.getMessage()); }
+            return true;
+        }
+        if (face.getModY() != 0) { p.sendMessage("모서리 블록의 옆면을 바라봐 주세요. 첫 선택의 앞면 방향으로 화면이 표시됩니다."); return true; }
+        if (action.equals("선택1")) {
+            firstCorners.put(p.getUniqueId(), new Anchor(p.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), face.getModX(), face.getModZ()));
+            secondCorners.remove(p.getUniqueId());
+            p.sendMessage("첫 번째 모서리 선택 완료 · " + block.getX() + ", " + block.getY() + ", " + block.getZ()
+                    + ". 같은 평면의 반대 모서리를 보고 /전광판 선택2를 입력하세요. 선택 순서는 자유입니다.");
+        } else if (removeLook) {
+            Board board = find(block, face);
+            if (board == null) p.sendMessage("이 위치에 전광판이 없습니다. /전광판 목록에서 번호를 확인해 제거할 수 있습니다.");
+            else remove(p, board);
+        } else {
             try {
                 int w = Integer.parseInt(args[1]), h = Integer.parseInt(args[2]);
-                if (w < 1 || h < 1 || w > 16 || h > 16) throw new NumberFormatException();
-                if (boards.size() >= 8) {
-                    p.sendMessage("서버당 전광판은 최대 8개까지 설치할 수 있습니다.");
-                    return true;
-                }
-                int nx = face.getModX(), nz = face.getModZ();
-                for (int row = 0; row < h; row++) for (int col = 0; col < w; col++) {
-                    Block cell = block.getRelative(nz * col, row, -nx * col);
-                    if (!cell.getType().isOccluding() || find(cell, face) != null) {
-                        p.sendMessage("왼쪽 아래 블록부터 오른쪽과 위쪽으로 빈틈없는 벽이 필요합니다.");
-                        return true;
-                    }
-                }
-                var b = new Board(UUID.randomUUID().toString(), p.getWorld().getUID(),
-                    block.getX(), block.getY(), block.getZ(), nx, nz, w, h);
-                boards.put(b.id, b);
-                try { save(); }
-                catch (IOException e) {
-                    boards.remove(b.id);
-                    p.sendMessage("전광판 설정을 저장하지 못했습니다.");
-                    return true;
-                }
-                syncAll();
-                p.sendMessage("전광판 설치 완료. 벽의 앞면을 우클릭해 GIF를 설정할 수 있습니다.");
-            } catch (NumberFormatException e) {
-                p.sendMessage("가로와 세로에 각각 1~16 블록을 입력해 주세요.");
-            }
-        } else p.sendMessage("/전광판 설치 <가로> <세로>   /전광판 제거");
+                if (w < 1 || w > 16 || h < 1 || h > 16) throw new NumberFormatException();
+                install(p, new SelectionRegion(block.getX(), block.getY(), block.getZ(), face.getModX(), face.getModZ(), w, h));
+            } catch (NumberFormatException error) { p.sendMessage("가로와 세로에 각각 1~16 블록을 입력해 주세요."); }
+        }
         return true;
     }
+    private Board byIdentifier(String identifier) {
+        Board exact = boards.get(identifier);
+        if (exact != null) return exact;
+        try {
+            int n = Integer.parseInt(identifier);
+            return n > 0 && n <= boards.size() ? new ArrayList<>(boards.values()).get(n - 1) : null;
+        } catch (NumberFormatException error) { return null; }
+    }
+    private boolean install(Player p, SelectionRegion region) {
+        if (boards.size() >= 8) { p.sendMessage("서버당 전광판은 최대 8개까지 설치할 수 있습니다."); return false; }
+        World world = p.getWorld();
+        if (region.y() < world.getMinHeight() || region.y() + region.height() > world.getMaxHeight()) {
+            p.sendMessage("전광판 영역이 월드 높이 범위를 벗어납니다."); return false;
+        }
+        BlockFace face = region.nx() == 1 ? BlockFace.EAST : region.nx() == -1 ? BlockFace.WEST
+                : region.nz() == 1 ? BlockFace.SOUTH : BlockFace.NORTH;
+        for (int row = 0; row < region.height(); row++) for (int col = 0; col < region.width(); col++) {
+            Block cell = world.getBlockAt(region.x() + region.nz() * col, region.y() + row, region.z() - region.nx() * col);
+            if (find(cell, face) != null) { p.sendMessage("기존 전광판과 같은 면에서 겹치는 영역입니다."); return false; }
+        }
+        Board board = new Board(UUID.randomUUID().toString(), world.getUID(), region.x(), region.y(), region.z(),
+                region.nx(), region.nz(), region.width(), region.height());
+        boards.put(board.id, board);
+        try { save(); } catch (IOException error) {
+            boards.remove(board.id); p.sendMessage("전광판 설정을 저장하지 못했습니다."); return false;
+        }
+        syncAll(); p.sendMessage("전광판 " + board.w + "×" + board.h + " 설치 완료. /전광판 목록에서 설정을 열 수 있습니다. 벽은 없어도 됩니다.");
+        return true;
+    }
+    private void remove(Player p, Board board) {
+        // Preserve listing order if persistence fails.
+        var previous = new LinkedHashMap<>(boards);
+        boards.remove(board.id);
+        try { save(); } catch (IOException error) {
+            boards.clear(); boards.putAll(previous); p.sendMessage("전광판 설정을 저장하지 못했습니다."); return;
+        }
+        deleteGif(board, board.rev); syncAll(); p.sendMessage("전광판을 제거했습니다.");
+    }
+    private void open(Player p, Board board) {
+        if (!board.near(p, 64)) { p.sendMessage("해당 전광판과 같은 월드의 64블록 이내에서 설정해 주세요."); return; }
+        if (!clients.containsKey(p.getUniqueId())) { p.sendMessage("설정에 WinterBoard Fabric 클라이언트 모드가 필요합니다."); return; }
+        send(p, out -> { out.writeByte(2); out.writeUTF(board.id); out.writeUTF(board.url); });
+    }
     @Override public List<String> onTabComplete(CommandSender s, Command c, String a, String[] args) {
-        return args.length == 1 ? List.of("설치", "제거").stream().filter(v -> v.startsWith(args[0])).toList() : List.of();
+        if (!s.hasPermission(ADMIN)) return List.of();
+        if (args.length == 1) return List.of("선택1", "선택2", "설치", "취소", "목록", "설정", "제거").stream()
+                .filter(v -> v.startsWith(args[0])).toList();
+        if (args.length == 2 && (args[0].equals("설정") || args[0].equals("제거")))
+            return java.util.stream.IntStream.rangeClosed(1, boards.size()).mapToObj(Integer::toString)
+                    .filter(v -> v.startsWith(args[1])).toList();
+        return List.of();
     }
     private Board find(Block block, BlockFace face) {
         return boards.values().stream().filter(b -> b.covers(block, face)).findFirst().orElse(null);
@@ -200,6 +272,7 @@ public final class WinterBoard extends JavaPlugin implements Listener {
     @EventHandler public void quit(PlayerQuitEvent e) {
         clients.remove(e.getPlayer().getUniqueId());
         lastRequest.remove(e.getPlayer().getUniqueId());
+        firstCorners.remove(e.getPlayer().getUniqueId()); secondCorners.remove(e.getPlayer().getUniqueId());
     }
 
     private void receive(Player p, byte[] data) {

@@ -10,7 +10,7 @@
 - WinterVillage 1.2.2와 WinterVillage-ItemsAdder-1.2.0.zip을 사용합니다.
 - NPC 카드 화면은 WinterShop Client 1.2.0을 설치합니다. 기본 클라이언트는 대화상자를 사용합니다.
 - 주택 기능은 WinterHousing-ItemsAdder-1.0.0.zip과 WorldEdit·WorldGuard를 사용합니다.
-- 전광판은 WinterBoard 1.0.1 서버 JAR와 WinterBoardClient 1.0.1 및 Fabric API를 함께 사용합니다.
+- 전광판은 WinterBoard 1.1.0 서버 JAR와 WinterBoardClient 1.0.1 및 Fabric API를 함께 사용합니다.
 - WinterItemCleanup 1.0.0은 전체 월드 드롭 아이템을 10분마다 정리하고 사전 안내합니다.
 - WinterFarming 2.1.6과 WinterFishing 1.3.0 Original Art Full은 각 ZIP의 현행 모델·그림을 기준으로 합니다. 과거 제작 도구를 무작정 재실행하면 현행 그림을 덮을 수 있습니다.
 
@@ -61,7 +61,7 @@ WinterNPC 1.4.3에서 /상점 선택 후 /상점 변동 켜기·끄기로 시세
 
 ## 전광판 GIF 용량 1.0.1
 
-GIF 제한을 2MiB로 확대했습니다. artifacts/WinterBoard-1.0.1.zip의 서버 JAR과 클라이언트 모드를 모두 교체하세요. 기존 해상도·프레임·총픽셀 제한은 적용됩니다. 검증은 docs/WinterBoard-1.0.1-verification.md를 참고하세요.
+GIF 제한을 2MiB로 확대했습니다. artifacts/WinterBoard-1.1.0.zip의 서버 JAR과 클라이언트 모드를 모두 교체하세요. 기존 해상도·프레임·총픽셀 제한은 적용됩니다. 검증은 docs/WinterBoard-1.0.1-verification.md를 참고하세요.
 
 ## 한글 닉네임과 이번 첫 보상
 
@@ -74,3 +74,7 @@ WinterIdentity 1.0.0, WinterTPA 1.0.1, WinterEconomy 1.0.2를 함께 설치합�
 ## 일반 주민 거래·번식 제한
 
 WinterVillagerGuard 1.0.0을 서버 plugins에 넣고 재시작합니다. 전 월드의 일반 주민만 제한하며 WinterNPC Mannequin 상점은 유지합니다. 설치와 검증 범위는 plugins/WinterVillagerGuard/README.md 및 docs/WinterVillagerGuard-1.0.0-verification.md를 참고하세요.
+
+## 전광판 영역 선택 1.1.0
+
+서버 JAR만 WinterBoard 1.1.0으로 교체합니다. 클라이언트는 WinterBoardClient 1.0.1 유지입니다. /전광판 선택1 → 선택2 → 설치로 두 모서리 직사각형을 등록하고 벽 없이도 표시합니다. /전광판 목록의 설정 버튼 또는 /전광판 설정 <번호>로 조준 없이 설정창을 엽니다. 설치와 검증 범위는 plugins/WinterBoard/README.md 및 docs/WinterBoard-1.1.0-verification.md를 참고하세요.
