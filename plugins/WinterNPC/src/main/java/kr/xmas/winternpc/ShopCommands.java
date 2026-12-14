@@ -62,6 +62,12 @@ final class ShopCommands implements BasicCommand {
                 case "수정" -> price(player, args, selected(player));
                 case "제거" -> remove(player, args, selected(player));
                 case "변동" -> {
+                    if (args.length == 2 && (args[1].equals("켜기") || args[1].equals("끄기"))) {
+                        Npc npc = selectedNpc(player);
+                        market.setEnabled(npc.id(), args[1].equals("켜기"));
+                        player.sendMessage(npc.name() + " · " + market.countdown(npc.id()));
+                        return;
+                    }
                     if (args.length == 3) market.configure(args[1], args[2]);
                     else if (args.length != 1) throw new IllegalArgumentException("/상점 변동 <간격|기준|변동폭|한도> <값>");
                     player.sendMessage(market.settings());
@@ -213,7 +219,7 @@ final class ShopCommands implements BasicCommand {
                             && id.substring(id.indexOf(':') + 1).startsWith(prefix))).toList();
         }
         if (args.length == 2 && args[0].equals("변동")) {
-            return List.of("간격", "기준", "변동폭", "한도").stream().filter(option -> option.startsWith(args[1])).toList();
+            return List.of("켜기", "끄기", "간격", "기준", "변동폭", "한도").stream().filter(option -> option.startsWith(args[1])).toList();
         }
         if (args.length == 3 && args[0].equals("변동") && args[1].equals("기준")) {
             return List.of("판매량", "판매총액").stream().filter(option -> option.startsWith(args[2])).toList();

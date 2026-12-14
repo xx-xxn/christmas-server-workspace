@@ -91,7 +91,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
                 market = new ShopMarket(getDataFolder().toPath().resolve("shop-market.yml"));
                 shopMenu = new ShopMenu(this, store, catalog, market, deeds);
                 getServer().getScheduler().runTaskTimer(this, () -> {
-                    try { market.tick(); }
+                    try { market.tick(); shopMenu.tickMarketStatus(); }
                     catch (IOException error) { getLogger().log(Level.WARNING, "상점 가격 기록을 저장하지 못했습니다.", error); }
                 }, 20, 20);
                 getServer().getPluginManager().registerEvents(shopMenu, this);

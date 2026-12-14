@@ -49,6 +49,7 @@ final class ShopMarket {
     }
 
     private final Path file;
+    private final java.util.Set<UUID> enabledNpcs = new java.util.HashSet<>();
     private final Map<Key, Window> windows = new HashMap<>();
     private int minutes = 10;
     private int remaining = 600;
@@ -66,6 +67,10 @@ final class ShopMarket {
         step = Math.clamp(yaml.getInt("step-percent", 5), 0, 100);
         limit = Math.clamp(yaml.getInt("limit-percent", 20), 0, 99);
         byTotal = yaml.getBoolean("by-total");
+        for (String id : yaml.getStringList("enabled-npcs")) {
+            try { enabledNpcs.add(UUID.fromString(id)); }
+            catch (IllegalArgumentException error) { throw new InvalidConfigurationException("시세 NPC ID가 올바르지 않습니다.", error); }
+        }
         for (var row : yaml.getMapList("products")) {
             try {
                 Key key = new Key(UUID.fromString((String) row.get("npc")), ((Number) row.get("slot")).intValue());
@@ -88,6 +93,7 @@ final class ShopMarket {
 
     long price(UUID npc, Offer offer, boolean selling) {
         long base = offer.price(selling);
+        if (!enabled(npc)) return base;
         Window window = windows.get(new Key(npc, offer.slot()));
         if (base == 0 || window == null || window.factor == NEUTRAL) return base;
         return BigDecimal.valueOf(base).multiply(BigDecimal.valueOf(window.factor, 4))
@@ -96,6 +102,7 @@ final class ShopMarket {
     }
 
     void record(UUID npc, int slot, int count, long total) {
+        if (!enabled(npc)) return;
         Window window = windows.computeIfAbsent(new Key(npc, slot), key -> new Window());
         window.count += Math.min(Long.MAX_VALUE - window.count, count);
         window.total += Math.min(Long.MAX_VALUE - window.total, total);
@@ -105,9 +112,32 @@ final class ShopMarket {
 
     void tick() throws IOException {
         if (--remaining > 0) return;
-        windows.values().forEach(window -> window.rotate(byTotal, step, limit));
+        windows.forEach((key, window) -> {
+            if (enabled(key.npc())) window.rotate(byTotal, step, limit);
+        });
         remaining = minutes * 60;
         save();
+    }
+
+    boolean enabled(UUID npc) { return enabledNpcs.contains(npc); }
+
+    String countdown(UUID npc) {
+        return enabled(npc) ? String.format(java.util.Locale.ROOT, "다음 시세 변동 %02d:%02d", remaining / 60, remaining % 60)
+                : "고정 가격 상점";
+    }
+
+    void setEnabled(UUID npc, boolean enabled) throws IOException {
+        if (enabled(npc) == enabled) return;
+        Map<Key, Window> previous = new HashMap<>();
+        windows.forEach((key, value) -> { if (key.npc().equals(npc)) previous.put(key, value.copy()); });
+        if (enabled) enabledNpcs.add(npc); else enabledNpcs.remove(npc);
+        windows.keySet().removeIf(key -> key.npc().equals(npc));
+        try { save(); }
+        catch (IOException error) {
+            if (enabled) enabledNpcs.remove(npc); else enabledNpcs.add(npc);
+            windows.putAll(previous);
+            throw error;
+        }
     }
 
     String settings() {
@@ -175,6 +205,7 @@ final class ShopMarket {
     void save() throws IOException {
         if (file == null) return;
         var yaml = new YamlConfiguration();
+        yaml.set("enabled-npcs", enabledNpcs.stream().map(UUID::toString).sorted().toList());
         yaml.set("interval-minutes", minutes);
         yaml.set("remaining-seconds", remaining);
         yaml.set("step-percent", step);

@@ -56,6 +56,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
     }
     private record Screen(UUID player, UUID npc, Shop shop, int page, int quantity, long quote) {}
     private record ClientScreen(Screen screen, UUID token, List<Product> cards, Product selected, int lastPage) {}
+    private final Map<UUID, Long> messageUntil = new HashMap<>();
     private final Map<UUID, ClientScreen> clientScreens = new HashMap<>();
 
     ShopMenu(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market, LandDeeds deeds) {
@@ -128,6 +129,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
         }
         clientScreens.remove(screen.player());
         List<DialogBody> body = new ArrayList<>();
+        body.add(DialogBody.plainMessage(Component.text(market.countdown(id) + " · 열었을 때 기준")));
         body.add(DialogBody.plainMessage(Component.text("잔액 " + ShopTitle.won(balance.getAsLong()), ShopTitle.GREEN)));
         List<ActionButton> buttons = new ArrayList<>();
         if (chosen == null) {
@@ -370,7 +372,27 @@ final class ShopMenu implements Listener, PluginMessageListener {
         show(player, screen.npc(), screen.page(), null, 1);
     }
 
+    void tickMarketStatus() {
+        for (var entry : clientScreens.entrySet()) {
+            Player player = Bukkit.getPlayer(entry.getKey());
+            if (player == null || System.nanoTime() < messageUntil.getOrDefault(entry.getKey(), 0L)) continue;
+            sendStatus(player, market.countdown(entry.getValue().screen().npc()));
+        }
+    }
+
+    private void sendStatus(Player player, String text) {
+        var bytes = new ByteArrayOutputStream();
+        try (var out = new DataOutputStream(bytes)) {
+            out.writeByte(2);
+            out.writeUTF(text);
+            player.sendPluginMessage(plugin, CHANNEL, bytes.toByteArray());
+        } catch (IOException error) {
+            plugin.getLogger().log(java.util.logging.Level.FINE, "상점 시세 시간을 보내지 못했습니다.", error);
+        }
+    }
+
     private void close(Player player) {
+        messageUntil.remove(player.getUniqueId());
         screens.remove(player.getUniqueId());
         if (clientScreens.remove(player.getUniqueId()) != null) {
             player.sendPluginMessage(plugin, CHANNEL, new byte[]{0});
@@ -381,6 +403,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
 
     @EventHandler
     public void quit(PlayerQuitEvent event) {
+        messageUntil.remove(event.getPlayer().getUniqueId());
         screens.remove(event.getPlayer().getUniqueId());
         clientScreens.remove(event.getPlayer().getUniqueId());
     }
@@ -392,6 +415,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
     }
 
     private void error(Player player, String reason) {
+        messageUntil.put(player.getUniqueId(), System.nanoTime() + 5_000_000_000L);
         if (clientScreens.containsKey(player.getUniqueId())) {
             var bytes = new ByteArrayOutputStream();
             try (var out = new DataOutputStream(bytes)) {
