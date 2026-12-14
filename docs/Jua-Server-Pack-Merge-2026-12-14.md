@@ -9,9 +9,9 @@
 - 기존 그림·모델·텍스처는 폰트와 팩 설명 외에는 바이트 단위로 유지됐다.
 - 통합 ZIP 다운로드 및 무결성 검증 통과. 실제 인게임 표시는 확인 대기다.
 
-설치 파일은 업로드된 운영 서버 리소스의 공개 범위를 유지하기 위해 기존 소유자 전용 다운로드 사이트에 저장했다.
+사용자 요청에 따라 로그인 없는 직접 다운로드를 추가했다.
 
-https://glowstone-v010-download.scholarlyotter2.chatgpt.site/xmas-jua-server-v1.0.html
+https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip
 
 파일명 ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip
 
