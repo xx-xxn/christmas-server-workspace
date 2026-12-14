@@ -75,3 +75,7 @@ WinterIdentity 1.0.0, WinterTPA 1.0.1, WinterEconomy 1.0.2를 함께 설치합�
 ## 서버 글꼴 주아체
 
 사용자가 주아체를 선택했습니다. resource-packs/WinterJuaFont에 소스와 병합 도구가 있습니다. artifacts/WinterJuaFont-1.0.0-Install.zip을 참고하세요. 현재 운영 서버의 최종 배포 ZIP을 받아 병합하는 단계와 인게임 검증이 남아 있습니다.
+
+## 일반 주민 거래·번식 제한
+
+WinterVillagerGuard 1.0.0을 서버 plugins에 넣고 재시작합니다. 전 월드의 일반 주민만 제한하며 WinterNPC Mannequin 상점은 유지합니다. 설치와 검증 범위는 plugins/WinterVillagerGuard/README.md 및 docs/WinterVillagerGuard-1.0.0-verification.md를 참고하세요.

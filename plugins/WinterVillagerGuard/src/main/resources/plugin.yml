@@ -1,0 +1,4 @@
+name: WinterVillagerGuard
+version: 1.0.0
+main: kr.xmas.villagerguard.WinterVillagerGuard
+api-version: '1.21.11'
