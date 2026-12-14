@@ -71,3 +71,7 @@ GIF 제한을 2MiB로 확대했습니다. artifacts/WinterBoard-1.0.1.zip의 서
 ## 한글 닉네임과 이번 첫 보상
 
 WinterIdentity 1.0.0, WinterTPA 1.0.1, WinterEconomy 1.0.2를 함께 설치합니다. 기존 접속자도 한글 닉네임을 등록하면 이번에 겨울 보급 상자 5개를 한 번 받습니다. 닉네임·채팅·Tab·머리 위 표시와 /tpa, /tp, 돈 명령 대상 검색을 연결합니다. 기존 UUID 잔액·주택 데이터는 유지합니다. 설치는 plugins/WinterIdentity/README.md, 검증 한계는 docs/WinterIdentity-1.0.0-verification.md를 참고하세요.
+
+## 서버 글꼴 주아체
+
+사용자가 주아체를 선택했습니다. resource-packs/WinterJuaFont에 소스와 병합 도구가 있습니다. artifacts/WinterJuaFont-1.0.0-Install.zip을 참고하세요. 현재 운영 서버의 최종 배포 ZIP을 받아 병합하는 단계와 인게임 검증이 남아 있습니다.
