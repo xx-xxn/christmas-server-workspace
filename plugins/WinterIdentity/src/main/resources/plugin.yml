@@ -1,0 +1,5 @@
+name: WinterIdentity
+version: 1.0.0
+main: kr.xmas.identity.WinterIdentity
+api-version: '1.21.11'
+softdepend: [ItemsAdder]

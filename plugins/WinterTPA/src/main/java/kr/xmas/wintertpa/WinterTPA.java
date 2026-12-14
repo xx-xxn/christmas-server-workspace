@@ -56,7 +56,8 @@ public final class WinterTPA extends JavaPlugin implements Listener {
                     player.sendMessage("/tpa <플레이어>");
                     return;
                 }
-                send(player, Bukkit.getPlayerExact(args[0]));
+                UUID target = Nicknames.resolve(args[0]);
+                send(player, target == null ? Bukkit.getPlayerExact(args[0]) : Bukkit.getPlayer(target));
             } else if (args.length <= 1) {
                 reply(player, args.length == 1 ? args[0] : null, action.equals("수락"));
             }
@@ -67,7 +68,7 @@ public final class WinterTPA extends JavaPlugin implements Listener {
             if (!action.equals("tpa") || args.length > 1 || !(source.getSender() instanceof Player player)) return List.of();
             String prefix = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
             return Bukkit.getOnlinePlayers().stream().filter(other -> !other.equals(player) && player.canSee(other))
-                    .map(Player::getName).filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix)).sorted().toList();
+                    .map(Nicknames::name).filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix)).sorted().toList();
         }
     }
 
@@ -83,11 +84,11 @@ public final class WinterTPA extends JavaPlugin implements Listener {
         }
         UUID id = UUID.randomUUID();
         requests.put(id, new Request(from, to, System.nanoTime() + 60_000_000_000L));
-        recipient.sendMessage(Component.text(sender.getName() + "님에게서 TPA 요청이 왔습니다. ")
+        recipient.sendMessage(Component.text(Nicknames.name(sender) + "님에게서 TPA 요청이 왔습니다. ")
                 .append(Component.text("[수락]", NamedTextColor.GREEN).clickEvent(ClickEvent.runCommand("/수락 " + id)))
                 .append(Component.space())
                 .append(Component.text("[거절]", NamedTextColor.RED).clickEvent(ClickEvent.runCommand("/거절 " + id))));
-        sender.sendMessage(recipient.getName() + "님에게 이동 요청을 보냈습니다.");
+        sender.sendMessage(Nicknames.name(recipient) + "님에게 이동 요청을 보냈습니다.");
     }
 
     private void reply(Player recipient, String token, boolean accept) {
@@ -113,14 +114,14 @@ public final class WinterTPA extends JavaPlugin implements Listener {
             return;
         }
         if (!accept) {
-            sender.sendMessage(recipient.getName() + "님이 이동 요청을 거절했습니다.");
+            sender.sendMessage(Nicknames.name(recipient) + "님이 이동 요청을 거절했습니다.");
             recipient.sendMessage("TPA 요청을 거절했습니다.");
             return;
         }
         sender.teleportAsync(recipient.getLocation(), TeleportCause.PLUGIN).whenComplete((success, error) ->
                 Bukkit.getScheduler().runTask(this, () -> {
                     boolean moved = error == null && Boolean.TRUE.equals(success);
-                    if (sender.isOnline()) sender.sendMessage(moved ? recipient.getName() + "님에게 이동했습니다." : "이동에 실패했습니다.");
+                    if (sender.isOnline()) sender.sendMessage(moved ? Nicknames.name(recipient) + "님에게 이동했습니다." : "이동에 실패했습니다.");
                     if (recipient.isOnline()) recipient.sendMessage(moved ? "TPA 요청을 수락했습니다." : "TPA 이동에 실패했습니다.");
                 }));
     }

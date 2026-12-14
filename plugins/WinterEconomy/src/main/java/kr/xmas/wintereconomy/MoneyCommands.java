@@ -44,19 +44,22 @@ final class MoneyCommands {
         var command = Commands.literal(operation);
         if (admin) command.requires(source -> source.getSender().hasPermission(ADMIN));
         return command.executes(ctx -> usage(ctx.getSource().getSender(), operation))
-                .then(Commands.argument("플레이어", StringArgumentType.word())
+                .then(Commands.argument("대상과금액", StringArgumentType.greedyString())
                         .suggests((ctx, suggestions) -> {
-                            String prefix = suggestions.getRemainingLowerCase();
-                            Bukkit.getOnlinePlayers().stream().map(Player::getName)
-                                    .filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix))
-                                    .forEach(suggestions::suggest);
+                            String prefix=suggestions.getRemainingLowerCase();
+                            if (!prefix.contains(" ")) {
+                                java.util.stream.Stream.concat(Nicknames.online().stream(), Nicknames.registered().stream())
+                                        .distinct().filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix))
+                                        .forEach(suggestions::suggest);
+                            }
                             return suggestions.buildFuture();
                         })
-                        .executes(ctx -> usage(ctx.getSource().getSender(), operation))
-                        .then(Commands.argument("금액", StringArgumentType.greedyString())
-                                .executes(ctx -> execute(ctx.getSource().getSender(), operation,
-                                        StringArgumentType.getString(ctx, "플레이어"),
-                                        StringArgumentType.getString(ctx, "금액")))));
+                        .executes(ctx -> {
+                            String raw=StringArgumentType.getString(ctx,"대상과금액").strip();
+                            String[] parts=raw.split("\\s+",2);
+                            if(parts.length!=2)return usage(ctx.getSource().getSender(),operation);
+                            return execute(ctx.getSource().getSender(),operation,parts[0],parts[1]);
+                        }));
     }
 
     private int balance(CommandSender sender) {
@@ -105,7 +108,7 @@ final class MoneyCommands {
             if (result != Result.SUCCESS) return failure(sender, result);
             player.sendMessage(WinterEconomy.moneyMessage("송금완료. ", amount, "이 이체되었습니다."));
             Player recipient = Bukkit.getPlayer(target.id());
-            if (recipient != null) recipient.sendMessage(WinterEconomy.moneyMessage(player.getName() + "님이 ", amount, "을 송금했습니다."));
+            if (recipient != null) recipient.sendMessage(WinterEconomy.moneyMessage(Nicknames.name(player) + "님이 ", amount, "을 송금했습니다."));
             return 1;
         }
         if (!sender.hasPermission(ADMIN)) return 0;
@@ -137,11 +140,13 @@ final class MoneyCommands {
     }
 
     private Target target(String name) {
+        UUID alias = Nicknames.resolve(name);
+        if (alias != null) return store.get(alias) == null ? null : new Target(alias,Nicknames.name(alias,name));
         Player online = Bukkit.getOnlinePlayers().stream().filter(player -> player.getName().equalsIgnoreCase(name))
                 .findFirst().orElse(null);
-        if (online != null) return new Target(online.getUniqueId(), online.getName());
+        if (online != null) return new Target(online.getUniqueId(), Nicknames.name(online));
         Map.Entry<UUID, Account> stored = store.byName(name);
-        return stored == null ? null : new Target(stored.getKey(), stored.getValue().name());
+        return stored == null ? null : new Target(stored.getKey(), Nicknames.name(stored.getKey(),stored.getValue().name()));
     }
 
     static long parseAmount(String value) {
