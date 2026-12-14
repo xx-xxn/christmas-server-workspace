@@ -1,3 +1,7 @@
 housing:
+  # 첫 번째 집문서 가격
+  first-purchase-price: 10000
+  # 두 번째 집문서 기준 가격
   initial-price: 25000
-  price-multiplier: 2
+  # 세 번째부터 적용할 배율
+  price-multiplier: 1.5
