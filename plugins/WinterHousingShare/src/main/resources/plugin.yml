@@ -1,0 +1,13 @@
+name: WinterHousingShare
+version: 1.0.0
+main: kr.xmas.housingshare.WinterHousingShare
+api-version: '1.21.11'
+depend: [WorldEdit, WorldGuard, WinterNPC]
+softdepend: [WinterIdentity]
+commands:
+  집터:
+    description: 내 집터 공동 사용자 관리
+    permission: winterhousing.share
+permissions:
+  winterhousing.share:
+    default: true

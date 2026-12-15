@@ -59,6 +59,12 @@
       "size_bytes": 842
     },
     {
+      "path": "artifacts/WinterHousingShare-1.0.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterHousingShare-1.0.0.jar",
+      "sha256": "d5df5fd266f40c552f1ce53cc69736f4533814165e4364596d2cbc97b8066776",
+      "size_bytes": 8314
+    },
+    {
       "path": "artifacts/WinterIdentity-1.0.1-FirstJoin.zip",
       "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterIdentity-1.0.1-FirstJoin.zip",
       "sha256": "6032647aaf96dcff67dc972f86774e770f8eadeb246529727b2ba131ad1b9ab1",

@@ -86,3 +86,7 @@ artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack을 Modrinth App으로 가져�
 ## 웰컴 귀환권 추가 1.0.1
 
 WinterIdentity 1.0.1은 기존 상자 수량 설정을 유지하면서 마을 귀환권 기본 5장을 함께 지급합니다. 신규 미수령자 대상이며 기존 수령 기록을 유지합니다. 두 아이템 중 일부만 넣은 경우에도 롤백합니다. 서버 JAR 교체만 필요하고 기존 리소스팩·클라이언트는 유지합니다. 설정 예시는 plugins/WinterIdentity/README.md를 참고하세요.
+
+## 집터 공동 사용
+
+WinterHousingShare 1.0.0 JAR를 plugins에 추가합니다. 기존 WinterNPC는 유지합니다. 본인 청크에서 /집터 초대 <한글 닉네임 또는 영문 계정명>, /집터 추방 <이름>, /집터 멤버를 사용합니다. OP 불필요, 소유자만 관리, 현재 청크만 적용됩니다. WorldGuard 멤버 UUID로 저장하고 WinterIdentity는 한글 연동에 사용합니다. 설명과 검증은 plugins/WinterHousingShare/README.md 및 docs/WinterHousingShare-1.0.0-verification.md를 참고하세요.
