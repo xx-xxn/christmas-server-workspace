@@ -82,3 +82,7 @@ WinterVillagerGuard 1.0.0을 서버 plugins에 넣고 재시작합니다. 전 �
 ## 참가자 최적화 접속팩
 
 artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack을 Modrinth App으로 가져옵니다. 사용자 제공 최적화 모드 17개와 자체 클라이언트 모드 2개를 포함합니다. 설명·재생성 도구는 modpacks/ChristmasClient에 있습니다. 서버 주소·셰이더·서버 Voice Chat 플러그인은 별도입니다. 실제 클라이언트 실행 검증 대기입니다. 사이트 다운로드 링크는 사용자가 직접 설정할 수 있도록 유지했습니다.
+
+## 웰컴 귀환권 추가 1.0.1
+
+WinterIdentity 1.0.1은 기존 상자 수량 설정을 유지하면서 마을 귀환권 기본 5장을 함께 지급합니다. 신규 미수령자 대상이며 기존 수령 기록을 유지합니다. 두 아이템 중 일부만 넣은 경우에도 롤백합니다. 서버 JAR 교체만 필요하고 기존 리소스팩·클라이언트는 유지합니다. 설정 예시는 plugins/WinterIdentity/README.md를 참고하세요.

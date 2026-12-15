@@ -137,10 +137,15 @@ public final class WinterIdentity extends JavaPlugin implements Listener {
         if(custom==null) {if(explicit)player.sendMessage("보상 아이템을 준비 중입니다. 나중에 /보급수령을 입력하세요.");return;}
         int count=getConfig().getInt("welcome-reward.count",5);
         if(count<1||count>64) {getLogger().warning("welcome-reward.count는 1~64여야 합니다.");return;}
+        CustomStack scroll=CustomStack.getInstance(getConfig().getString("welcome-reward.return-scroll.item","wintervillage:return_scroll"));
+        int scrollCount=getConfig().getInt("welcome-reward.return-scroll.count",5);
+        if(scrollCount<1||scrollCount>64) {getLogger().warning("welcome-reward.return-scroll.count는 1~64여야 합니다.");return;}
+        if(scroll==null) {if(explicit)player.sendMessage("마을 귀환권을 준비 중입니다. 나중에 /보급수령을 입력하세요.");return;}
         var reward=custom.getItemStack().clone();reward.setAmount(count);
+        var returnScroll=scroll.getItemStack().clone();returnScroll.setAmount(scrollCount);
         var inventory=player.getInventory();
         var before=Arrays.stream(inventory.getStorageContents()).map(i->i==null?null:i.clone()).toArray(org.bukkit.inventory.ItemStack[]::new);
-        if(!inventory.addItem(reward).isEmpty()) {
+        if(!inventory.addItem(reward,returnScroll).isEmpty()) {
             inventory.setStorageContents(before);
             if(explicit||warned.add(player.getUniqueId()))player.sendMessage("인벤토리 공간을 확보한 뒤 /보급수령을 입력하세요.");
             return;
@@ -152,7 +157,7 @@ public final class WinterIdentity extends JavaPlugin implements Listener {
             inventory.setStorageContents(before);data.remove(received);
             getLogger().log(java.util.logging.Level.WARNING,"보상 저장 실패",error);return;
         }
-        warned.remove(player.getUniqueId());player.sendMessage("겨울 보급 상자 "+count+"개를 받았습니다.");
+        warned.remove(player.getUniqueId());player.sendMessage("겨울 보급 상자 "+count+"개와 마을 귀환권 "+scrollCount+"장을 받았습니다.");
     }
 
     private void updateTags() {

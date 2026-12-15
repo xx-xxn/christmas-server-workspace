@@ -1,12 +1,12 @@
-# WinterIdentity 1.0.0
+# WinterIdentity 1.0.1
 
 Paper 1.21.11 · Java 21 · ItemsAdder 4.0.18
 
 ## 설치
 
-서버를 종료하고 설치 ZIP의 WinterIdentity-1.0.0.jar, WinterTPA-1.0.1.jar, WinterEconomy-1.0.2.jar를 plugins에 넣습니다. 기존 WinterTPA 및 WinterEconomy JAR은 새 버전으로 교체합니다. 기존 데이터 폴더와 잔액, NPC, 집문서 데이터는 유지합니다. 실제 보상 아이템을 위해 기존 WinterVillage ItemsAdder 팩이 로드되어 있어야 합니다.
+서버를 종료하고 설치 ZIP의 WinterIdentity-1.0.1.jar, WinterTPA-1.0.1.jar, WinterEconomy-1.0.2.jar를 plugins에 넣습니다. 기존 WinterTPA 및 WinterEconomy JAR은 새 버전으로 교체합니다. 기존 데이터 폴더와 잔액, NPC, 집문서 데이터는 유지합니다. 실제 보상 아이템을 위해 기존 WinterVillage ItemsAdder 팩이 로드되어 있어야 합니다.
 
-서버를 시작하면 기존 참가자를 포함해 닉네임을 아직 등록하지 않은 사람에게 입력창을 표시합니다. 한글을 포함한 2~12자이며 숫자·영문·밑줄을 함께 쓸 수 있습니다. 공백과 특수문자는 제외합니다. 기존 참가자도 이번에 등록하면 겨울 보급 상자 5개를 한 번 받습니다. 별도의 클라이언트 모드는 필요하지 않습니다.
+서버를 시작하면 기존 참가자를 포함해 닉네임을 아직 등록하지 않은 사람에게 입력창을 표시합니다. 한글을 포함한 2~12자이며 숫자·영문·밑줄을 함께 쓸 수 있습니다. 공백과 특수문자는 제외합니다. 기존 참가자도 이번에 등록하면 설정한 수량의 겨울 보급 상자와 마을 귀환권 5장을 한 번 받습니다. 별도의 클라이언트 모드는 필요하지 않습니다.
 
 ## 명령
 
@@ -29,3 +29,24 @@ Paper 1.21.11 · Java 21 · ItemsAdder 4.0.18
 ## 빌드
 
 각 프로젝트의 pom.xml로 Java 21 Maven 빌드합니다. WinterIdentity는 사용 권한이 있는 ItemsAdder 4.0.18 JAR을 Maven 로컬 저장소에 등록해야 합니다. WinterTPA와 WinterEconomy는 WinterIdentity를 선택 의존성으로 사용하며, 꺼져 있을 때는 기존 계정명을 사용합니다.
+
+## 1.0.1 보상 설정
+
+기존 사용자는 서버 종료 후 WinterIdentity JAR만 1.0.1로 교체합니다. WinterTPA·WinterEconomy는 기존 최신 버전을 유지합니다.
+기존 config.yml의 welcome-reward.item과 count를 유지합니다. 새 항목이 없으면 마을 귀환권 5장이 기본으로 추가됩니다.
+원하는 경우 welcome-reward 바로 아래에 return-scroll을 추가할 수 있습니다.
+
+```yaml
+welcome-reward:
+  item: wintervillage:supply_crate
+  count: 5
+  return-scroll:
+    item: wintervillage:return_scroll
+    count: 5
+```
+
+예시의 첫 count는 보급 상자 수량입니다. 기존에 10개 등으로 변경했다면 그 값을 유지하세요. 두 수량은 각각 1~64를 지원합니다.
+아이템 둘 중 하나가 준비되지 않거나 공간이 부족하면 둘 다 지급하지 않고 다시 받을 수 있도록 유지합니다.
+저장 실패 시에도 인벤토리와 수령 표시를 되돌립니다. 이미 보상을 받은 사람은 추가 지급하지 않습니다.
+보상 지급 기록이나 nicknames.yml, 월드 playerdata를 삭제할 필요가 없습니다. 리소스팩 재생성도 필요하지 않습니다.
+귀환권 사용 목적지는 기존 WinterVillage의 /마을 설정에서 지정한 마을입니다.

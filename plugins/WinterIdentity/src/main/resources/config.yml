@@ -1,3 +1,6 @@
 welcome-reward:
   item: wintervillage:supply_crate
   count: 5
+  return-scroll:
+    item: wintervillage:return_scroll
+    count: 5
