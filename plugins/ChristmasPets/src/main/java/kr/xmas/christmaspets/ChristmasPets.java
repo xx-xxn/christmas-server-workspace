@@ -1,6 +1,7 @@
 package kr.xmas.christmaspets;
 
 import dev.lone.itemsadder.api.CustomEntity;
+import dev.lone.itemsadder.api.Events.ItemsAdderLoadDataEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -39,6 +40,7 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
     private File dataFile;
     private YamlConfiguration data;
     private BukkitTask followTask;
+    private volatile boolean itemsAdderReady;
 
     @Override
     public void onEnable() {
@@ -48,6 +50,7 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         markerKey = new NamespacedKey(this, "christmas_pet");
         loadData();
         Bukkit.getPluginManager().registerEvents(this, this);
+        itemsAdderReady = false;
         followTask = Bukkit.getScheduler().runTaskTimer(this, this::tickFollowers, 20L,
                 Math.max(5L, getConfig().getLong("settings.follow-interval-ticks", 10L)));
         getLogger().info("ChristmasPets enabled. ItemsAdder 4.0.18 API integration is active.");
@@ -93,6 +96,12 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         } catch (IOException ex) {
             getLogger().severe("Could not save pets.yml: " + ex.getMessage());
         }
+    }
+
+    @EventHandler
+    public void onItemsAdderLoad(ItemsAdderLoadDataEvent event) {
+        itemsAdderReady = true;
+        getLogger().info("ItemsAdder data loaded; ChristmasPets entity registry is ready.");
     }
 
     private boolean owns(UUID owner, String type) {
