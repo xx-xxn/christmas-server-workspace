@@ -32,6 +32,7 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
     private final Map<UUID, UUID> activePets = new HashMap<>();
     private final Map<UUID, String> activeTypes = new HashMap<>();
     private final Map<UUID, String> animationStates = new HashMap<>();
+    private final Map<UUID, Long> animationLockUntil = new HashMap<>();
     private final Map<UUID, Long> lastPathUpdate = new HashMap<>();
     private final Set<String> validTypes = Set.of("rudolph", "snowman", "penguin", "santa", "nutcracker");
 
@@ -236,10 +237,10 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         activePets.remove(owner);
         activeTypes.remove(owner);
         animationStates.remove(recalledEntityId);
+        animationLockUntil.remove(recalledEntityId);
         data.set(owner + ".world", null);
         data.set(owner + ".chunk-x", null);
         data.set(owner + ".chunk-z", null);
-        animationStates.remove(owner);
         lastPathUpdate.remove(owner);
         saveData();
         player.sendMessage("§a펫을 회수했습니다.");
@@ -275,9 +276,10 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             double teleport = getConfig().getDouble("settings.teleport-distance", 12.0);
             CustomEntity custom = CustomEntity.byAlreadySpawned(entity);
 
+            boolean animationLocked = animationLockUntil.getOrDefault(entity.getUniqueId(), 0L) > System.currentTimeMillis();
             if (distanceSquared > teleport * teleport) {
                 teleportBehind(entity, owner);
-                if (custom != null) playAnimation(custom, type, "idle");
+                if (custom != null && !animationLocked) playAnimation(custom, type, "idle");
                 persistEntityChunk(entry.getKey(), entity);
                 continue;
             }
@@ -292,10 +294,10 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
                 } else {
                     teleportBehind(entity, owner);
                 }
-                if (custom != null) playAnimation(custom, type, "walk");
+                if (custom != null && !animationLocked) playAnimation(custom, type, "walk");
             } else {
                 if (entity instanceof Mob mob) mob.getPathfinder().stopPathfinding();
-                if (custom != null) playAnimation(custom, type, "idle");
+                if (custom != null && !animationLocked) playAnimation(custom, type, "idle");
             }
             persistEntityChunk(entry.getKey(), entity);
         }
@@ -343,6 +345,8 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             if (custom.hasAnimation(animation)) {
                 custom.playAnimation(animation);
                 animationStates.put(entity.getUniqueId(), animation);
+                long lockMillis = Math.max(0L, getConfig().getLong("settings.special-animation-lock-ms", 1800L));
+                animationLockUntil.put(entity.getUniqueId(), System.currentTimeMillis() + lockMillis);
             }
         }
     }
@@ -373,6 +377,7 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             UUID owner = UUID.fromString(ownerText);
             if (event.getEntity().getUniqueId().equals(activePets.get(owner))) {
                 animationStates.remove(event.getEntity().getUniqueId());
+                animationLockUntil.remove(event.getEntity().getUniqueId());
                 activePets.remove(owner);
                 activeTypes.remove(owner);
                 data.set(owner + ".world", null);
