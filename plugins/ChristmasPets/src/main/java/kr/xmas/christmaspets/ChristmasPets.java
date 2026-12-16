@@ -3,7 +3,9 @@ package kr.xmas.christmaspets;
 import dev.lone.itemsadder.api.CustomEntity;
 import dev.lone.itemsadder.api.Events.ItemsAdderLoadDataEvent;
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -129,7 +131,24 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         Entity entity = Bukkit.getEntity(entityId);
         if (entity == null || !entity.isValid()) return null;
         String taggedOwner = entity.getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
-        return owner.toString().equals(taggedOwner) ? entity : null;
+        if (owner.toString().equals(taggedOwner)) return entity;
+
+        // Recover an active pet after its entity chunk was unloaded or the server restarted.
+        String worldName = data.getString(owner + ".world");
+        if (worldName == null) return null;
+        World world = Bukkit.getWorld(worldName);
+        if (world == null) return null;
+        int chunkX = data.getInt(owner + ".chunk-x");
+        int chunkZ = data.getInt(owner + ".chunk-z");
+        Chunk chunk = world.getChunkAt(chunkX, chunkZ);
+        for (Entity candidate : chunk.getEntities()) {
+            String candidateOwner = candidate.getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
+            if (owner.toString().equals(candidateOwner)) {
+                activePets.put(owner, candidate.getUniqueId());
+                return candidate;
+            }
+        }
+        return null;
     }
 
     private void summon(Player player, String type) {
@@ -179,8 +198,12 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             mob.setCanPickupItems(false);
         }
 
-        activePets.put(player.getUniqueId(), entity.getUniqueId());
-        activeTypes.put(player.getUniqueId(), type);
+        UUID ownerId = player.getUniqueId();
+        activePets.put(ownerId, entity.getUniqueId());
+        activeTypes.put(ownerId, type);
+        data.set(ownerId + ".world", entity.getWorld().getName());
+        data.set(ownerId + ".chunk-x", entity.getLocation().getChunk().getX());
+        data.set(ownerId + ".chunk-z", entity.getLocation().getChunk().getZ());
         saveData();
         playAnimation(custom, type, "idle");
         player.sendMessage("§a" + displayName(type) + " 펫을 소환했습니다!");
@@ -200,6 +223,9 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         entity.remove();
         activePets.remove(owner);
         activeTypes.remove(owner);
+        data.set(owner + ".world", null);
+        data.set(owner + ".chunk-x", null);
+        data.set(owner + ".chunk-z", null);
         animationStates.remove(owner);
         lastPathUpdate.remove(owner);
         saveData();
@@ -312,6 +338,9 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             if (event.getEntity().getUniqueId().equals(activePets.get(owner))) {
                 activePets.remove(owner);
                 activeTypes.remove(owner);
+                data.set(owner + ".world", null);
+                data.set(owner + ".chunk-x", null);
+                data.set(owner + ".chunk-z", null);
                 saveData();
             }
         } catch (IllegalArgumentException ignored) {
