@@ -15,8 +15,10 @@ https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifac
 
 파일명 ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip
 
-SHA-1 6fac541359f1d033b15784369157d6313863f6dd
+## 감자·당근 박스 업데이트
 
-SHA-256 f4be37ceaca3f545d3c2cffcc0d700ebe20396bd8cb8a9abb4db813a983bb050
+기존 공개 다운로드 주소의 ZIP에 감자 박스와 당근 박스 모델을 추가했습니다. 서버가 이 주소에서 직접 팩을 불러오면 재접속 후 새 팩을 받아 확인하세요.
 
-/iazip으로 새 팩을 생성하면 다시 주아체를 병합해야 한다. 배포 URL과 SHA-1 변경은 실제 호스팅 방식에 맞춰 진행한다.
+같은 주소에서 예전 파일이 캐시되거나 다른 호스트에서 직접 ZIP을 배포하는 경우, 아래 버전별 ZIP을 사용합니다. 서버에서 이미 구성한 팩 배포 방식에 따라 다운로드 주소나 배포 ZIP을 교체하면 됩니다. SHA-1을 입력하지 않는 설정에서는 별도 SHA-1 입력 없이 적용합니다.
+
+https://raw.githubusercontent.com/xx-xxn/christmas-server-workspace/4b7edc0/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11-Produce-Boxes.zip
