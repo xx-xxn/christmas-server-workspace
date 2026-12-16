@@ -92,3 +92,9 @@ After a successful workflow run, download the `ChristmasPets-development` artifa
 - The owner-triggered special animation now updates the per-entity animation state cache. This prevents the follow loop from immediately treating the pet as idle and overriding the special animation on its next tick.
 - CI build 10 completed successfully with Java 21 and the alternate Maven Central mirror. The resulting JAR was inspected: plugin.yml and config.yml are present, the main class is Java 21 bytecode (class version 65), and no ItemsAdder API shim classes are bundled.
 - This CI artifact is a development JAR only. It does not contain ItemsAdder entity model exports or a generated resource pack. Paper runtime behavior and client-side animation rendering remain untested.
+
+## Special animation playback hold
+- Owner right-click triggers the configured `special-animation`.
+- The follow loop temporarily suppresses idle/walk animation changes for `settings.special-animation-lock-ms` (default 1800 ms), allowing the authored special clip to play before movement state animation resumes.
+- The lock is cleared when the pet is recalled or dies.
+- This is source behavior; the visual duration and blend must still be verified in the ItemsAdder-exported model in-game.
