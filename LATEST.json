@@ -185,16 +185,16 @@
       "size_bytes": 9568
     },
     {
-      "path": "artifacts/WinterVillage-1.2.2-Supply-Crate.zip",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-1.2.2-Supply-Crate.zip",
-      "sha256": "cf7bdc8498667634355e01c97e5f7dbfea089d39c511db15af4a6aa73ba025e0",
-      "size_bytes": 14927
+      "path": "artifacts/WinterVillage-1.2.3-Supply-Crate.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-1.2.3-Supply-Crate.zip",
+      "sha256": "568ac867dc1a246b177f37f54f708634e8a5e8adeb7051de7c3dbe6128edf8df",
+      "size_bytes": 14837
     },
     {
-      "path": "artifacts/WinterVillage-1.2.2.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-1.2.2.jar",
-      "sha256": "dd7a948a2492250d44da71032baf47952e90097429386ec4674b4444f0e4a258",
-      "size_bytes": 13069
+      "path": "artifacts/WinterVillage-1.2.3.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterVillage-1.2.3.jar",
+      "sha256": "fd4c896a270a7a76ade190f516ac5030c81b9a0228e5bac81b2aecb6d04eee17",
+      "size_bytes": 13301
     },
     {
       "path": "artifacts/WinterVillage-ItemsAdder-1.2.0.zip",

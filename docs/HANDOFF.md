@@ -7,7 +7,7 @@
 
 - WinterEconomy 1.0.2를 먼저 설치하고 WinterNPC 1.4.3을 사용합니다.
 - WinterIdentity 1.0.0과 WinterTPA 1.0.1은 한글 닉네임 대상 검색에 연동됩니다.
-- WinterVillage 1.2.2와 WinterVillage-ItemsAdder-1.2.0.zip을 사용합니다.
+- WinterVillage 1.2.3와 WinterVillage-ItemsAdder-1.2.0.zip을 사용합니다.
 - NPC 카드 화면은 WinterShop Client 1.2.0을 설치합니다. 기본 클라이언트는 대화상자를 사용합니다.
 - 주택 기능은 WinterHousing-ItemsAdder-1.0.0.zip과 WorldEdit·WorldGuard를 사용합니다.
 - 전광판은 WinterBoard 1.1.0 서버 JAR와 WinterBoardClient 1.0.1 및 Fabric API를 함께 사용합니다.

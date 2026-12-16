@@ -94,7 +94,10 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         boolean hasMending = config.contains("rewards.mending-book", true);
         boolean hasFireworks = config.contains("rewards.firework-rocket", true);
         boolean hasElytra = config.contains("rewards.elytra", true);
-        if (hasBottles && hasMending && hasFireworks && hasElytra) return;
+        if (hasBottles && hasMending && hasFireworks && hasElytra) {
+            if (updateDefaultChances()) saveConfig();
+            return;
+        }
         boolean oldDefaults = !hasBottles && !hasMending
                 && config.getDouble("rewards.golden-carrot.chance") == 60
                 && config.getDouble("rewards.return-scroll.chance") == 30
@@ -131,7 +134,25 @@ public final class WinterVillage extends JavaPlugin implements Listener {
         if (!upgrade && (!hasFireworks || !hasElytra)) {
             getLogger().info("기존 보상 확률을 유지했습니다. config.yml에서 새 보상의 확률과 합계 100%를 확인하세요.");
         }
+        updateDefaultChances();
         saveConfig();
+    }
+
+    private boolean updateDefaultChances() {
+        var config = getConfig();
+        var previousChances = java.util.Map.of(
+                "golden-carrot", 39.0, "return-scroll", 25.5, "protection-scroll", 10.0,
+                "experience-bottle", 8.0, "mending-book", 0.5, "firework-rocket", 15.0, "elytra", 2.0);
+        for (var reward : previousChances.entrySet()) {
+            String path = "rewards." + reward.getKey() + ".chance";
+            if (!config.contains(path, true) || config.getDouble(path) != reward.getValue()) return false;
+        }
+        var defaults = java.util.Objects.requireNonNull(config.getDefaults());
+        for (String reward : previousChances.keySet()) {
+            String path = "rewards." + reward + ".chance";
+            config.set(path, defaults.get(path));
+        }
+        return true;
     }
 
     private Location spawn() {
