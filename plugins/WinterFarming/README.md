@@ -1,9 +1,14 @@
-# WinterFarming 2.1.6
+# WinterFarming 2.1.7
 
 개발 기준은 Minecraft 1.21.11, Paper 빌드 132, Java 21, ItemsAdder 4.0.18입니다.
 테스트 부팅에는 [ProtocolLib 개발 릴리스](https://github.com/dmulloy2/ProtocolLib/releases/tag/dev-build)의 Paper용 `5.5.0-SNAPSHOT-f23b365`를 사용했습니다.
 첨부된 ProtocolLib 5.4.0으로 부팅하면 ItemsAdder 4.0.18이 업데이트를 요구하며 비활성화됩니다.
 ItemsAdder 초기 실행 시 라이브러리와 바닐라 에셋 다운로드에 필요한 인터넷 연결이 있어야 합니다.
+
+## 2.1.7 변경 사항
+
+- 서리열매, 오로라열매, 빙정근에 적용되는 푸른 얼음 범위를 같은 높이에서 가로·세로 각각 3칸까지 늘렸습니다. 얼음 블록을 중심으로 7×7이며 모서리도 포함됩니다.
+- 2.1.6에서 업데이트할 때는 서버를 종료한 뒤 JAR를 교체하고 다시 시작하세요. 기존 ItemsAdder 콘텐츠와 `farm.yml`을 사용합니다.
 
 ## 2.1.6 변경 사항
 
@@ -58,14 +63,14 @@ ItemsAdder 초기 실행 시 라이브러리와 바닐라 에셋 다운로드에
 
 1. Paper 1.21.11에서 사용합니다. 업데이트라면 서버를 종료하고 기존 WinterFarming 데이터 폴더를 백업한 후 보존합니다. `farm.yml`이 기존 경작지와 작물의 상태를 보관합니다.
 2. 사용 권한이 있는 ItemsAdder 4.0.18과 1.21.11을 지원하는 ProtocolLib을 서버의 `plugins/`에 설치합니다.
-3. 이전 WinterFarming JAR를 서버의 `plugins/` 밖으로 옮기고 `WinterFarming-2.1.6.jar`를 넣습니다. 기존 `plugins/ItemsAdder/contents/winterfarming/` 폴더를 백업한 다음 이 패키지의 `itemsadder/contents/winterfarming/`으로 교체합니다.
+3. 이전 WinterFarming JAR를 서버의 `plugins/` 밖으로 옮기고 `WinterFarming-2.1.7.jar`를 넣습니다. 기존 `plugins/ItemsAdder/contents/winterfarming/` 폴더를 백업한 다음 이 패키지의 `itemsadder/contents/winterfarming/`으로 교체합니다.
 4. 서버를 시작하고 콘솔에서 세 플러그인의 활성화를 확인합니다. ItemsAdder 팩 호스팅을 설정하고 `/iazip`으로 팩을 생성한 뒤, 클라이언트에 받은 리소스팩을 적용합니다.
 5. `/winterfarming give <플레이어> frost_farmland 16`과 `/winterfarming give <플레이어> frost_hoe`로 테스트 아이템을 지급합니다. 씨앗 ID는 `radish_seeds`, `cabbage_seeds`, `frost_berry_seeds`, `aurora_berry_seeds`, `crystal_root_seeds`입니다.
 
 ## 동작 확인
 
 - 서리 경작지 1칸, 일렬 2칸, ㄱ자 3칸을 배치한 뒤 이웃 한 칸을 회수합니다. 고랑은 이어지고 바깥 테두리만 돌아오는지 확인합니다.
-- 겨울무와 배추는 밝기 9 이상, `randomTickSpeed`가 1 이상인 곳에 심습니다. 판타지 작물은 경작지 중심 5×5 범위 같은 높이에 푸른 얼음을 배치합니다. 다섯 씨앗의 심기 효과와 0~3단계 외형을 확인합니다.
+- 겨울무와 배추는 밝기 9 이상, `randomTickSpeed`가 1 이상인 곳에 심습니다. 판타지 작물은 경작지 중심 7×7 범위 같은 높이에 푸른 얼음을 배치합니다. 다섯 씨앗의 심기 효과와 0~3단계 외형을 확인합니다.
 - 기본 설정에서 판타지 작물은 활성 35분에 성숙합니다. 테스트 전용 서버에서는 `config.yml`의 `fantasy-growth-seconds`를 30으로 낮추고 재시작해 0~3단계를 빠르게 확인할 수 있습니다.
 - 푸른 얼음을 제거하고 성장 시계가 멈추는지 확인한 후, 얼음을 복원해 이어서 자라는지 확인합니다. 청크 언로드 및 서버 재시작 후에도 단계와 시간이 유지돼야 합니다.
 - 성숙한 겨울무와 배추는 좌클릭으로 수확하고 다시 심습니다. 무작위 성장은 조도, 수분, 배치와 `randomTickSpeed`를 반영하는 확률 모형입니다.

@@ -40,6 +40,7 @@ public final class WinterFarming extends JavaPlugin implements Listener {
     private static final String NAMESPACE = "winterfarming:";
     private static final String FARMLAND = "frost_farmland";
     private static final String HOE = "frost_hoe";
+    private static final int BLUE_ICE_RADIUS = 3;
     private static final String CORNER = "frost_farmland_corner_visual";
     private static final double CORNER_OFFSET = 7.25 / 16;
     private static final List<BlockFace> CARDINAL = List.of(BlockFace.NORTH, BlockFace.SOUTH,
@@ -261,9 +262,9 @@ public final class WinterFarming extends JavaPlugin implements Listener {
         }
     }
 
-    private boolean active(Block bed) {
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
+    private static boolean active(Block bed) {
+        for (int dx = -BLUE_ICE_RADIUS; dx <= BLUE_ICE_RADIUS; dx++) {
+            for (int dz = -BLUE_ICE_RADIUS; dz <= BLUE_ICE_RADIUS; dz++) {
                 if (dx == 0 && dz == 0) continue;
                 int x = bed.getX() + dx;
                 int z = bed.getZ() + dz;
@@ -621,7 +622,7 @@ public final class WinterFarming extends JavaPlugin implements Listener {
             if (!clearAbove(bed)) sender.sendMessage("경작지 위 공간이 막혀 있습니다.");
             if (plant.crop().fantasy()) {
                 sender.sendMessage("성장 시간 " + plant.ticks() / 20 + "초 / " + maturityTicks / 20 + "초");
-                if (!active(bed)) sender.sendMessage("같은 높이의 5×5 범위에 푸른 얼음이 필요합니다.");
+                if (!active(bed)) sender.sendMessage("같은 높이에서 가로·세로 각각 3칸 이내에 푸른 얼음이 필요합니다.");
             } else {
                 int light = bed.getRelative(BlockFace.UP).getLightLevel();
                 Integer speed = bed.getWorld().getGameRuleValue(GameRules.RANDOM_TICK_SPEED);

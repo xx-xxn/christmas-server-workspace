@@ -1,5 +1,5 @@
 name: WinterFarming
-version: 2.1.6
+version: 2.1.7
 main: kr.xmas.winterfarming.WinterFarming
 api-version: '1.21.11'
 depend: [ItemsAdder]

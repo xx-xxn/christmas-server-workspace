@@ -12,7 +12,7 @@
 - 주택 기능은 WinterHousing-ItemsAdder-1.0.0.zip과 WorldEdit·WorldGuard를 사용합니다.
 - 전광판은 WinterBoard 1.1.0 서버 JAR와 WinterBoardClient 1.0.1 및 Fabric API를 함께 사용합니다.
 - WinterItemCleanup 1.0.0은 전체 월드 드롭 아이템을 10분마다 정리하고 사전 안내합니다.
-- WinterFarming 2.1.6과 WinterFishing 1.3.0 Original Art Full은 각 ZIP의 현행 모델·그림을 기준으로 합니다. 과거 제작 도구를 무작정 재실행하면 현행 그림을 덮을 수 있습니다.
+- WinterFarming 2.1.7과 WinterFishing 1.3.0 Original Art Full은 각 ZIP의 현행 모델·그림을 기준으로 합니다. 과거 제작 도구를 무작정 재실행하면 현행 그림을 덮을 수 있습니다.
 
 ## 상점과 주택
 

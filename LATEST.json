@@ -41,10 +41,16 @@
       "size_bytes": 23496
     },
     {
-      "path": "artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFarming-2.1.6-Paper-ItemsAdder.zip",
-      "sha256": "b18e05ee63faa941f4c5385d1e222427f03d0ff10c8ac2b8084168896520c279",
-      "size_bytes": 90235
+      "path": "artifacts/WinterFarming-2.1.7-Paper-ItemsAdder.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFarming-2.1.7-Paper-ItemsAdder.zip",
+      "sha256": "a03dd4ead740518c9e2d17d66abb3922c1c121879f36ed47788759ee5f9eb9fb",
+      "size_bytes": 90495
+    },
+    {
+      "path": "artifacts/WinterFarming-2.1.7.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFarming-2.1.7.jar",
+      "sha256": "5d0cfeea42c4f8b55a6d3485cf7a09bab25ecc42ebefbead1c40f4b27b8e7b37",
+      "size_bytes": 26535
     },
     {
       "path": "artifacts/WinterFishing-1.3.0-Original-Art-Full.zip",
