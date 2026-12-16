@@ -1,5 +1,6 @@
 settings:
   follow-interval-ticks: 10
+  special-animation-lock-ms: 1800
   follow-speed: 1.15
   stop-distance: 2.8
   teleport-distance: 12.0
