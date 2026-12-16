@@ -232,8 +232,10 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             return;
         }
         entity.remove();
+        UUID recalledEntityId = entity.getUniqueId();
         activePets.remove(owner);
         activeTypes.remove(owner);
+        animationStates.remove(recalledEntityId);
         data.set(owner + ".world", null);
         data.set(owner + ".chunk-x", null);
         data.set(owner + ".chunk-z", null);
@@ -362,9 +364,12 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
     public void onPetDeath(EntityDeathEvent event) {
         String ownerText = event.getEntity().getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
         if (ownerText == null) return;
+        event.getDrops().clear();
+        event.setDroppedExp(0);
         try {
             UUID owner = UUID.fromString(ownerText);
             if (event.getEntity().getUniqueId().equals(activePets.get(owner))) {
+                animationStates.remove(event.getEntity().getUniqueId());
                 activePets.remove(owner);
                 activeTypes.remove(owner);
                 data.set(owner + ".world", null);
