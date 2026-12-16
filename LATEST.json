@@ -53,6 +53,12 @@
       "size_bytes": 26535
     },
     {
+      "path": "artifacts/WinterFarming-Produce-Boxes-1.0.0.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFarming-Produce-Boxes-1.0.0.zip",
+      "sha256": "b1207d1b43e039157ec6e6d4b4f29325e7c6f0c7de64a8ad1abbfffe9d036235",
+      "size_bytes": 2241
+    },
+    {
       "path": "artifacts/WinterFishing-1.3.0-Original-Art-Full.zip",
       "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterFishing-1.3.0-Original-Art-Full.zip",
       "sha256": "62dd0465d02bcd0433a99fad5eea90d907c72cd50c032f81529982ae9cb9ca97",

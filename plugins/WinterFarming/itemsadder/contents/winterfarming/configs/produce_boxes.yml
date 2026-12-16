@@ -1,0 +1,37 @@
+info:
+  namespace: winterfarming
+items:
+  potato_box:
+    name: "감자 박스"
+    material: paper
+    graphics:
+      texture: item/potato_box
+  carrot_box:
+    name: "당근 박스"
+    material: paper
+    graphics:
+      texture: item/carrot_box
+recipes:
+  crafting_table:
+    potato_box:
+      enabled: true
+      pattern:
+        - PPP
+        - PPP
+        - PPP
+      ingredients:
+        P: POTATO
+      result:
+        item: winterfarming:potato_box
+        amount: 1
+    carrot_box:
+      enabled: true
+      pattern:
+        - CCC
+        - CCC
+        - CCC
+      ingredients:
+        C: CARROT
+      result:
+        item: winterfarming:carrot_box
+        amount: 1
