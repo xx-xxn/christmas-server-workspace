@@ -40,6 +40,11 @@ jobs:
           </settings>
           EOF
 
+      - name: Validate Python export tools
+        run: |
+          python -m py_compile plugins/ChristmasPets/tools/validate_itemsadder_export.py
+          python -m py_compile plugins/ChristmasPets/tools/validate_blockbench_sources.py
+
       - name: Build plugin
         run: mvn -B -U -f plugins/ChristmasPets/pom.xml clean verify
 
