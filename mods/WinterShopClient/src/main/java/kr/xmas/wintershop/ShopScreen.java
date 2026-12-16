@@ -91,13 +91,24 @@ final class ShopScreen extends Screen {
         boolean dual = product.buy() > 0 && product.sell() > 0;
         int right = x + 185;
         if (product.buy() > 0) {
-            action(graphics, right - (dual ? 123 : 76), y + 22, dual ? 59 : 76, 25, "구매",
-                    won(product.buy()), BUY, true, 2, product.slot());
+            priceAction(graphics, right - (dual ? 123 : 76), y, dual ? 59 : 76, "구매",
+                    product.buy(), product.buyBase(), BUY, true, 2, product.slot());
         }
         if (product.sell() > 0) {
-            action(graphics, right - (dual ? 59 : 76), y + 22, dual ? 59 : 76, 25, "판매",
-                    won(product.sell()), SELL, product.held() > 0, 6, product.slot());
+            priceAction(graphics, right - (dual ? 59 : 76), y, dual ? 59 : 76, "판매",
+                    product.sell(), product.sellBase(), SELL, product.held() > 0, 6, product.slot());
         }
+    }
+
+    private void priceAction(GuiGraphics graphics, int x, int y, int width, String label,
+                             long price, long base, int accent, boolean enabled, int action, int slot) {
+        if (base <= 0) {
+            action(graphics, x, y + 22, width, 25, label, won(price), accent, enabled, action, slot);
+            return;
+        }
+        action(graphics, x, y + 18, width, 33, label, won(price), accent, enabled, action, slot);
+        String baseLine = font.plainSubstrByWidth("기준가 " + won(base), width - 5);
+        center(graphics, baseLine, x + width / 2, y + 42, MUTED);
     }
 
     private void purchase(GuiGraphics graphics, Product product) {
@@ -113,6 +124,10 @@ final class ShopScreen extends Screen {
         long total = view.quote();
         boolean overflow = total <= 0;
         center(graphics, overflow ? "금액 한도 초과" : "총액 " + won(total), WIDTH / 2, 187, BUY);
+        if (product.buyBase() > 0) {
+            center(graphics, "개당 현재가 " + won(product.buy()) + " · 기준가 " + won(product.buyBase()),
+                    WIDTH / 2, 200, MUTED);
+        }
         action(graphics, 106, 213, 95, 25, "상품 목록", "", FROST, true, 5, 0);
         action(graphics, 219, 213, 95, 25, "구매 확정", "", BUY,
                 !overflow && total <= view.balance(), 4, product.slot());

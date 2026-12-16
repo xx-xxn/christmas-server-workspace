@@ -53,6 +53,12 @@ final class ShopMenu implements Listener, PluginMessageListener {
 
     private record Product(Offer offer, ItemStack sample, long held, long buy, long sell) {
         long price(boolean selling) { return selling ? sell : buy; }
+
+        long changedBase(boolean selling) {
+            if (LandDeeds.ID.equals(offer.item())) return 0;
+            long base = selling ? offer.sell() : offer.buy();
+            return price(selling) > 0 && base != price(selling) ? base : 0;
+        }
     }
     private record Screen(UUID player, UUID npc, Shop shop, int page, int quantity, long quote) {}
     private record ClientScreen(Screen screen, UUID token, List<Product> cards, Product selected, int lastPage) {}
@@ -150,6 +156,10 @@ final class ShopMenu implements Listener, PluginMessageListener {
             body.add(DialogBody.item(product.sample()).build());
             body.add(DialogBody.plainMessage(Component.text(ShopTitle.name(product.offer(), product.sample()) + " · " + quantity + "개")));
             body.add(DialogBody.plainMessage(Component.text("총액 " + (quote < 0 ? "금액 한도 초과" : ShopTitle.won(quote)), ShopTitle.GREEN)));
+            if (product.changedBase(false) > 0) {
+                body.add(DialogBody.plainMessage(Component.text("개당 현재가 " + ShopTitle.won(product.buy())
+                        + " · 기준가 " + ShopTitle.won(product.changedBase(false)))));
+            }
             for (int delta : new int[]{-10, -1, 10, 1}) {
                 int next = Math.clamp(quantity + delta, 1, MAX_QUANTITY);
                 buttons.add(button((delta > 0 ? "+" : "") + delta + "개", screen,
@@ -194,6 +204,11 @@ final class ShopMenu implements Listener, PluginMessageListener {
                 if (stack.length > 3000) stack = new ItemStack(product.sample().getType()).serializeAsBytes();
                 out.writeShort(stack.length);
                 out.write(stack);
+            }
+            // Older clients stop reading after the item stacks.
+            for (Product product : visible) {
+                out.writeLong(product.changedBase(false));
+                out.writeLong(product.changedBase(true));
             }
         } catch (IOException | RuntimeException error) {
             plugin.getLogger().log(java.util.logging.Level.WARNING, "상점 화면 데이터를 만들지 못했습니다.", error);
@@ -265,6 +280,13 @@ final class ShopMenu implements Listener, PluginMessageListener {
                 .append(Component.newline()).append(Component.text("보유 " + product.held() + "개"))
                 .append(Component.newline()).append(Component.text("개당 " + price))
                 .hoverEvent(product.sample().asHoverEvent());
+        long base = product.changedBase(selling);
+        if (base > 0) {
+            Component baseLine = Component.text("기준가 " + ShopTitle.won(base), NamedTextColor.GRAY);
+            label = ShopTitle.card(name, product.sample().getType(), selling, available, price, false)
+                    .append(Component.newline()).append(baseLine);
+            tooltip = tooltip.append(Component.newline()).append(baseLine);
+        }
         return ActionButton.create(label, tooltip, CARD_WIDTH, available ? action(screen, player -> {
             if (selling) trade(player, screen, product, true);
             else show(player, screen.npc(), screen.page(), offer, 1);

@@ -1,11 +1,11 @@
-# Christmas Client 1.0.1
+# Christmas Client 1.0.2
 
 Minecraft Java 1.21.11 / Fabric Loader 0.20.1 / Java 21 접속팩입니다.
-사용자가 제공한 최적화 모드 17개를 유지하고 WinterShopClient 1.2.0과 WinterBoardClient 1.0.1을 추가했습니다.
+사용자가 제공한 최적화 모드 17개를 유지하고 WinterShopClient 1.2.1과 WinterBoardClient 1.0.1을 추가했습니다.
 
 ## 설치
 
-artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack을 다운로드하고 Modrinth App에서 가져오기로 설치하세요.
+artifacts/Christmas-Client-1.0.2-MC1.21.11.mrpack을 다운로드하고 Modrinth App에서 가져오기로 설치하세요.
 이 파일은 서버 plugins에 넣는 파일이 아닙니다. 참가자 각자의 클라이언트에 설치합니다.
 외부 모드 17개는 설치할 때 Modrinth CDN에서 내려받고, 자체 제작 클라이언트 2개는 팩 overrides/mods에 포함합니다.
 총 최상위 모드 JAR는 19개입니다. 내부 모듈 수는 게임의 모드 목록에서 더 크게 표시될 수 있습니다.

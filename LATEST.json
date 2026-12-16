@@ -5,10 +5,10 @@
   "new_work_target_minecraft": "26.3",
   "artifacts": [
     {
-      "path": "artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/Christmas-Client-1.0.1-MC1.21.11.mrpack",
-      "sha256": "dfe6c7d721306c172a7d5600c2c6cc407d2978a06de85575c6bfcbc27e4f40f7",
-      "size_bytes": 38176
+      "path": "artifacts/Christmas-Client-1.0.2-MC1.21.11.mrpack",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/Christmas-Client-1.0.2-MC1.21.11.mrpack",
+      "sha256": "6f2ab70cecbed6b6ce109cab0f8d0e581fe0b9b18750d9a39b399692f50fa5f4",
+      "size_bytes": 38792
     },
     {
       "path": "artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
@@ -107,22 +107,22 @@
       "size_bytes": 163526
     },
     {
-      "path": "artifacts/WinterNPC-1.4.4.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.4.jar",
-      "sha256": "94eaa8e7762b98024f12c4393eca33d98521434b263dc8103ede4c230e321133",
-      "size_bytes": 171614
+      "path": "artifacts/WinterNPC-1.4.5.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.5.jar",
+      "sha256": "c1b46db65d2c4525bfaa76ac4317e405504a77bef522c02ee9e98450bc8230d4",
+      "size_bytes": 172029
     },
     {
-      "path": "artifacts/WinterShop-Client-1.2.0.mrpack",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShop-Client-1.2.0.mrpack",
-      "sha256": "603907b0aec612f180802882c9341a8e7bdd06f5ee69ba6e0641ea811bae347f",
-      "size_bytes": 15752
+      "path": "artifacts/WinterShop-Client-1.2.1.mrpack",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShop-Client-1.2.1.mrpack",
+      "sha256": "77d23c2108d1584cb896734919a8ec6b9bbfaa57045cfffa52b80e81152affa9",
+      "size_bytes": 16366
     },
     {
-      "path": "artifacts/WinterShopClient-1.2.0.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShopClient-1.2.0.jar",
-      "sha256": "280a8c3b237d86dc80e140f8ec690040352837f174b596c80da30b1ced3fa29d",
-      "size_bytes": 16207
+      "path": "artifacts/WinterShopClient-1.2.1.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShopClient-1.2.1.jar",
+      "sha256": "11e2a3336db86e7eba773e634d0770143e08e0fb8d03fdf782d242c5a062d678",
+      "size_bytes": 16821
     },
     {
       "path": "artifacts/WinterSpawn-New-Village-10x10.schem",

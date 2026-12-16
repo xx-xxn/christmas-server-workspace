@@ -22,7 +22,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public final class WinterShopClient implements ClientModInitializer {
-    record Product(int slot, String name, long buy, long sell, long held, ItemStack stack) {}
+    record Product(int slot, String name, long buy, long sell, long held, ItemStack stack, long buyBase, long sellBase) {}
     record View(UUID token, int page, int pages, long balance, String title,
                 int selected, int quantity, long quote, List<Product> products) {}
 
@@ -98,7 +98,14 @@ public final class WinterShopClient implements ClientModInitializer {
             } catch (IOException | RuntimeException exception) {
                 stack = ItemStack.EMPTY;
             }
-            products.add(new Product(slot, name, buy, sell, held, stack));
+            products.add(new Product(slot, name, buy, sell, held, stack, 0, 0));
+        }
+        if (in.available() >= count * 2 * Long.BYTES) {
+            for (int index = 0; index < count; index++) {
+                Product product = products.get(index);
+                products.set(index, new Product(product.slot(), product.name(), product.buy(), product.sell(),
+                        product.held(), product.stack(), in.readLong(), in.readLong()));
+            }
         }
         return new View(token, page, pages, balance, title, selected, quantity, quote, List.copyOf(products));
     }
