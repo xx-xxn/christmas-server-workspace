@@ -55,3 +55,9 @@ mvn -f plugins/ChristmasPets/pom.xml package
 - 청크 언로드/월드 이동/재접속 복원 로직 보강
 - Maven 컴파일 및 Paper 1.21.11 + ItemsAdder 4.0.18 격리 테스트
 - 테스트 통과 후 1.0.0 JAR 및 설치 ZIP 생성
+
+## 0.1.1 model rig repair
+
+A corrected Blockbench source package was prepared as `ChristmasPets_Rigged_Blockbench_v2.zip` in the working session. It repairs the v1 outliner: animation bone UUIDs now resolve to actual bone groups, and every cube is present exactly once in the outliner. Geometry, face UV data and embedded texture sources were preserved in the JSON comparison.
+
+This source ZIP is not yet committed as a binary asset in this repository. The ItemsAdder Entity Model conversion/export still requires desktop Blockbench and the official ItemsAdder extension. See the package README for the conversion steps and limitations. Do not treat it as an exported resource pack.
