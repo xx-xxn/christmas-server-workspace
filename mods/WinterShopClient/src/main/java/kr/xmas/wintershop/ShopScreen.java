@@ -89,26 +89,36 @@ final class ShopScreen extends Screen {
         center(graphics, "보유 " + product.held() + "개", x + 29, y + 38, PAPER);
         line(graphics, product.name(), x + 59, y + 8, PAPER, 128);
         boolean dual = product.buy() > 0 && product.sell() > 0;
+        boolean showBase = product.buyBase() > 0 || product.sellBase() > 0;
+        int buttonY = y + (dual && showBase ? 28 : 22);
+        int buttonHeight = dual && showBase ? 24 : 25;
         int right = x + 185;
+        if (showBase) {
+            String base = product.buyBase() > 0 ? (dual ? "구매 기준가 " : "기준가 ") + won(product.buyBase()) : "";
+            if (product.sellBase() > 0) {
+                String sellBase = (dual ? "판매 기준가 " : "기준가 ") + won(product.sellBase());
+                base = base.isEmpty() ? sellBase : base + " · " + sellBase;
+            }
+            basePrice(graphics, base, x + 59, y + (dual ? 19 : 38), dual ? 126 : 46);
+        }
         if (product.buy() > 0) {
-            priceAction(graphics, right - (dual ? 123 : 76), y, dual ? 59 : 76, "구매",
-                    product.buy(), product.buyBase(), BUY, true, 2, product.slot());
+            action(graphics, right - (dual ? 123 : 76), buttonY, dual ? 59 : 76, buttonHeight, "구매",
+                    won(product.buy()), BUY, true, 2, product.slot());
         }
         if (product.sell() > 0) {
-            priceAction(graphics, right - (dual ? 59 : 76), y, dual ? 59 : 76, "판매",
-                    product.sell(), product.sellBase(), SELL, product.held() > 0, 6, product.slot());
+            action(graphics, right - (dual ? 59 : 76), buttonY, dual ? 59 : 76, buttonHeight, "판매",
+                    won(product.sell()), SELL, product.held() > 0, 6, product.slot());
         }
     }
 
-    private void priceAction(GuiGraphics graphics, int x, int y, int width, String label,
-                             long price, long base, int accent, boolean enabled, int action, int slot) {
-        if (base <= 0) {
-            action(graphics, x, y + 22, width, 25, label, won(price), accent, enabled, action, slot);
-            return;
-        }
-        action(graphics, x, y + 18, width, 33, label, won(price), accent, enabled, action, slot);
-        String baseLine = font.plainSubstrByWidth("기준가 " + won(base), width - 5);
-        center(graphics, baseLine, x + width / 2, y + 42, MUTED);
+    private void basePrice(GuiGraphics graphics, String text, int x, int y, int availableWidth) {
+        float fit = Math.min(1f, (float) availableWidth / font.width(text));
+        var pose = graphics.pose();
+        pose.pushMatrix();
+        pose.translate(x, y);
+        pose.scale(fit);
+        graphics.drawString(font, text, 0, 0, MUTED, false);
+        pose.popMatrix();
     }
 
     private void purchase(GuiGraphics graphics, Product product) {

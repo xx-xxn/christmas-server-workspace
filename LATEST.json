@@ -5,10 +5,10 @@
   "new_work_target_minecraft": "26.3",
   "artifacts": [
     {
-      "path": "artifacts/Christmas-Client-1.0.2-MC1.21.11.mrpack",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/Christmas-Client-1.0.2-MC1.21.11.mrpack",
-      "sha256": "6f2ab70cecbed6b6ce109cab0f8d0e581fe0b9b18750d9a39b399692f50fa5f4",
-      "size_bytes": 38792
+      "path": "artifacts/Christmas-Client-1.0.3-MC1.21.11.mrpack",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/Christmas-Client-1.0.3-MC1.21.11.mrpack",
+      "sha256": "c955a97789f97cd72054cc5bf784f1aac2cbf414410dad7178aae041b8949821",
+      "size_bytes": 39039
     },
     {
       "path": "artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
@@ -119,16 +119,16 @@
       "size_bytes": 172029
     },
     {
-      "path": "artifacts/WinterShop-Client-1.2.1.mrpack",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShop-Client-1.2.1.mrpack",
-      "sha256": "77d23c2108d1584cb896734919a8ec6b9bbfaa57045cfffa52b80e81152affa9",
-      "size_bytes": 16366
+      "path": "artifacts/WinterShop-Client-1.2.2.mrpack",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShop-Client-1.2.2.mrpack",
+      "sha256": "791a16e47fe9c952ed702533c338daa1d5150dc06a13ea509e5525708d7efeb4",
+      "size_bytes": 16614
     },
     {
-      "path": "artifacts/WinterShopClient-1.2.1.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShopClient-1.2.1.jar",
-      "sha256": "11e2a3336db86e7eba773e634d0770143e08e0fb8d03fdf782d242c5a062d678",
-      "size_bytes": 16821
+      "path": "artifacts/WinterShopClient-1.2.2.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterShopClient-1.2.2.jar",
+      "sha256": "b03514770fed1c928a05149f05e8fc8548cfb24eabb6ff382b153251632eb791",
+      "size_bytes": 17066
     },
     {
       "path": "artifacts/WinterSpawn-New-Village-10x10.schem",
