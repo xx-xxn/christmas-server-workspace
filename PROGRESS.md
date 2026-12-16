@@ -47,3 +47,10 @@
 
 - Re-opened and audited the exact five v2 Blockbench source projects from the conversion kit: all remain `free` format; each has one embedded texture and idle/walk/special clips. Verified all animation animator UUID references resolve to existing outliner groups. Added a dated source audit report at `plugins/ChristmasPets/blockbench/MODEL_AUDIT_2026-12-16.md`.
 - Reconfirmed the feature branch contains no `.iaentitymodel` files and no ItemsAdder entity resourcepack model folders for the five pets. Therefore official extension conversion, ItemsAdder Export, `/iazip`, and runtime visual tests remain blocked/not completed.
+
+- Latest plugin source fix: the spawned LivingEntity now sets invulnerability from `settings.protect-from-damage` instead of always forcing invulnerability, so the config switch and damage event listener agree.
+- CI run #24 completed successfully on Java 21. Python syntax checks for both export validator scripts passed; Maven clean verify passed; JAR inspection passed (no bundled ItemsAdder API shims); artifact `ChristmasPets-development` uploaded.
+- Downloaded and inspected build #24 artifact: JAR contains the main plugin class, plugin.yml and config.yml; ItemsAdder API shim classes are absent. SHA-256: `c9b90a1f9ccf30e9c94fad0ab6b4e7154e9d47c2f6cdda29a7f859ab15c78878`.
+- Prepared local development package `ChristmasPets_0.2.2_Build24_Development_Package.zip` with the exact build #24 JAR, five original editable .bbmodel files and ItemsAdder YAML draft.
+- Official extension 1.3.5 source was inspected to confirm export destinations: `resourcepack/assets/<namespace>/models/entity/<projectName>/`, with animation `.metadata` in that folder. Updated validator to check these exact artifacts.
+- Remaining blocker is unchanged: no official .iaentitymodel projects/exported JSON/metadata exist yet; no /iazip pack or in-game validation can be honestly reported. Blockbench Desktop conversion remains a manual GUI gate.
