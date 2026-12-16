@@ -49,6 +49,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
     private NamespacedKey entityKey;
     private final Set<UUID> travelling = new java.util.HashSet<>();
     private ShopMenu shopMenu;
+    private RepairMenu repairMenu;
     private ShopMarket market;
 
     @Override
@@ -68,6 +69,10 @@ public final class WinterNPC extends JavaPlugin implements Listener {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
                 event -> commands.register(event.registrar()));
         getServer().getPluginManager().registerEvents(this, this);
+        if (getServer().getPluginManager().isPluginEnabled("WinterEconomy")) {
+            repairMenu = new RepairMenu(this, store);
+            getServer().getPluginManager().registerEvents(repairMenu, this);
+        }
         LandDeeds deeds = null;
         if (getServer().getPluginManager().isPluginEnabled("WorldGuard")
                 && getServer().getPluginManager().isPluginEnabled("ItemsAdder")) {
@@ -306,6 +311,13 @@ public final class WinterNPC extends JavaPlugin implements Listener {
                                 ? "야생 월드로 이동했습니다." : "야생 월드로 이동하지 못했습니다.");
                     }));
             return;
+        }
+        if (repairMenu != null) {
+            if (npc.actions().contains(NpcStore.Action.REPAIR)) {
+                repairMenu.open(event.getPlayer(), npc);
+                return;
+            }
+            repairMenu.clear(event.getPlayer());
         }
         if (shopMenu != null && shopMenu.open(event.getPlayer(), npc)) return;
         event.getPlayer().sendActionBar(Component.text("이 NPC의 기능은 아직 연결되지 않았습니다."));

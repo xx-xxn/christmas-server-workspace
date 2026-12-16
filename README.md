@@ -8,7 +8,7 @@
 | 항목 | 소스 | 최종 설치본 |
 | --- | --- | --- |
 | WinterHousingShare 1.0.0 | [plugins/WinterHousingShare](plugins/WinterHousingShare) | [JAR](artifacts/WinterHousingShare-1.0.0.jar) |
-| WinterNPC 1.4.3 | [plugins/WinterNPC](plugins/WinterNPC) | [다운로드](artifacts/WinterNPC-1.4.3.jar) |
+| WinterNPC 1.4.4 | [plugins/WinterNPC](plugins/WinterNPC) | [다운로드](artifacts/WinterNPC-1.4.4.jar) |
 | WinterEconomy 1.0.2 | [plugins/WinterEconomy](plugins/WinterEconomy) | [다운로드](artifacts/WinterEconomy-1.0.2.jar) |
 | WinterTPA 1.0.1 | [plugins/WinterTPA](plugins/WinterTPA) | [다운로드](artifacts/WinterTPA-1.0.1.jar) |
 | WinterVillage 1.2.2 | [plugins/WinterVillage](plugins/WinterVillage) | [다운로드](artifacts/WinterVillage-1.2.2-Supply-Crate.zip) |

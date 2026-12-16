@@ -5,3 +5,8 @@ housing:
   initial-price: 25000
   # 세 번째부터 적용할 배율
   price-multiplier: 1.5
+
+repair:
+  default-full-price: 320
+  full-prices:
+    'winterfishing:frost_rod': 320

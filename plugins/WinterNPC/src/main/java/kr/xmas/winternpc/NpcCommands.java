@@ -72,7 +72,7 @@ final class NpcCommands {
             for (String field : EDITS) result.add(name + " " + field);
             for (String value : List.of("현재", "정면")) result.add(name + " 위치 " + value);
             for (String value : List.of("켜기", "끄기")) result.add(name + " 바라보기 " + value);
-            for (String value : List.of("이동", "상점", "이동,상점", "없음")) result.add(name + " 기능 " + value);
+            for (String value : List.of("이동", "상점", "수리", "이동,상점", "없음")) result.add(name + " 기능 " + value);
             result.add(name + " 상점 없음");
             result.add(name + " 목적지 없음");
             MultiverseSpawns.names(plugin).forEach(world -> result.add(name + " 목적지 " + world));
@@ -82,7 +82,7 @@ final class NpcCommands {
     }
 
     private int help(CommandSender sender) {
-        sender.sendMessage("/엔피씨 생성 <이름> [기능 이동,상점] [상점 이름] [스킨 닉네임] [바라보기 켜기|끄기] [위치 현재|정면]");
+        sender.sendMessage("/엔피씨 생성 <이름> [기능 이동,상점,수리] [상점 이름] [스킨 닉네임] [바라보기 켜기|끄기] [위치 현재|정면]");
         sender.sendMessage("/엔피씨 목록 | 삭제 <이름> | 수정 <이름> <항목> [값] | 스킨 <이름> <닉네임>");
         return 1;
     }
@@ -261,7 +261,8 @@ final class NpcCommands {
             switch (part.strip()) {
                 case "이동" -> result.add(Action.TRAVEL);
                 case "상점" -> result.add(Action.SHOP);
-                default -> throw new IllegalArgumentException("기능은 이동, 상점, 이동,상점 또는 없음으로 입력하세요.");
+                case "수리" -> result.add(Action.REPAIR);
+                default -> throw new IllegalArgumentException("기능은 이동, 상점, 수리 또는 없음으로 입력하세요. 여러 기능은 쉼표로 구분합니다.");
             }
         }
         return result;

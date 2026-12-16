@@ -21,7 +21,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 final class NpcStore {
     enum Action {
-        TRAVEL("이동"), SHOP("상점");
+        TRAVEL("이동"), SHOP("상점"), REPAIR("수리");
 
         final String label;
 
