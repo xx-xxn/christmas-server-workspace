@@ -172,10 +172,12 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         if (entity instanceof LivingEntity living) {
             living.setInvulnerable(true);
             living.setSilent(true);
-            living.setRemoveWhenFarAway(false);
-            living.setCanPickupItems(false);
         }
-        if (entity instanceof Mob mob) mob.setTarget(null);
+        if (entity instanceof Mob mob) {
+            mob.setTarget(null);
+            mob.setRemoveWhenFarAway(false);
+            mob.setCanPickupItems(false);
+        }
 
         activePets.put(player.getUniqueId(), entity.getUniqueId());
         activeTypes.put(player.getUniqueId(), type);
