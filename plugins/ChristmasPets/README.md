@@ -76,3 +76,14 @@ Settings -> Secrets and variables -> Actions -> New repository secret.
 The ProtocolLib JAR is not needed for compilation because the plugin does not compile against ProtocolLib classes; ItemsAdder declares it as a runtime hard dependency.
 
 After the secret is configured, push to `feature/christmas-pets` or manually run the workflow. The resulting artifact is a development build, not a production release. The official Blockbench ItemsAdder conversion/export and isolated server runtime tests remain separate required gates.
+
+
+## Automated Java 21 build
+
+A GitHub Actions workflow is available at `.github/workflows/christmaspets-build.yml`. It compiles the plugin on GitHub-hosted Ubuntu using Java 21 and uploads a development JAR artifact after a successful build.
+
+The repository contains minimal compile-time shims for the ItemsAdder 4.0.18 API signatures actually inspected from the supplied JAR. The Maven JAR plugin explicitly excludes `dev/lone/itemsadder/api/**`, so these shims must never be bundled. At runtime, the real ItemsAdder plugin supplies these classes; `plugin.yml` declares ItemsAdder as a hard dependency. The workflow also verifies that no shim classes entered the output JAR.
+
+This avoids committing or storing the licensed ItemsAdder binary in GitHub. ProtocolLib is an ItemsAdder runtime dependency and is not referenced directly by ChristmasPets source.
+
+After a successful workflow run, download the `ChristmasPets-development` artifact from the Actions run. This remains a development build until the official Blockbench ItemsAdder conversion/export and isolated Paper runtime tests pass.
