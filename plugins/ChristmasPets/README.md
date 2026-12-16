@@ -61,3 +61,18 @@ Paper API is resolved from the PaperMC Maven repository. ItemsAdder is a provide
 - Resource pack generation and in-game rendering: not verified.
 
 Do not install this development build on the production server. Do not label this as a release until Maven build, ItemsAdder export, and isolated Paper runtime tests pass.
+
+## Automated Java 21 build
+
+A GitHub Actions workflow is available at `.github/workflows/christmaspets-build.yml`.
+It compiles the plugin on GitHub-hosted Ubuntu using Java 21 and uploads a development JAR artifact when successful.
+
+Because ItemsAdder is a licensed/private JAR and must not be committed to the repository, the workflow expects a repository Actions secret:
+- Name: `ITEMSADDER_JAR_BASE64`
+- Value: Base64 encoding of the licensed ItemsAdder 4.0.18 JAR.
+
+The secret must be added by a repository administrator in GitHub:
+Settings -> Secrets and variables -> Actions -> New repository secret.
+The ProtocolLib JAR is not needed for compilation because the plugin does not compile against ProtocolLib classes; ItemsAdder declares it as a runtime hard dependency.
+
+After the secret is configured, push to `feature/christmas-pets` or manually run the workflow. The resulting artifact is a development build, not a production release. The official Blockbench ItemsAdder conversion/export and isolated server runtime tests remain separate required gates.
