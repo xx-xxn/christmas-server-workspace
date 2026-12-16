@@ -13,6 +13,5 @@
   <dependencies>
     <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.21.11-R0.1-SNAPSHOT</version><scope>provided</scope></dependency>
     <dependency><groupId>dev.lone</groupId><artifactId>itemsadder</artifactId><version>4.0.18</version><scope>provided</scope></dependency>
-    <dependency><groupId>com.comphenix.protocol</groupId><artifactId>ProtocolLib</artifactId><version>5.4.0</version><scope>provided</scope></dependency>
   </dependencies>
 </project>
