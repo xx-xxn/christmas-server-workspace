@@ -5,7 +5,6 @@ import dev.lone.itemsadder.api.Events.ItemsAdderLoadDataEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -140,9 +139,10 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         UUID entityId = activePets.get(owner);
         if (entityId == null) return null;
         Entity entity = Bukkit.getEntity(entityId);
-        if (entity == null || !entity.isValid()) return null;
-        String taggedOwner = entity.getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
-        if (owner.toString().equals(taggedOwner)) return entity;
+        if (entity != null && entity.isValid()) {
+            String taggedOwner = entity.getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
+            if (owner.toString().equals(taggedOwner)) return entity;
+        }
 
         // Recover an active pet after its entity chunk was unloaded or the server restarted.
         String worldName = data.getString(owner + ".world");
