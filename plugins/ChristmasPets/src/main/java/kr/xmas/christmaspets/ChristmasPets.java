@@ -340,7 +340,10 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         CustomEntity custom = CustomEntity.byAlreadySpawned(entity);
         if (custom != null && type != null) {
             String animation = getConfig().getString("pets." + type + ".special-animation", "special");
-            if (custom.hasAnimation(animation)) custom.playAnimation(animation);
+            if (custom.hasAnimation(animation)) {
+                custom.playAnimation(animation);
+                animationStates.put(entity.getUniqueId(), animation);
+            }
         }
     }
 
