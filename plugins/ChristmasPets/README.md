@@ -87,3 +87,8 @@ The repository contains minimal compile-time shims for the ItemsAdder 4.0.18 API
 This avoids committing or storing the licensed ItemsAdder binary in GitHub. ProtocolLib is an ItemsAdder runtime dependency and is not referenced directly by ChristmasPets source.
 
 After a successful workflow run, download the `ChristmasPets-development` artifact from the Actions run. This remains a development build until the official Blockbench ItemsAdder conversion/export and isolated Paper runtime tests pass.
+
+## 0.2.2 source follow-up
+- The owner-triggered special animation now updates the per-entity animation state cache. This prevents the follow loop from immediately treating the pet as idle and overriding the special animation on its next tick.
+- CI build 10 completed successfully with Java 21 and the alternate Maven Central mirror. The resulting JAR was inspected: plugin.yml and config.yml are present, the main class is Java 21 bytecode (class version 65), and no ItemsAdder API shim classes are bundled.
+- This CI artifact is a development JAR only. It does not contain ItemsAdder entity model exports or a generated resource pack. Paper runtime behavior and client-side animation rendering remain untested.
