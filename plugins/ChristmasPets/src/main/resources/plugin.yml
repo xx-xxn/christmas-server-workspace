@@ -1,0 +1,14 @@
+name: ChristmasPets
+version: 0.1.0-SNAPSHOT
+main: kr.xmas.christmaspets.ChristmasPets
+api-version: '1.21.11'
+depend: [ItemsAdder]
+commands:
+  christmaspet:
+    description: 크리스마스 펫 관리
+    usage: /펫 <목록|소환|회수|지급>
+    aliases: [펫]
+permissions:
+  christmaspets.admin:
+    description: 펫 지급 및 관리
+    default: op
