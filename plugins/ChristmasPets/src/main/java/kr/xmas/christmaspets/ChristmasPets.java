@@ -201,7 +201,8 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         entity.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
         entity.getPersistentDataContainer().set(typeKey, PersistentDataType.STRING, type);
         if (entity instanceof LivingEntity living) {
-            living.setInvulnerable(true);
+            // Respect the same damage-protection switch used by the event listener.
+            living.setInvulnerable(getConfig().getBoolean("settings.protect-from-damage", true));
             living.setSilent(true);
         }
         if (entity instanceof Mob mob) {
