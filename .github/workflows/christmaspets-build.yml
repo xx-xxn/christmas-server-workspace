@@ -25,26 +25,18 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Restore licensed ItemsAdder API JAR
-        env:
-          ITEMSADDER_JAR_BASE64: ${{ secrets.ITEMSADDER_JAR_BASE64 }}
-        run: |
-          if [ -z "$ITEMSADDER_JAR_BASE64" ]; then
-            echo "::error::Repository secret ITEMSADDER_JAR_BASE64 is not configured."
-            exit 1
-          fi
-          mkdir -p "$RUNNER_TEMP/christmaspets"
-          printf '%s' "$ITEMSADDER_JAR_BASE64" | base64 --decode > "$RUNNER_TEMP/christmaspets/ItemsAdder-4.0.18.jar"
-          test -s "$RUNNER_TEMP/christmaspets/ItemsAdder-4.0.18.jar"
-
-      - name: Install ItemsAdder into Maven local repository
-        run: |
-          mvn -B org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file \
-            -Dfile="$RUNNER_TEMP/christmaspets/ItemsAdder-4.0.18.jar" \
-            -DgroupId=dev.lone -DartifactId=itemsadder -Dversion=4.0.18 -Dpackaging=jar
-
       - name: Build plugin
         run: mvn -B -f plugins/ChristmasPets/pom.xml clean verify
+
+      - name: Verify ItemsAdder shims are not packaged
+        run: |
+          JAR=$(find plugins/ChristmasPets/target -maxdepth 1 -name 'ChristmasPets-*.jar' ! -name '*-sources.jar' | head -n 1)
+          test -n "$JAR"
+          if jar tf "$JAR" | grep -q '^dev/lone/itemsadder/api/'; then
+            echo "::error::Compile-time API shim classes must not be packaged."
+            exit 1
+          fi
+          echo "Verified: plugin JAR does not bundle ItemsAdder API shim classes."
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
