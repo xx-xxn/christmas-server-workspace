@@ -49,10 +49,10 @@ def main() -> int:
         print("FAIL: no entity YAML found below configs/entities")
         return 1
 
-    yaml_text = "\\n".join(p.read_text(encoding="utf-8") for p in yaml_files)
+    yaml_text = "\n".join(p.read_text(encoding="utf-8") for p in yaml_files)
     missing_ids = sorted(
         name for name in EXPECTED
-        if not re.search(rf"^  {re.escape(name)}:\\s*$", yaml_text, re.M)
+        if not re.search(rf"^  {re.escape(name)}:\s*$", yaml_text, re.M)
     )
     if missing_ids:
         print("FAIL: entity IDs missing from YAML: " + ", ".join(missing_ids))
