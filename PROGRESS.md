@@ -27,3 +27,4 @@
 - WinterIdentity 1.0.1 — 보급 상자 설정 수량 + 귀환권 기본 5장 일괄 지급 추가. 기존 수령 기록 유지. 격리 서버에서 중복 방지·공간 부족·부분 지급·저장 실패 롤백 검증 통과. 실 ItemsAdder 인게임 확인 대기.
 
 - WinterHousingShare 1.0.0 — 소유자의 /집터 초대·추방·멤버 추가. 영문·한글 UUID 연동 및 OP 불필요. 도메인 단위·격리 Paper/WorldGuard 디스크 재로드 검증 통과. 운영 인게임 건축 권한 검증 대기.
+- ChristmasPets 0.1.0-SNAPSHOT — Paper 1.21.11 / Java 21 / ItemsAdder 4.0.18 기반 독립 플러그인 골격과 소유권·소환·회수·추종 로직 초안 추가. ItemsAdder 엔티티 모델은 원본 5개 BBModel이 아직 리깅·애니메이션 전이라 미등록 상태. Maven 컴파일·격리 서버·인게임 검증 전이며 배포 금지. feature/christmas-pets 브랜치에서 계속 작업.
