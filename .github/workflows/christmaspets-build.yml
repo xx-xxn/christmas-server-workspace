@@ -25,8 +25,23 @@ jobs:
           java-version: "21"
           cache: maven
 
+      - name: Configure Maven Central mirror
+        run: |
+          mkdir -p "$HOME/.m2"
+          cat > "$HOME/.m2/settings.xml" <<'EOF'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+            <mirrors>
+              <mirror>
+                <id>aliyun-central</id>
+                <mirrorOf>central</mirrorOf>
+                <url>https://maven.aliyun.com/repository/central</url>
+              </mirror>
+            </mirrors>
+          </settings>
+          EOF
+
       - name: Build plugin
-        run: mvn -B -f plugins/ChristmasPets/pom.xml clean verify
+        run: mvn -B -U -f plugins/ChristmasPets/pom.xml clean verify
 
       - name: Verify ItemsAdder shims are not packaged
         run: |
