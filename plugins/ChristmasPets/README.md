@@ -61,3 +61,13 @@ mvn -f plugins/ChristmasPets/pom.xml package
 A corrected Blockbench source package was prepared as `ChristmasPets_Rigged_Blockbench_v2.zip` in the working session. It repairs the v1 outliner: animation bone UUIDs now resolve to actual bone groups, and every cube is present exactly once in the outliner. Geometry, face UV data and embedded texture sources were preserved in the JSON comparison.
 
 This source ZIP is not yet committed as a binary asset in this repository. The ItemsAdder Entity Model conversion/export still requires desktop Blockbench and the official ItemsAdder extension. See the package README for the conversion steps and limitations. Do not treat it as an exported resource pack.
+
+
+## 0.2.0 development hardening
+
+- Active pet world/chunk coordinates are now persisted alongside entity UUIDs.
+- If Bukkit cannot resolve an active entity UUID because its chunk is unloaded, the plugin loads the recorded chunk and searches for the entity carrying the matching owner PDC tag. This avoids immediately allowing a duplicate pet after restart.
+- The current entity chunk is updated when it crosses chunk boundaries; persistence is performed only when the stored world/chunk changes.
+- Cross-world follow teleports now calculate a safe destination Y from the destination world's surface.
+- Added a one-tick ItemsAdder registry fallback in case the ItemsAdder load event fired before this plugin registered its listener.
+- These changes are source-level improvements only. Maven compilation and live Paper/ItemsAdder tests are still pending.
