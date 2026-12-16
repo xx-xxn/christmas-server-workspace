@@ -11,10 +11,10 @@
       "size_bytes": 39039
     },
     {
-      "path": "artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip",
-      "sha256": "f4be37ceaca3f545d3c2cffcc0d700ebe20396bd8cb8a9abb4db813a983bb050",
-      "size_bytes": 11630839
+      "path": "artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11-Produce-Boxes.zip",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11-Produce-Boxes.zip",
+      "sha256": "8b34ba3e0ef53864c746b3a93f37a76227d035d1b98008a101799ac59e82e2ce",
+      "size_bytes": 11647133
     },
     {
       "path": "artifacts/WinterBoard-1.1.0.jar",

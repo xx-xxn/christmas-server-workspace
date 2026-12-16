@@ -20,3 +20,5 @@
 /상점 수정 winterfarming:potato_box 판매 36
 /상점 수정 winterfarming:carrot_box 판매 36
 ```
+
+서버가 주아체 통합 리소스팩 ZIP을 고정 주소에서 배포하는 경우, [감자·당근 박스를 포함한 통합 리소스팩](../../artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11-Produce-Boxes.zip)으로 배포본을 교체하세요. 이 ZIP은 기존 통합팩의 다른 리소스를 포함합니다. `server.properties`에서 `resource-pack-sha1`을 지정했다면 새 ZIP의 SHA-1도 반영하세요.

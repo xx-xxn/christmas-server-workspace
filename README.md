@@ -20,7 +20,7 @@
 | WinterFishing 1.3.0 Original Art | [plugins/WinterFishing](plugins/WinterFishing) | [다운로드](artifacts/WinterFishing-1.3.0-Original-Art-Full.zip) |
 | WinterBoard 1.1.0 | [plugins/WinterBoard](plugins/WinterBoard) | [다운로드](artifacts/WinterBoard-1.1.0.zip) |
 | WinterShop Client 1.2.2 | [mods/WinterShopClient](mods/WinterShopClient) | [다운로드](artifacts/WinterShop-Client-1.2.2.mrpack) |
-| 주아체 통합 리소스팩 | [resource-packs/WinterJuaFont](resource-packs/WinterJuaFont) | [다운로드](artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11.zip) |
+| 주아체 통합 리소스팩 | [resource-packs/WinterJuaFont](resource-packs/WinterJuaFont) | [다운로드](artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11-Produce-Boxes.zip) |
 
 참가자용 최적화 통합팩은 [Christmas Client 1.0.3](artifacts/Christmas-Client-1.0.3-MC1.21.11.mrpack)입니다. [설치 안내](modpacks/ChristmasClient/README.md)를 참고하세요.
 
