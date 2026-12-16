@@ -53,6 +53,17 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         loadData();
         Bukkit.getPluginManager().registerEvents(this, this);
         itemsAdderReady = false;
+        // ItemsAdder is a hard dependency and may have completed its first load
+        // before this plugin registers its listener. Check the registry once on
+        // the next server tick as a fallback; the load event handles later reloads.
+        Bukkit.getScheduler().runTask(this, () -> {
+            for (String type : validTypes) {
+                if (CustomEntity.isInRegistry(entityId(type))) {
+                    itemsAdderReady = true;
+                    break;
+                }
+            }
+        });
         followTask = Bukkit.getScheduler().runTaskTimer(this, this::tickFollowers, 20L,
                 Math.max(5L, getConfig().getLong("settings.follow-interval-ticks", 10L)));
         getLogger().info("ChristmasPets enabled. ItemsAdder 4.0.18 API integration is active.");
