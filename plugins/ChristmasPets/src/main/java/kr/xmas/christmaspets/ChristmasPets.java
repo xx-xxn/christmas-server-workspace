@@ -253,6 +253,7 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             if (type == null) continue;
             if (!owner.getWorld().equals(entity.getWorld())) {
                 teleportBehind(entity, owner);
+                persistEntityChunk(entry.getKey(), entity);
                 continue;
             }
 
@@ -264,6 +265,7 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
             if (distanceSquared > teleport * teleport) {
                 teleportBehind(entity, owner);
                 if (custom != null) playAnimation(custom, type, "idle");
+                persistEntityChunk(entry.getKey(), entity);
                 continue;
             }
             if (distanceSquared > stop * stop) {
@@ -282,6 +284,21 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
                 if (entity instanceof Mob mob) mob.getPathfinder().stopPathfinding();
                 if (custom != null) playAnimation(custom, type, "idle");
             }
+            persistEntityChunk(entry.getKey(), entity);
+        }
+    }
+
+    private void persistEntityChunk(UUID owner, Entity entity) {
+        String worldName = entity.getWorld().getName();
+        int chunkX = entity.getLocation().getChunk().getX();
+        int chunkZ = entity.getLocation().getChunk().getZ();
+        if (!Objects.equals(data.getString(owner + ".world"), worldName)
+                || data.getInt(owner + ".chunk-x") != chunkX
+                || data.getInt(owner + ".chunk-z") != chunkZ) {
+            data.set(owner + ".world", worldName);
+            data.set(owner + ".chunk-x", chunkX);
+            data.set(owner + ".chunk-z", chunkZ);
+            saveData();
         }
     }
 
@@ -290,8 +307,9 @@ public final class ChristmasPets extends JavaPlugin implements Listener {
         double back = getConfig().getDouble("settings.teleport-behind-distance", 1.5);
         destination.subtract(owner.getLocation().getDirection().normalize().multiply(back));
         destination.setPitch(0);
-        if (destination.getWorld() != null && destination.getWorld().equals(entity.getWorld())) {
-            destination.setY(Math.max(destination.getWorld().getMinHeight(), destination.getWorld().getHighestBlockYAt(destination) + 1));
+        if (destination.getWorld() != null) {
+            int safeY = destination.getWorld().getHighestBlockYAt(destination) + 1;
+            destination.setY(Math.max(destination.getWorld().getMinHeight(), safeY));
         }
         CustomEntity custom = CustomEntity.byAlreadySpawned(entity);
         if (custom != null) custom.teleport(destination);
