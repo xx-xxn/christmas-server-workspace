@@ -98,3 +98,12 @@ After a successful workflow run, download the `ChristmasPets-development` artifa
 - The follow loop temporarily suppresses idle/walk animation changes for `settings.special-animation-lock-ms` (default 1800 ms), allowing the authored special clip to play before movement state animation resumes.
 - The lock is cleared when the pet is recalled or dies.
 - This is source behavior; the visual duration and blend must still be verified in the ItemsAdder-exported model in-game.
+
+## ItemsAdder 1.3.5 exporter path verification
+The official extension source was inspected directly:
+- Entity bone JSON files are exported to `resourcepack/assets/<namespace>/models/entity/<projectName>/`.
+- Animation data is written as a `.metadata` file in the same model folder for non-player entity models.
+- The extension synchronizes/creates the entity YAML in the project folder (it searches YAML files recursively there and creates `custom_entity_<projectName>.yml` only when no matching entity entry exists).
+- The namespace folder must be the parent content folder under `ItemsAdder/contents/<namespace>`.
+
+The export validator now checks these actual output paths, including the per-pet `.metadata` file. It no longer assumes the model folder is directly under `resourcepack/models` or that entity YAML must be only under `configs/entities`.
