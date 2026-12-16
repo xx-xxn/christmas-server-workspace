@@ -34,3 +34,7 @@
 - ChristmasPets 추가 보강: 중복 import 정리, 엔티티 UUID 조회 실패 시 저장된 월드/청크를 탐색하는 복구 경로 수정, 회수/사망 시 애니메이션 상태 정리, 사망 시 바닐라 드롭/경험치 제거.
 - Blockbench v2 5종 JSON 정적 검사: 모델별 큐브 11~21개, 그룹 5~7개, idle/walk/special 애니메이션 본 타깃 연결 확인. ItemsAdder 변환 산출물은 아님.
 - 빌드 한계: 실행 환경에 Java 21은 있으나 Maven이 없고 외부 Maven 저장소 DNS/네트워크에 접근할 수 없어 Maven 컴파일 및 Paper 런타임 테스트는 아직 수행 불가. ItemsAdder 공식 Blockbench 변환/Export도 데스크톱 Blockbench가 필요.
+
+- Uploaded binary JAR metadata rechecked directly: ItemsAdder 4.0.18 SHA-256 `324eedae38983722d6f2f3677b269af022906c3e13f018677e3f810b7b23fb98`; plugin.yml declares hard dependency ProtocolLib. ProtocolLib JAR version 5.4.0 SHA-256 `ee2e7ab9b5386f2d103081c4d108e61b1035df2ca692b53d6e2409fb1f5caccf`.
+- Confirmed ItemsAdder CustomEntity API signatures with javap: spawn(String, Location), byAlreadySpawned(Entity), hasAnimation(String), playAnimation(String), teleport(Location), getEntity(). ItemsAdderLoadDataEvent class exists.
+- Build environment check: OpenJDK 21.0.12 present; Maven executable absent; DNS resolution for Maven Central and PaperMC Maven repository fails in this environment. Therefore no Maven compilation or Paper integration test was claimed.
