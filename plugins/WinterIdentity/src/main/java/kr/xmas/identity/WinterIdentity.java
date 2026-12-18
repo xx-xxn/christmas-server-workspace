@@ -25,6 +25,7 @@ import org.bukkit.scoreboard.*;
 
 public final class WinterIdentity extends JavaPlugin implements Listener {
     private NicknameStore store;
+    private Cosmetics cosmetics;
     private NamespacedKey received;
     private final Map<UUID,TextDisplay> tags = new HashMap<>();
     private final Map<Team,Team.OptionStatus> changedTeams = new HashMap<>();
@@ -36,8 +37,24 @@ public final class WinterIdentity extends JavaPlugin implements Listener {
         received = new NamespacedKey(this,"welcome_received_v1");
         try { store = new NicknameStore(getDataFolder().toPath().resolve("nicknames.yml")); }
         catch (Exception e) { getLogger().log(java.util.logging.Level.SEVERE,"닉네임 기록을 읽지 못했습니다.",e); getServer().getPluginManager().disablePlugin(this); return; }
+        cosmetics = new Cosmetics(this);
         getServer().getPluginManager().registerEvents(this,this);
+        getServer().getPluginManager().registerEvents(cosmetics,this);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            event.registrar().register("칭호", "보유한 칭호를 장착하거나 해제합니다", (source, args) -> {
+                if (source.getSender() instanceof Player player) cosmetics.showTitles(player, null);
+            });
+            event.registrar().register("칭호지급", "칭호 상자와 닉네임 색상 변경권 지급", new BasicCommand() {
+                public String permission() { return "winteridentity.cosmetics.admin"; }
+                public void execute(CommandSourceStack source, String[] args) {
+                    if (!source.getSender().hasPermission(permission())) return;
+                    if (source.getSender() instanceof Player player) cosmetics.give(player, args.length == 1 ? args[0] : "");
+                }
+                public Collection<String> suggest(CommandSourceStack source, String[] args) {
+                    if (args.length != 1) return List.of();
+                    return List.of("칭호상자", "색상변경권").stream().filter(value -> value.startsWith(args[0])).toList();
+                }
+            });
             event.registrar().register("닉네임", "한글 닉네임 등록과 확인", new BasicCommand() {
                 public void execute(CommandSourceStack source,String[] args) {
                     if (!(source.getSender() instanceof Player player)) return;
@@ -119,9 +136,12 @@ public final class WinterIdentity extends JavaPlugin implements Listener {
         } catch(IllegalArgumentException e) {player.sendMessage(e.getMessage()+" /닉네임 <이름>으로 다시 입력할 수 있습니다.");}
         catch(IOException e) {getLogger().log(java.util.logging.Level.WARNING,"닉네임 저장 실패",e);player.sendMessage("저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");}
     }
-    private void apply(Player player) {
-        var name=Component.text(nickname(player.getUniqueId()));
-        player.displayName(name);player.playerListName(name);
+    void apply(Player player) {
+        player.displayName(cosmetics.chatName(player));
+        var name = cosmetics.nickname(player);
+        player.playerListName(name);
+        TextDisplay tag = tags.get(player.getUniqueId());
+        if (tag != null) tag.text(name);
     }
     @EventHandler public void chat(AsyncChatEvent event) {
         // displayName is an immutable component; no synchronous store access from the chat thread.
@@ -169,7 +189,7 @@ public final class WinterIdentity extends JavaPlugin implements Listener {
             if(tag==null||!tag.isValid()||tag.getWorld()!=owner.getWorld()) {
                 removeTag(id);
                 tag=owner.getWorld().spawn(at,TextDisplay.class,t->{
-                    t.text(Component.text(nickname(id)));t.setBillboard(Display.Billboard.CENTER);
+                    t.text(cosmetics.nickname(owner));t.setBillboard(Display.Billboard.CENTER);
                     t.setSeeThrough(false);t.setShadowed(true);t.setPersistent(false);t.setTeleportDuration(2);t.setViewRange(.75f);
                 });
                 tags.put(id,tag);owner.hideEntity(this,tag);

@@ -12,7 +12,7 @@
 | WinterEconomy 1.0.2 | [plugins/WinterEconomy](plugins/WinterEconomy) | [다운로드](artifacts/WinterEconomy-1.0.2.jar) |
 | WinterTPA 1.0.1 | [plugins/WinterTPA](plugins/WinterTPA) | [다운로드](artifacts/WinterTPA-1.0.1.jar) |
 | WinterVillage 1.2.3 | [plugins/WinterVillage](plugins/WinterVillage) | [다운로드](artifacts/WinterVillage-1.2.3-Supply-Crate.zip) |
-| WinterIdentity 1.0.1 | [plugins/WinterIdentity](plugins/WinterIdentity) | [다운로드](artifacts/WinterIdentity-1.0.1-FirstJoin.zip) |
+| WinterIdentity 1.1.0 | [plugins/WinterIdentity](plugins/WinterIdentity) | [다운로드](artifacts/WinterIdentity-1.1.0.jar) |
 | WinterVillagerGuard 1.0.0 | [plugins/WinterVillagerGuard](plugins/WinterVillagerGuard) | [다운로드](artifacts/WinterVillagerGuard-1.0.0.jar) |
 | WinterItemCleanup 1.0.0 | [plugins/WinterItemCleanup](plugins/WinterItemCleanup) | [다운로드](artifacts/WinterItemCleanup-1.0.0.jar) |
 | WinterFarming 2.1.7 | [plugins/WinterFarming](plugins/WinterFarming) | [다운로드](artifacts/WinterFarming-2.1.7-Paper-ItemsAdder.zip) |

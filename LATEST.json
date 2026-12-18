@@ -83,10 +83,10 @@
       "size_bytes": 50112
     },
     {
-      "path": "artifacts/WinterIdentity-1.0.1.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterIdentity-1.0.1.jar",
-      "sha256": "6800df60814d24210574b6c06da77f1554a6df8d06e36f7bb571a277a74c553c",
-      "size_bytes": 17332
+      "path": "artifacts/WinterIdentity-1.1.0.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterIdentity-1.1.0.jar",
+      "sha256": "eebfd4604bae8983bd3c088cb7a94c230e0da2df15d0c37288fc145750ff17ab",
+      "size_bytes": 32690
     },
     {
       "path": "artifacts/WinterItemCleanup-1.0.0.jar",
