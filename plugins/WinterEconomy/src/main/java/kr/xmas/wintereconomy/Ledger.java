@@ -9,9 +9,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import kr.xmas.wintereconomy.AccountStore.Account;
 import kr.xmas.wintereconomy.api.Economy;
+import kr.xmas.wintereconomy.api.ArcadeEconomy;
 import org.bukkit.Bukkit;
 
-final class Ledger implements Economy {
+final class Ledger implements Economy, ArcadeEconomy {
     private final AccountStore store;
     private final long startingBalance;
     private final Consumer<UUID> updated;
@@ -73,9 +74,43 @@ final class Ledger implements Economy {
                 recipient, destination.withBalance(destination.balance() + amount)));
     }
 
+    @Override
+    public Result issue(UUID owner, UUID token, long amount) {
+        checkThread();
+        if (amount <= 0 || store.token(token) != null) return Result.INVALID_AMOUNT;
+        Account account = store.get(owner);
+        if (account == null) return Result.UNKNOWN_ACCOUNT;
+        if (account.balance() < amount) return Result.INSUFFICIENT_FUNDS;
+        return persist(Map.of(owner, account.withBalance(account.balance() - amount)), token,
+            new AccountStore.ArcadeToken(owner, amount));
+    }
+
+    @Override
+    public Result redeem(UUID owner, UUID token, long amount, long payout) {
+        checkThread();
+        var entry = store.token(token);
+        if (entry == null || !entry.owner().equals(owner) || entry.amount() != amount || payout < 0) {
+            return Result.INVALID_AMOUNT;
+        }
+        Account account = store.get(owner);
+        if (account == null) return Result.UNKNOWN_ACCOUNT;
+        if (account.balance() > Long.MAX_VALUE - payout) return Result.BALANCE_LIMIT;
+        return persist(Map.of(owner, account.withBalance(account.balance() + payout)), token, null);
+    }
+
+    @Override
+    public Map<UUID, Long> outstanding(UUID owner) {
+        checkThread();
+        return store.outstanding(owner);
+    }
+
     private Result persist(Map<UUID, Account> changes) {
+        return persist(changes, null, null);
+    }
+
+    private Result persist(Map<UUID, Account> changes, UUID token, AccountStore.ArcadeToken entry) {
         try {
-            store.commit(changes);
+            store.commit(changes, token, entry);
         } catch (IOException error) {
             logger.log(Level.SEVERE, "잔액 저장에 실패했습니다.", error);
             return Result.SAVE_FAILED;

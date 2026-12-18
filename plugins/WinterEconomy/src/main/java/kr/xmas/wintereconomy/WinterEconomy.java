@@ -10,6 +10,7 @@ import java.util.OptionalLong;
 import java.util.UUID;
 import java.util.logging.Level;
 import kr.xmas.wintereconomy.api.Economy;
+import kr.xmas.wintereconomy.api.ArcadeEconomy;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -53,6 +54,7 @@ public final class WinterEconomy extends JavaPlugin implements Listener {
         }
         ledger = new Ledger(store, ((Number) starting).longValue(), this::refresh, getLogger());
         getServer().getServicesManager().register(Economy.class, ledger, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(ArcadeEconomy.class, ledger, this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(this, this);
         MoneyCommands commands = new MoneyCommands(this, store, ledger);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,

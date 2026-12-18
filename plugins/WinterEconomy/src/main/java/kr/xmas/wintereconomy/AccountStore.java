@@ -17,11 +17,24 @@ final class AccountStore {
         Account withBalance(long balance) { return new Account(name, balance); }
     }
 
+    record ArcadeToken(UUID owner, long amount) {}
+
+    private final Map<UUID, ArcadeToken> tokens = new LinkedHashMap<>();
     private final Path file;
     private final Map<UUID, Account> accounts = new LinkedHashMap<>();
 
     AccountStore(Path file) {
         this.file = file;
+    }
+
+    ArcadeToken token(UUID id) { return tokens.get(id); }
+
+    Map<UUID, Long> outstanding(UUID owner) {
+        Map<UUID, Long> result = new LinkedHashMap<>();
+        tokens.forEach((id, token) -> {
+            if (token.owner().equals(owner)) result.put(id, token.amount());
+        });
+        return result;
     }
 
     Account get(UUID id) { return accounts.get(id); }
@@ -54,9 +67,27 @@ final class AccountStore {
             }
             accounts.put(UUID.fromString(key), new Account(name, ((Number) value).longValue()));
         }
+        ConfigurationSection tokenSection = yaml.getConfigurationSection("arcade-tokens");
+        if (tokenSection != null) {
+            for (String key : tokenSection.getKeys(false)) {
+                long amount = tokenSection.getLong(key + ".amount");
+                String owner = tokenSection.getString(key + ".owner");
+                if (amount <= 0 || owner == null) throw new InvalidConfigurationException("잘못된 룰렛 토큰 " + key);
+                tokens.put(UUID.fromString(key), new ArcadeToken(UUID.fromString(owner), amount));
+            }
+        }
     }
 
     void commit(Map<UUID, Account> changes) throws IOException {
+        commit(changes, null, null);
+    }
+
+    void commit(Map<UUID, Account> changes, UUID tokenId, ArcadeToken token) throws IOException {
+        Map<UUID, ArcadeToken> tokenSnapshot = new LinkedHashMap<>(tokens);
+        if (tokenId != null) {
+            if (token == null) tokenSnapshot.remove(tokenId);
+            else tokenSnapshot.put(tokenId, token);
+        }
         Map<UUID, Account> snapshot = new LinkedHashMap<>(accounts);
         snapshot.putAll(changes);
         YamlConfiguration yaml = new YamlConfiguration();
@@ -67,6 +98,12 @@ final class AccountStore {
             node.set("name", entry.getValue().name());
             node.set("balance", entry.getValue().balance());
         }
+
+        ConfigurationSection tokenSection = yaml.createSection("arcade-tokens");
+        tokenSnapshot.forEach((id, outstanding) -> {
+            tokenSection.set(id + ".owner", outstanding.owner().toString());
+            tokenSection.set(id + ".amount", outstanding.amount());
+        });
 
         Files.createDirectories(file.getParent());
         Path temp = Files.createTempFile(file.getParent(), "balances-", ".tmp");
@@ -81,5 +118,7 @@ final class AccountStore {
             Files.deleteIfExists(temp);
         }
         accounts.putAll(changes);
+        tokens.clear();
+        tokens.putAll(tokenSnapshot);
     }
 }

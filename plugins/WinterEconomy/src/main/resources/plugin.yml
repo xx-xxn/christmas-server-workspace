@@ -1,5 +1,5 @@
 name: WinterEconomy
-version: 1.0.2
+version: 1.0.3
 main: kr.xmas.wintereconomy.WinterEconomy
 api-version: '1.21.11'
 permissions:

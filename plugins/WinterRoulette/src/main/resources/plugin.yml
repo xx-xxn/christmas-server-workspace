@@ -1,0 +1,11 @@
+name: WinterRoulette
+version: 1.0.0
+main: kr.xmas.roulette.WinterRoulette
+api-version: '1.21.11'
+depend: [WinterEconomy]
+commands:
+  룰렛:
+    description: 겨울 룰렛 기계 설치와 토큰 복구
+permissions:
+  winterroulette.admin:
+    default: op
