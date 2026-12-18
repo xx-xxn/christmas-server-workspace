@@ -19,9 +19,11 @@ import java.util.function.BiConsumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.title.TitlePart;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -32,6 +34,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.scheduler.BukkitTask;
 
 final class Cosmetics implements Listener {
     private enum Tier {
@@ -72,6 +75,9 @@ final class Cosmetics implements Listener {
 
     private record ColorTicket(int slot, ItemStack item) {}
     private static final List<Title> TITLES = titles();
+    private static final int[] FRAME_TICKS = {0, 2, 4, 6, 9, 12, 16, 21, 27, 33, 41};
+    private static final net.kyori.adventure.title.Title.Times SPIN_TIMES =
+            net.kyori.adventure.title.Title.Times.times(Duration.ZERO, Duration.ofMillis(550), Duration.ZERO);
     private static final int[] LEGACY = {
         0x000000, 0x0000AA, 0x00AA00, 0x00AAAA, 0xAA0000, 0xAA00AA, 0xFFAA00, 0xAAAAAA,
         0x555555, 0x5555FF, 0x55FF55, 0x55FFFF, 0xFF5555, 0xFF55FF, 0xFFFF55, 0xFFFFFF
@@ -80,6 +86,7 @@ final class Cosmetics implements Listener {
     private final WinterIdentity plugin;
     private final NamespacedKey kind, owned, selected, color;
     private final Map<UUID, Object> screens = new HashMap<>();
+    private final Map<UUID, BukkitTask> spinning = new HashMap<>();
 
     Cosmetics(WinterIdentity plugin) {
         this.plugin = plugin;
@@ -149,6 +156,10 @@ final class Cosmetics implements Listener {
     }
 
     private void openCrate(Player player, ItemStack box) {
+        if (spinning.containsKey(player.getUniqueId())) {
+            player.sendActionBar(Component.text("칭호 추첨이 끝난 뒤 다음 상자를 열어 주세요."));
+            return;
+        }
         int mask = read(player, owned, 0);
         if (Integer.bitCount(mask) >= TITLES.size()) {
             player.sendMessage("모든 칭호를 이미 모았습니다.");
@@ -171,11 +182,32 @@ final class Cosmetics implements Listener {
             title = new Title(duplicate, tier);
         }
         if (!save(player, owned, newMask, box)) return;
-        if (newMask == mask) {
-            player.sendMessage(title.display().append(Component.text(" · 이미 보유한 칭호입니다.")));
-        } else {
-            player.sendMessage(Component.text(tier.label + " 칭호 획득 · ").append(title.display()));
+        spin(player, title, newMask == mask, 0, ThreadLocalRandom.current().nextInt(TITLES.size()));
+    }
+
+    private void spin(Player player, Title result, boolean duplicate, int frame, int start) {
+        UUID id = player.getUniqueId();
+        if (!player.isOnline()) {
+            spinning.remove(id);
+            return;
         }
+        if (frame == FRAME_TICKS.length - 1) {
+            spinning.remove(id);
+            String subtitle = duplicate ? "이미 보유한 칭호입니다" : result.tier().label + " 칭호 획득!";
+            player.showTitle(net.kyori.adventure.title.Title.title(result.display(), Component.text(subtitle),
+                    net.kyori.adventure.title.Title.Times.times(Duration.ZERO, Duration.ofSeconds(2), Duration.ofMillis(400))));
+            player.playSound(player.getLocation(), duplicate ? Sound.UI_BUTTON_CLICK : Sound.ENTITY_PLAYER_LEVELUP, .65f, 1.2f);
+            player.sendMessage(result.display().append(Component.text(" · " + subtitle)));
+            return;
+        }
+        Title candidate = TITLES.get((start + frame) % TITLES.size());
+        player.sendTitlePart(TitlePart.TIMES, SPIN_TIMES);
+        player.sendTitlePart(TitlePart.SUBTITLE, Component.text("칭호 추첨 중"));
+        player.sendTitlePart(TitlePart.TITLE, candidate.display());
+        int delay = FRAME_TICKS[frame + 1] - FRAME_TICKS[frame];
+        BukkitTask next = plugin.getServer().getScheduler().runTaskLater(plugin,
+                () -> spin(player, result, duplicate, frame + 1, start), delay);
+        spinning.put(id, next);
     }
 
     private static Tier tier(int roll) {
@@ -313,6 +345,9 @@ final class Cosmetics implements Listener {
 
     @EventHandler
     public void quit(PlayerQuitEvent event) {
-        screens.remove(event.getPlayer().getUniqueId());
+        UUID id = event.getPlayer().getUniqueId();
+        screens.remove(id);
+        BukkitTask task = spinning.remove(id);
+        if (task != null) task.cancel();
     }
 }
