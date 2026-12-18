@@ -1,0 +1,13 @@
+name: WinterWardrobe
+version: 1.0.0
+main: kr.xmas.wardrobe.WinterWardrobe
+api-version: '1.21.11'
+commands:
+  치장:
+    description: 내 치장 열기
+  치장지급:
+    description: 치장 등록권 지급
+    permission: winterwardrobe.admin
+permissions:
+  winterwardrobe.admin:
+    default: op
