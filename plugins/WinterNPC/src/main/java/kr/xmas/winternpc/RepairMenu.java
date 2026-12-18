@@ -1,6 +1,7 @@
 package kr.xmas.winternpc;
 
 import dev.lone.itemsadder.api.CustomStack;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
@@ -17,11 +18,16 @@ import java.util.concurrent.ThreadLocalRandom;
 import kr.xmas.wintereconomy.api.Economy;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickCallback;
+import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.persistence.PersistentDataType;
@@ -32,6 +38,9 @@ final class RepairMenu implements Listener {
     private final NpcStore store;
     private final NamespacedKey repairs;
     private final Map<UUID, Quote> pending = new HashMap<>();
+    private final Map<UUID, EquipGuard> equipGuards = new HashMap<>();
+
+    private record EquipGuard(int tick, int slot, ItemStack item) {}
 
     private record Quote(UUID npc, int slot, ItemStack item, long price, int chance, long completed) {}
 
@@ -45,6 +54,10 @@ final class RepairMenu implements Listener {
         clear(player);
         var inventory = player.getInventory();
         ItemStack item = inventory.getItemInMainHand();
+        if (item.hasData(DataComponentTypes.EQUIPPABLE)) {
+            equipGuards.put(player.getUniqueId(), new EquipGuard(Bukkit.getCurrentTick(),
+                    inventory.getHeldItemSlot(), item.clone()));
+        }
         if (item.getAmount() != 1 || !(item.getItemMeta() instanceof Damageable damage)) {
             player.sendMessage("수리할 장비 한 개를 주 손에 들어 주세요.");
             return;
@@ -136,8 +149,22 @@ final class RepairMenu implements Listener {
         player.sendMessage("수리 완료 · " + ShopTitle.won(quote.price()) + " 결제 · 수리 성공 " + next + "회");
     }
 
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void preventEquipAfterBlacksmithClick(PlayerInteractEvent event) {
+        if (!event.getAction().isRightClick() || event.getHand() != EquipmentSlot.HAND) return;
+        Player player = event.getPlayer();
+        EquipGuard guard = equipGuards.remove(player.getUniqueId());
+        // The client can follow its entity click with a separate use-item packet.
+        if (guard != null && Bukkit.getCurrentTick() - guard.tick() <= 2
+                && player.getInventory().getHeldItemSlot() == guard.slot()
+                && guard.item().equals(event.getItem())) {
+            event.setUseItemInHand(Event.Result.DENY);
+        }
+    }
+
     void clear(Player player) {
         pending.remove(player.getUniqueId());
+        equipGuards.remove(player.getUniqueId());
     }
 
     @EventHandler

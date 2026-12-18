@@ -119,10 +119,10 @@
       "size_bytes": 163526
     },
     {
-      "path": "artifacts/WinterNPC-1.4.5.jar",
-      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.5.jar",
-      "sha256": "c1b46db65d2c4525bfaa76ac4317e405504a77bef522c02ee9e98450bc8230d4",
-      "size_bytes": 172029
+      "path": "artifacts/WinterNPC-1.4.6.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.6.jar",
+      "sha256": "fdc7d4a91695fe57f87c984a9e82d2e1dfea1938d39f6eb999c783b87cd1a387",
+      "size_bytes": 173563
     },
     {
       "path": "artifacts/WinterShop-Client-1.2.2.mrpack",
