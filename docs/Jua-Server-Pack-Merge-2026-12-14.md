@@ -22,3 +22,9 @@ https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifac
 같은 주소에서 예전 파일이 캐시되거나 다른 호스트에서 직접 ZIP을 배포하는 경우, 아래 버전별 ZIP을 사용합니다. 서버에서 이미 구성한 팩 배포 방식에 따라 다운로드 주소나 배포 ZIP을 교체하면 됩니다. SHA-1을 입력하지 않는 설정에서는 별도 SHA-1 입력 없이 적용합니다.
 
 https://raw.githubusercontent.com/xx-xxn/christmas-server-workspace/4b7edc0/artifacts/ChristmasVanillaPlus_ItemsAdder_Jua_1.21.11-Produce-Boxes.zip
+
+## 겨울 룰렛 업데이트
+
+감자·당근 박스가 포함된 통합팩에 `assets/winterroulette`를 추가했습니다. 기존 파일과 `pack.mcmeta`를 보존했습니다.
+
+`server.properties`의 `resource-pack=`으로 통합팩을 이미 배포한다면 같은 팩을 사용합니다. 이 구성에서 룰렛 전용 ItemsAdder 병합 경로와 `iazip`은 필요 없습니다. 서버 접속 시 팩을 보내는 쪽은 기존 배포 설정에 맞춰 하나로 운영합니다. 호스트 주소가 고정된 커밋을 가리키거나 다른 호스트에 업로드한 경우 최신 ZIP으로 주소 또는 파일을 교체합니다.
