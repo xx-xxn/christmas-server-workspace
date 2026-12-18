@@ -23,15 +23,17 @@ final class ShopCommands implements BasicCommand {
     private final ShopCatalog catalog;
     private final ShopMarket market;
     private final LandDeeds deeds;
+    private final ShopLimits limits;
     private final NpcStore npcs;
     private final Map<UUID, UUID> selections = new HashMap<>();
 
-    ShopCommands(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market, LandDeeds deeds) {
+    ShopCommands(WinterNPC plugin, NpcStore npcs, ShopCatalog catalog, ShopMarket market, LandDeeds deeds, ShopLimits limits) {
         this.plugin = plugin;
         this.npcs = npcs;
         this.catalog = catalog;
         this.market = market;
         this.deeds = deeds;
+        this.limits = limits;
     }
 
     @Override public String permission() { return "winternpc.admin"; }
@@ -44,7 +46,7 @@ final class ShopCommands implements BasicCommand {
             return;
         }
         if (args.length == 0) {
-            player.sendMessage("/상점 선택 <NPC 이름> | /상점 등록 | /상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액> | /상점 제거 <아이템 ID 또는 이름>");
+            player.sendMessage("/상점 선택 <NPC 이름> | /상점 등록 | /상점 수정 <아이템 ID 또는 이름> <구매|판매> <금액> | /상점 제거 <아이템 ID 또는 이름> | /상점 제한 <아이템> <수량|해제>");
             return;
         }
         try {
@@ -60,6 +62,7 @@ final class ShopCommands implements BasicCommand {
                 }
                 case "등록" -> register(player, args, selected(player));
                 case "수정" -> price(player, args, selected(player));
+                case "제한" -> limit(player, args, selected(player));
                 case "제거" -> remove(player, args, selected(player));
                 case "변동" -> {
                     if (args.length == 2 && (args[1].equals("켜기") || args[1].equals("끄기"))) {
@@ -182,6 +185,21 @@ final class ShopCommands implements BasicCommand {
         player.sendMessage(shop.title() + " " + offer.slot() + "번 슬롯에서 " + label + " 제거 완료.");
     }
 
+    private void limit(Player player, String[] args, Shop shop) throws IOException {
+        if (args.length < 3) throw new IllegalArgumentException("/상점 제한 <아이템 ID 또는 이름> <수량|해제>");
+        Offer offer = findOffer(shop, String.join(" ", List.of(args).subList(1, args.length - 1)));
+        String value = args[args.length - 1];
+        int limit = 0;
+        if (!value.equals("해제")) {
+            try { limit = Integer.parseInt(value); }
+            catch (NumberFormatException error) { throw new IllegalArgumentException("구매 한도는 1 이상의 정수로 입력하세요."); }
+            if (limit < 1) throw new IllegalArgumentException("구매 한도는 1 이상의 정수로 입력하세요.");
+            if (offer.buy() <= 0) throw new IllegalArgumentException("상품의 구매가를 먼저 설정하세요.");
+        }
+        limits.set(selectedNpc(player).id(), offer, limit);
+        player.sendMessage(offer.label() + " · " + (limit == 0 ? "구매 한도 해제" : "플레이어당 누적 " + limit + "개"));
+    }
+
     private Offer findOffer(Shop shop, String input) {
         String name = NpcStore.key(input);
         List<Offer> matches = shop.offers().values().stream()
@@ -203,12 +221,12 @@ final class ShopCommands implements BasicCommand {
         if (!source.getSender().hasPermission(permission())) return List.of();
         if (args.length <= 1) {
             String prefix = args.length == 0 ? "" : args[0];
-            return List.of("선택", "등록", "수정", "제거", "변동").stream().filter(word -> word.startsWith(prefix)).toList();
+            return List.of("선택", "등록", "수정", "제거", "변동", "제한").stream().filter(word -> word.startsWith(prefix)).toList();
         }
         if (args[0].equals("선택") && args.length == 2) {
             return vendors().stream().map(Npc::name).filter(name -> name.startsWith(args[1])).toList();
         }
-        if (args.length == 2 && (args[0].equals("제거") || args[0].equals("수정"))
+        if (args.length == 2 && (args[0].equals("제거") || args[0].equals("수정") || args[0].equals("제한"))
                 && source.getSender() instanceof Player player) {
             Npc npc = selectedNpc(player);
             Shop shop = npc == null ? null : catalog.forNpc(npc);

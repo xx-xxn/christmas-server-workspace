@@ -102,8 +102,13 @@ final class ShopScreen extends Screen {
             basePrice(graphics, base, x + 59, y + (dual ? 19 : 38), dual ? 126 : 46);
         }
         if (product.buy() > 0) {
-            action(graphics, right - (dual ? 123 : 76), buttonY, dual ? 59 : 76, buttonHeight, "구매",
-                    won(product.buy()), BUY, true, 2, product.slot());
+            String label = product.maximumOrder() == 0 ? "한도 도달" : "구매";
+            if (product.limit() > 0 && product.maximumOrder() > 0) {
+                String stock = "구매 " + product.remaining() + "/" + product.limit();
+                if (font.width(stock) <= (dual ? 54 : 71)) label = stock;
+            }
+            action(graphics, right - (dual ? 123 : 76), buttonY, dual ? 59 : 76, buttonHeight, label,
+                    won(product.buy()), BUY, product.maximumOrder() > 0, 2, product.slot());
         }
         if (product.sell() > 0) {
             action(graphics, right - (dual ? 59 : 76), buttonY, dual ? 59 : 76, buttonHeight, "판매",
@@ -126,21 +131,27 @@ final class ShopScreen extends Screen {
         item(graphics, product.stack(), 178, 63, 4);
         center(graphics, product.name(), WIDTH / 2, 136, PAPER);
         int q = view.quantity();
+        int maximum = product.maximumOrder();
         center(graphics, "수량 " + q + "개", WIDTH / 2, 160, PAPER);
         action(graphics, 111, 155, 37, 20, "-10", "", FROST, q > 1, 3, Math.max(1, q - 10));
         action(graphics, 151, 155, 32, 20, "-1", "", FROST, q > 1, 3, q - 1);
-        action(graphics, 237, 155, 32, 20, "+1", "", FROST, q < 64, 3, q + 1);
-        action(graphics, 272, 155, 37, 20, "+10", "", FROST, q < 64, 3, Math.min(64, q + 10));
+        action(graphics, 237, 155, 32, 20, "+1", "", FROST, q < maximum, 3, q + 1);
+        action(graphics, 272, 155, 37, 20, "+10", "", FROST, q < maximum, 3, Math.min(maximum, q + 10));
+        if (product.limit() > 0) {
+            center(graphics, maximum == 0 ? "구매 한도에 도달했습니다."
+                    : "남은 구매 가능 수량 " + product.remaining() + " / " + product.limit() + "개",
+                    WIDTH / 2, 175, MUTED);
+        }
         long total = view.quote();
         boolean overflow = total <= 0;
-        center(graphics, overflow ? "금액 한도 초과" : "총액 " + won(total), WIDTH / 2, 187, BUY);
+        center(graphics, maximum == 0 ? "구매 불가" : overflow ? "금액 한도 초과" : "총액 " + won(total), WIDTH / 2, 187, BUY);
         if (product.buyBase() > 0) {
             center(graphics, "개당 현재가 " + won(product.buy()) + " · 기준가 " + won(product.buyBase()),
                     WIDTH / 2, 200, MUTED);
         }
         action(graphics, 106, 213, 95, 25, "상품 목록", "", FROST, true, 5, 0);
         action(graphics, 219, 213, 95, 25, "구매 확정", "", BUY,
-                !overflow && total <= view.balance(), 4, product.slot());
+                !overflow && q <= maximum && total <= view.balance(), 4, product.slot());
     }
 
     private void item(GuiGraphics graphics, ItemStack stack, int x, int y, float size) {

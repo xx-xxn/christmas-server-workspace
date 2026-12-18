@@ -22,7 +22,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public final class WinterShopClient implements ClientModInitializer {
-    record Product(int slot, String name, long buy, long sell, long held, ItemStack stack, long buyBase, long sellBase) {}
+    record Product(int slot, String name, long buy, long sell, long held, ItemStack stack, long buyBase, long sellBase, int limit, int remaining) {
+        int maximumOrder() { return limit == 0 ? 64 : Math.min(64, remaining); }
+    }
     record View(UUID token, int page, int pages, long balance, String title,
                 int selected, int quantity, long quote, List<Product> products) {}
 
@@ -98,13 +100,22 @@ public final class WinterShopClient implements ClientModInitializer {
             } catch (IOException | RuntimeException exception) {
                 stack = ItemStack.EMPTY;
             }
-            products.add(new Product(slot, name, buy, sell, held, stack, 0, 0));
+            products.add(new Product(slot, name, buy, sell, held, stack, 0, 0, 0, 0));
         }
         if (in.available() >= count * 2 * Long.BYTES) {
             for (int index = 0; index < count; index++) {
                 Product product = products.get(index);
                 products.set(index, new Product(product.slot(), product.name(), product.buy(), product.sell(),
-                        product.held(), product.stack(), in.readLong(), in.readLong()));
+                        product.held(), product.stack(), in.readLong(), in.readLong(), 0, 0));
+            }
+        }
+        if (in.available() >= count * 2 * Integer.BYTES) {
+            for (int index = 0; index < count; index++) {
+                Product product = products.get(index);
+                int limit = in.readInt(), remaining = in.readInt();
+                if (limit < 0 || remaining < 0 || remaining > limit) throw new IOException("Invalid purchase limit");
+                products.set(index, new Product(product.slot(), product.name(), product.buy(), product.sell(),
+                        product.held(), product.stack(), product.buyBase(), product.sellBase(), limit, remaining));
             }
         }
         return new View(token, page, pages, balance, title, selected, quantity, quote, List.copyOf(products));

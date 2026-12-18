@@ -1,7 +1,7 @@
 {
   "game": "minecraft",
   "formatVersion": 1,
-  "versionId": "1.0.3",
+  "versionId": "1.0.4",
   "name": "Christmas Client",
   "summary": "Fabric 1.21.11 optimization pack with WinterShop and WinterBoard client support.",
   "files": [
