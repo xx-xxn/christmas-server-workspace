@@ -1,0 +1,16 @@
+# 합계는 100입니다. 0은 추첨에서 제외합니다.
+weights:
+  tree_hat: 20
+  snow_shovel: 18
+  bell_hoe: 17
+  gift_backpack: 12
+  fir_axe: 10
+  snowflake_pickaxe: 8
+  snowman_hood: 6
+  star_sword: 5
+  aurora_rod: 4
+# 이미 보유한 치장이 나오면 받는 조각과 교환 비용입니다.
+fragments:
+  common: {duplicate: 1, exchange: 4}
+  rare: {duplicate: 2, exchange: 8}
+  legendary: {duplicate: 4, exchange: 16}
