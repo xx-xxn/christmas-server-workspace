@@ -88,6 +88,7 @@ public final class WinterWardrobe extends JavaPlugin implements Listener {
     private record Rendered(Cosmetic cosmetic, ItemDisplay display) {}
     private final Map<UUID, EnumMap<Slot, Rendered>> displays = new HashMap<>();
     private final Map<UUID, Object> screens = new HashMap<>();
+    private ToolExhibits exhibits;
     private NamespacedKey ownership;
     private NamespacedKey token;
     private NamespacedKey originalModel;
@@ -119,6 +120,7 @@ public final class WinterWardrobe extends JavaPlugin implements Listener {
             duplicateRewards.put(tier, Math.clamp(getConfig().getInt("fragments." + tier.key + ".duplicate"), 1, 1000));
             exchangeCosts.put(tier, Math.clamp(getConfig().getInt("fragments." + tier.key + ".exchange"), 1, 1000));
         }
+        exhibits = new ToolExhibits(this);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getScheduler().runTaskTimer(this, this::render, 1, 1);
     }
@@ -133,7 +135,11 @@ public final class WinterWardrobe extends JavaPlugin implements Listener {
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (command.getName().equals("치장")) {
-            if (sender instanceof Player player) show(player, Slot.HEAD);
+            if (sender instanceof Player player) {
+                if (args.length == 0) show(player, Slot.HEAD);
+                else if (args[0].equals("전시")) exhibitCommand(player, args);
+                else player.sendMessage("/치장");
+            }
             return true;
         }
         var item = args.length == 0 ? null : Cosmetic.find(args[0]);
@@ -152,12 +158,44 @@ public final class WinterWardrobe extends JavaPlugin implements Listener {
     }
 
     @Override public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (command.getName().equals("치장")) {
+            if (!(sender instanceof Player player) || !ToolExhibits.canManage(player)) return List.of();
+            if (args.length == 1) return "전시".startsWith(args[0]) ? List.of("전시") : List.of();
+            if (!args[0].equals("전시")) return List.of();
+            if (args.length == 2) {
+                return java.util.stream.Stream.of("설치", "제거").filter(action -> action.startsWith(args[1])).toList();
+            }
+            if (args.length == 3 && args[1].equals("설치")) {
+                return Arrays.stream(Cosmetic.values()).filter(item -> item.slot == Slot.TOOL)
+                    .map(item -> item.id).filter(id -> id.startsWith(args[2])).toList();
+            }
+            return List.of();
+        }
         if (!command.getName().equals("치장지급") || !sender.hasPermission("winterwardrobe.admin")) return List.of();
         if (args.length == 1) {
             return java.util.stream.Stream.concat(java.util.stream.Stream.of("상자", BOX),
                 Arrays.stream(Cosmetic.values()).map(item -> item.id)).filter(id -> id.startsWith(args[0])).toList();
         }
         return args.length == 2 ? null : List.of();
+    }
+
+    private void exhibitCommand(Player player, String[] args) {
+        if (!ToolExhibits.canManage(player)) {
+            player.sendMessage("장비 전시를 관리할 권한이 없습니다.");
+            return;
+        }
+        if (args.length == 2 && args[1].equals("제거")) {
+            exhibits.set(player, null);
+            return;
+        }
+        if (args.length == 3 && args[1].equals("설치")) {
+            Cosmetic item = Cosmetic.find(args[2]);
+            if (item != null && item.slot == Slot.TOOL) {
+                exhibits.set(player, model(item, false));
+                return;
+            }
+        }
+        player.sendMessage("/치장 전시 설치 <장비 치장 ID> 또는 /치장 전시 제거");
     }
 
     private static ItemStack model(Cosmetic item, boolean registration) {

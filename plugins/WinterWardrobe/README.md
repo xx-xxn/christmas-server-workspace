@@ -1,8 +1,8 @@
-# WinterWardrobe 1.1.0
+# WinterWardrobe 1.1.1
 
 Paper 1.21.11 · Java 21
 
-1. `WinterWardrobe-1.1.0.jar`를 서버의 `plugins`에 복사합니다.
+1. `WinterWardrobe-1.1.1.jar`를 서버의 `plugins`에 복사합니다.
 2. 설치 ZIP의 `ItemsAdder-pack/assets`를 `plugins/WinterWardrobe/resource pack/assets`로 복사합니다.
 3. ItemsAdder 설정의 기존 병합 목록에 `- WinterWardrobe/resource pack`을 한 줄 추가합니다. 기존 항목과 들여쓰기를 맞춥니다.
 4. 서버를 시작한 뒤 `/iazip`으로 서버 리소스팩을 다시 생성합니다. 클라이언트는 갱신된 서버 팩을 받습니다.
@@ -44,3 +44,12 @@ OP가 `/치장지급 tree_hat`으로 등록권을 받은 뒤, 치장 상점을 �
 | 전설 | 눈사람 후드 | `snowman_hood` | 6% |
 | 전설 | 별빛 빙결검 | `star_sword` | 5% |
 | 전설 | 오로라 낚싯대 | `aurora_rod` | 4% |
+
+## 공개 장비 전시
+
+위가 비어 있는 단단한 블록을 바라보고 `/치장 전시 설치 <장비 치장 ID>`를 실행합니다.
+예: `/치장 전시 설치 snowflake_pickaxe`. 같은 받침에 다시 설치하면 장비가 교체됩니다.
+바라보는 받침의 전시는 `/치장 전시 제거`로 제거합니다. 관리 권한은 `winterwardrobe.admin`이며 기본값은 OP입니다.
+
+전시 모델은 모든 접속자가 볼 수 있으며 서버 재시작 후에도 해당 청크에 남습니다.
+기존 1.1.0 리소스팩을 사용 중이면 1.1.1 JAR만 교체하면 됩니다.
