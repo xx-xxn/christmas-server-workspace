@@ -1,9 +1,39 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-21",
   "repository": "xx-xxn/christmas-server-workspace",
   "existing_release_minecraft": "1.21.11",
   "new_work_target_minecraft": "26.3",
   "artifacts": [
+    {
+      "path": "artifacts/WinterNPC-1.4.7-Live.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterNPC-1.4.7-Live.jar",
+      "sha256": "232168d752d21a9f9ca85637b913048e5863b5aa8dd14ae85df723851a104db1",
+      "size_bytes": 185654
+    },
+    {
+      "path": "artifacts/WinterEconomy-1.0.3-Live.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterEconomy-1.0.3-Live.jar",
+      "sha256": "a0fd8a5f6677dc8d06303b2e67c2927938919129e5ca9a6d43c54f9f8c52a9c4",
+      "size_bytes": 26203
+    },
+    {
+      "path": "artifacts/WinterRoulette-1.0.0-Live.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterRoulette-1.0.0-Live.jar",
+      "sha256": "13d8cab5696b7515c4af538ae2e363beb91112dbdabccc4033e817c2404342fd",
+      "size_bytes": 36137
+    },
+    {
+      "path": "artifacts/WinterWardrobe-1.1.1-Live.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/WinterWardrobe-1.1.1-Live.jar",
+      "sha256": "a72f3e94bf2bb6ea3647f92f402bcf24a5fbe932271a0affa63640f4564add58",
+      "size_bytes": 31225
+    },
+    {
+      "path": "artifacts/ChristmasVillage-Live.jar",
+      "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/ChristmasVillage-Live.jar",
+      "sha256": "7476d6394b49bb3bfd09780b4fe2d7c2feee0ff5b74d52d0dc404e644b8ff36d",
+      "size_bytes": 19070
+    },
     {
       "path": "artifacts/Christmas-Client-1.0.4-MC1.21.11.mrpack",
       "download_url": "https://github.com/xx-xxn/christmas-server-workspace/raw/refs/heads/main/artifacts/Christmas-Client-1.0.4-MC1.21.11.mrpack",
@@ -220,5 +250,12 @@
       "sha256": "7d138559158839310f34969d5bfcc0d0c3b3380ab2aed40c0c415d02eee75f4c",
       "size_bytes": 49421
     }
+  ],
+  "live_server_artifacts": [
+    "artifacts/WinterNPC-1.4.7-Live.jar",
+    "artifacts/WinterEconomy-1.0.3-Live.jar",
+    "artifacts/WinterRoulette-1.0.0-Live.jar",
+    "artifacts/WinterWardrobe-1.1.1-Live.jar",
+    "artifacts/ChristmasVillage-Live.jar"
   ]
 }

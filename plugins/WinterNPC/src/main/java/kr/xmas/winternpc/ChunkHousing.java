@@ -156,6 +156,7 @@ final class ChunkHousing implements Listener {
         Plot plot = Plot.at(target);
         World world = target.getWorld();
         RegionManager regions = manager(world);
+        if (PlotLimit.full(regions, player)) return;
         if (!available(plot) || regions == null || !clear(regions, region(world, plot))) {
             player.sendMessage("이 청크는 주택 구역 밖이거나 이미 보호되어 있습니다.");
             return;
@@ -192,6 +193,7 @@ final class ChunkHousing implements Listener {
             return;
         }
         RegionManager regions = manager(world);
+        if (PlotLimit.full(regions, player)) return;
         ProtectedCuboidRegion candidate = region(world, plot);
         if (regions == null || !clear(regions, candidate)) {
             player.sendMessage("다른 보호 구역이 있어 이 청크를 구매할 수 없습니다.");

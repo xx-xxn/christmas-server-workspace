@@ -112,6 +112,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
         }
         getServer().getScheduler().runTask(this, () -> store.all().forEach(this::show));
         getServer().getScheduler().runTaskTimer(this, this::trackNearbyPlayers, 5, 5);
+        VendorSkins.install(this, store);
     }
 
     @Override
@@ -309,7 +310,7 @@ public final class WinterNPC extends JavaPlugin implements Listener {
                     .whenComplete((success, failure) -> getServer().getScheduler().runTask(this, () -> {
                         travelling.remove(player.getUniqueId());
                         if (player.isOnline()) player.sendMessage(failure == null && Boolean.TRUE.equals(success)
-                                ? "야생 월드로 이동했습니다." : "야생 월드로 이동하지 못했습니다.");
+                                ? ("winter_spawn_new".equals(event.getPlayer().getWorld().getName()) ? "마을로 이동했습니다" : "야생 월드로 이동했습니다.") : "야생 월드로 이동하지 못했습니다.");
                     }));
             return;
         }

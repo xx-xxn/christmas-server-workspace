@@ -76,6 +76,7 @@ final class ShopMenu implements Listener, PluginMessageListener {
     }
 
     boolean open(Player player, Npc npc) {
+        if (CosmeticShops.open(plugin, player, npc)) return true;
         if (!npc.actions().contains(Action.SHOP)) return false;
         show(player, npc.id(), -1, null, 1);
         return true;
