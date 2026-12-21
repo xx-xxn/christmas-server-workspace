@@ -32,6 +32,8 @@
 사이트 재제작 시 [사이트 인수인계](docs/SITE-HANDOFF.md)와 LATEST.json을 기준으로 다운로드 목록을 구성하세요.
 기존 공개 사이트는 별도 저장소 christmas-vanilla-plus에 있으며 이번 정리는 해당 사이트를 변경하지 않습니다.
 
+최신 실서버 운영 현황과 플레이 규칙은 [실서버 운영 현황](docs/LIVE-SERVER.md)을 확인하세요.
+
 ## 빌드
 
 각 소스 폴더의 README를 참고하세요. ItemsAdder와 Paper 본체는 포함하지 않습니다.
