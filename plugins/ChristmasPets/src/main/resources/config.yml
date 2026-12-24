@@ -1,0 +1,40 @@
+settings:
+  follow-interval-ticks: 10
+  special-animation-lock-ms: 1800
+  follow-speed: 1.15
+  stop-distance: 2.8
+  teleport-distance: 12.0
+  teleport-behind-distance: 1.5
+  protect-from-damage: true
+  protect-from-targeting: true
+pets:
+  rudolph:
+    display-name: "루돌프"
+    entity-id: "christmas_pets:rudolph"
+    idle-animation: "idle"
+    walk-animation: "walk"
+    special-animation: "special"
+  snowman:
+    display-name: "눈사람"
+    entity-id: "christmas_pets:snowman"
+    idle-animation: "idle"
+    walk-animation: "walk"
+    special-animation: "special"
+  penguin:
+    display-name: "펭귄"
+    entity-id: "christmas_pets:penguin"
+    idle-animation: "idle"
+    walk-animation: "walk"
+    special-animation: "special"
+  santa:
+    display-name: "산타"
+    entity-id: "christmas_pets:santa"
+    idle-animation: "idle"
+    walk-animation: "walk"
+    special-animation: "special"
+  nutcracker:
+    display-name: "꼬마병정"
+    entity-id: "christmas_pets:nutcracker"
+    idle-animation: "idle"
+    walk-animation: "walk"
+    special-animation: "special"
